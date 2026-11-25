@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Opening 3–1",
+    "request": {
+      "kind": "checker", "board": [0,-2,0,0,0,0,5,0,3,0,0,0,-5,5,0,0,0,-3,0,-5,0,0,0,0,2,0],
+      "die1": 3, "die2": 1, "cubeValue": 1, "cubeOwner": 0, "away1": 5, "away2": 5, "isCrawford": false
+    }
+  },
+  {
+    "name": "Contact 6–6",
+    "request": {
+      "kind": "checker", "board": [0,-2,0,0,0,2,5,0,2,0,0,0,-4,5,0,0,0,-2,0,-5,0,-2,0,0,1,0],
+      "die1": 6, "die2": 6, "cubeValue": 2, "cubeOwner": 1, "away1": 3, "away2": 5, "isCrawford": false
+    }
+  },
+  {
+    "name": "Race cube",
+    "request": {
+      "kind": "cube", "board": [0,0,0,2,3,2,3,2,1,2,0,0,0,0,0,0,0,-1,-2,-2,-3,-2,-2,-3,0,0],
+      "cubeValue": 1, "cubeOwner": 0, "away1": 3, "away2": 5, "isCrawford": false
+    }
+  },
+  {
+    "name": "Bearoff 4–2",
+    "request": {
+      "kind": "checker", "board": [0,4,3,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,-4,-5,-6,0],
+      "die1": 4, "die2": 2, "cubeValue": 1, "cubeOwner": 0, "away1": 2, "away2": 3, "isCrawford": false
+    }
+  }
+]
