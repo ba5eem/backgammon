@@ -1,6 +1,6 @@
 # Phase 1 evidence
 
-Reviewed November 25, 2026. **Phase 1 remains open.** The implementation has passed desktop checks and produced an iOS JavaScript bundle. Native registration, asset packaging, and offline operation still require a signed iPhone build.
+Updated November 26, 2026. **Phase 1 remains open.** The attached Arkadium archive passed integrity checks. Xcode 27.2 and the iOS 27.2 SDK are active. The functional run now targets iOS Simulator, with physical-device offline and performance validation deferred.
 
 ## Matchroom and future interface styles
 
@@ -9,7 +9,8 @@ Matchroom is the MVP interface. The design and implementation plan keep game sta
 ## Arkadium dataset
 
 - The [publisher's dataset card](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon/blob/main/README.md) and [Hub metadata](https://huggingface.co/api/datasets/ArkadiumInc/ArkadiumBackgammon) identify the public license as [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) at observed revision `36e4fa908f3f149bbf85733ab0d20f2de6025a92`.
-- The [logs-only archive](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon/tree/main) is gated. An anonymous download request returned HTTP 401. The account-gated conditions, archive checksum, data coverage, and applicability of any extra terms to commercial profile development are pending.
+- The [logs-only archive](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon/tree/main) is gated. An anonymous request to the pinned revision still returned HTTP 401. After the user supplied the ZIP, I verified that all 8,472 members are `.mat` files with valid CRCs, no duplicate member names, and no unsafe archive paths. The 10,171,005-byte ZIP has SHA-256 `99e2237d4e8afce519d07c57a6c3a7cd087a756be54a3812ed3970c94e49cd41`. A checksum does not independently identify the publisher revision of a user-supplied archive.
+- The supplied dataset card repeats CC BY 4.0 and expressly lists game AI training and imitation learning. The supplied text does not include any separate access notice. Match-level data quality and commercial implications of any separate terms, if shown, remain open.
 - The proof of concept uses synthetic board fixtures, which enabled the engine and benchmark work while dataset access is pending.
 
 ## Open Sage
@@ -32,15 +33,22 @@ Matchroom is the MVP interface. The design and implementation plan keep game sta
 | Race cube | 0.014 / 0.025 ms | 0.498 / 0.555 ms |
 | Bearoff 4–2 | 0.031 / 0.036 ms | 0.031 / 0.033 ms |
 
+## iOS and Simulator verification
+
+- CocoaPods installed 88 pods and generated the Xcode workspace, the native-module provider, and the resource bundle configuration. Bundler and CocoaPods lockfiles capture the versions used.
+- Open Sage's C++ core and the Objective-C++ wrapper compiled for ARM64 iOS against SDK 27.2. The React Native Objective-C++ bridge compiled against the generated Codegen and CocoaPods headers for ARM64 iOS Simulator. These are compile checks.
+- Xcode built both the CocoaPods aggregate and the app in ARM64 iOS Simulator Release configuration. The app bundle is about 34 MB on disk. Inspection verified the simulator executable, the packaged JavaScript, all 24 model files, the bearoff table, the Open Sage license, and the React Native and Hermes frameworks. The Simulator ZIP contains an ad-hoc-signed copy for local testing.
+- The install command itself was run and failed because this session could not initialize a CoreSimulator device set. No simulator launch, on-screen benchmark run, or simulator timing was observed.
+- macOS lists iOS 27.2 simulator runtime records, but `simctl` from this session repeatedly reported `CoreSimulatorService` connection refused. The functional Simulator run is pending. [Apple simulator guidance](https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices)
+
 ## Phase 1 exit still required
 
-1. Inspect the gated terms with an authorized Hugging Face account. Record the terms and, if they support the intended use, download and checksum the pinned logs-only archive.
-2. Build with full Xcode and run the Release configuration on a paired iPhone. The current Mac has Apple Command Line Tools and the macOS SDK. Both iOS SDK queries and `xcodebuild -version` failed. [Apple device deployment instructions](https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices)
-3. Confirm a cold launch and all four benchmark positions in Airplane Mode with Wi-Fi off. Record the iPhone model, OS, app size, first response, per-row p50 and p95, timeouts, and sustained behavior.
-4. Use those results to decide whether to proceed with Open Sage for the playable game.
+1. Cold-start the Release app in an iPhone simulator, run all four benchmark positions, and record results and simulator timings.
+2. Review the simulator evidence before starting the playable game. Run the physical-device offline and latency checks later.
+3. Byte-level archive verification is complete. Review any separate account access notice if one was shown before relying on the logs for commercial profile development.
 
 ## Execution decisions
 
 - Used the official React Native 0.88.1 template archive to seed an isolated local source repository when the initialization CLI tried to create its cache outside the writable workspace.
-- Used macOS-native smoke coverage for the production wrapper while the host lacks Xcode. The planned iOS-native smoke test and the device benchmark remain pending.
+- Used macOS smoke coverage for the native wrapper, followed by iOS SDK compilation after full Xcode was installed. The Simulator run is the approved functional proof-of-concept target.
 - Kept the upstream mobile API unchanged and used its native timeout semantics in the benchmark.

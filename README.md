@@ -4,7 +4,7 @@ An iOS proof of concept for the Matchroom MVP. The screen exercises the Open Sag
 
 ## Set up the proof of concept
 
-Use full Xcode with its iOS platform installed, a Node 24 release supported by React Native 0.88.1, Python 3.12 or later, and Bundler. Use a version of Xcode that supports both your Mac and your test iPhone.
+Use full Xcode with the iOS Simulator runtime, a Node 24 release supported by React Native 0.88.1, Python 3.12 or later, and Bundler. A paired iPhone is needed for later hardware validation.
 
 ```sh
 npm ci
@@ -17,7 +17,9 @@ open Backgammon.xcworkspace
 
 The preparation script downloads the pinned, hash-checked Open Sage source and creates the offline asset bundle. It also accepts an existing source archive with `--archive`. No Arkadium files are required for this benchmark.
 
-In Xcode, select a signing team and the paired iPhone. Set the scheme's Run build configuration to **Release**. Install and run once with the cable connected, then stop the debugger. Set the phone to Airplane Mode with Wi-Fi off, relaunch from the Home Screen, and tap **Run benchmark**. Record the first response and each row's p50, p95, and timeout count. Repeat under sustained use. The current native API supports 1- and 2-ply and caps requests at one second. The benchmark displays censored percentiles and continues through the remaining fixtures when a sample times out.
+In Xcode, select an iPhone simulator. Set **Product > Scheme > Edit Scheme > Run > Build Configuration** to **Release**. Run the app and tap **Run benchmark**. Release loads its packaged JavaScript without Metro. Record the first response and each row's p50, p95, and timeout count as simulator results.
+
+For later hardware validation, sign and install the Release app on an iPhone. Stop the debugger, enable Airplane Mode with Wi-Fi off, and relaunch from the Home Screen. Repeat under sustained use. The current native API supports 1- and 2-ply and caps requests at one second. The benchmark displays censored percentiles and continues when a sample times out.
 
 ## Verify locally
 
