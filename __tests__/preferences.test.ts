@@ -39,3 +39,26 @@ test('board palettes remain independent of app appearance', () => {
     expect(light.board.player).not.toBe(light.board.opponent);
   }
 });
+
+test('wood themes retain their own finishes and two contrasting checker colors', () => {
+  const woods = ['classic', 'honeyOak', 'walnut', 'rosewood'] as const;
+  const finishes = woods.map(boardTheme => {
+    const restored = readPreferences({
+      get: () => JSON.stringify({ boardTheme, appearance: 'dark' }),
+      set: () => {},
+    });
+    expect(restored.boardTheme).toBe(boardTheme);
+    const { board } = selectPalette(
+      restored.appearance === 'dark' ? 'dark' : 'light',
+      restored.boardTheme,
+    );
+    expect(board.wood).toEqual(
+      expect.objectContaining({
+        grain: expect.stringMatching(/^linear-gradient/),
+      }),
+    );
+    expect(board.player).not.toBe(board.opponent);
+    return board.wood?.grain;
+  });
+  expect(new Set(finishes).size).toBe(woods.length);
+});

@@ -1,6 +1,12 @@
 import { playStep, type Board, type Move } from '../../game/rules';
 
-export const opponentMotion = { moveMs: 360, gapMs: 140 };
+export type OpponentMotion = { moveMs: number; gapMs: number; leadMs?: number };
+
+export const opponentMotion: OpponentMotion = {
+  moveMs: 620,
+  gapMs: 230,
+  leadMs: 270,
+};
 
 export type MoveFrame = {
   index: number;
@@ -12,13 +18,18 @@ export type MoveFrame = {
 export async function playOpponentMoves(
   start: Board,
   steps: readonly Move[],
-  motion: {
-    moveMs: number;
-    gapMs: number;
+  motion: OpponentMotion & {
     move(frame: MoveFrame, duration: number): Promise<boolean>;
     pause(duration: number): Promise<boolean>;
   },
 ): Promise<boolean> {
+  if (
+    steps.length > 0 &&
+    motion.leadMs &&
+    !(await motion.pause(motion.leadMs))
+  ) {
+    return false;
+  }
   let board = start;
   for (const [index, step] of steps.entries()) {
     const next = playStep(board, 'opponent', step);

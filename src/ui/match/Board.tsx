@@ -15,7 +15,7 @@ import {
 } from '../../game/rules';
 import { CheckerStack } from './CheckerStack';
 import { usePreferences } from '../preferences/PreferencesProvider';
-import { type Palette } from '../preferences/preferences';
+import { type BoardPalette } from '../preferences/preferences';
 import {
   topLeft,
   topRight,
@@ -192,6 +192,9 @@ export function Board({
       ? ', can move'
       : '';
     const color = point % 2 === 0 ? matchroom.pointLight : matchroom.pointDark;
+    const pointWidth = matchroom.wood ? column * 0.86 : column;
+    const pointInset = matchroom.wood ? 12 : 0;
+    const pointEdge = top ? 'top' : 'bottom';
     return (
       <Pressable
         key={point}
@@ -221,21 +224,31 @@ export function Board({
           trace?.to === point && styles.traceTarget,
         ]}
       >
+        {matchroom.wood && (
+          <View
+            pointerEvents="none"
+            style={[
+              styles.pointCap,
+              top ? styles.pointCapTop : styles.pointCapBottom,
+              { width: pointWidth, backgroundColor: color },
+            ]}
+          />
+        )}
         <View
           pointerEvents="none"
           style={[
             styles.triangle,
-            top ? styles.triangleTop : styles.triangleBottom,
             {
-              borderLeftWidth: column / 2,
-              borderRightWidth: column / 2,
+              [pointEdge]: pointInset,
+              borderLeftWidth: pointWidth / 2,
+              borderRightWidth: pointWidth / 2,
               ...(top
                 ? {
-                    borderTopWidth: Math.max(0, rowHeight - 20),
+                    borderTopWidth: Math.max(0, rowHeight - 20 - pointInset),
                     borderTopColor: color,
                   }
                 : {
-                    borderBottomWidth: Math.max(0, rowHeight - 20),
+                    borderBottomWidth: Math.max(0, rowHeight - 20 - pointInset),
                     borderBottomColor: color,
                   }),
             },
@@ -382,6 +395,9 @@ export function Board({
         styles.board,
         rotation,
         preferences.boardTheme === 'chrome' && styles.chrome,
+        matchroom.wood && {
+          experimental_backgroundImage: matchroom.wood.grain,
+        },
         { width },
       ]}
       onTouchStart={beginDrag}
@@ -456,7 +472,7 @@ export function Board({
   );
 }
 
-const createStyles = (matchroom: Palette) =>
+const createStyles = (matchroom: BoardPalette) =>
   StyleSheet.create({
     chrome: {
       experimental_backgroundImage:
@@ -478,10 +494,10 @@ const createStyles = (matchroom: Palette) =>
       position: 'absolute',
       top: 0,
       bottom: 0,
-      backgroundColor: '#10191D',
+      backgroundColor: matchroom.wood?.bar ?? '#10191D',
     },
     bar: {
-      backgroundColor: '#10191D',
+      backgroundColor: matchroom.wood?.bar ?? '#10191D',
       alignItems: 'center',
       justifyContent: 'center',
       gap: 3,
@@ -497,7 +513,7 @@ const createStyles = (matchroom: Palette) =>
     traceTarget: {
       borderWidth: 1,
       borderColor: matchroom.opponentRim,
-      backgroundColor: '#493223',
+      backgroundColor: matchroom.wood ? matchroom.highlight : '#493223',
     },
     flight: {
       position: 'absolute',
@@ -516,8 +532,9 @@ const createStyles = (matchroom: Palette) =>
       borderLeftColor: 'transparent',
       borderRightColor: 'transparent',
     },
-    triangleTop: { top: 0 },
-    triangleBottom: { bottom: 0 },
+    pointCap: { position: 'absolute', height: 14, borderRadius: 7 },
+    pointCapTop: { top: 5 },
+    pointCapBottom: { bottom: 5 },
     pointNumber: { color: matchroom.muted, fontSize: 9, fontWeight: '700' },
     rail: { backgroundColor: matchroom.rail, alignItems: 'center', gap: 4 },
     offRail: { justifyContent: 'center' },

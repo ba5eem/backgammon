@@ -38,3 +38,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 - Latest-source Xcode Release builds succeeded for iPhone Simulator and generic iPhoneOS with signing disabled. The Release bundle contains the engine assets, third-party notices and a privacy manifest with tracking disabled.
 - VoiceOver and maximum Dynamic Type, device startup, memory and frame pacing, the full native journey matrix, and signed physical run remain open. Data export uses versioned JSON. Standard match-file exchange and completed-turn Practice undo remain open.
 - App Store submission requires a public privacy policy and support details, along with review of the logged-in Arkadium archive conditions. The public dataset card identifies CC BY 4.0. Its archive gate requires signing in to read the access conditions. [Apple App Privacy](https://developer.apple.com/help/app-store-connect/reference/app-information/app-privacy) · [Arkadium dataset card](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon)
+
+## Gameplay pace and wood board follow-up
+
+- The iPhone 17e visual fixture rendered Classic Wood with light app appearance and Walnut with dark app appearance. The full board, central capture lane, pip dice and turn controls were visible in both captures. Honey Oak and Rosewood share the wood renderer and have separate persisted palettes. Physical iPhone motion and layout review remain open.
+- The full Jest suite passed 120 tests across 26 suites. TypeScript and scoped formatting checks passed. The gameplay tests cover the Normal pre-move delay and per-checker duration, plus auto-roll with the cube unavailable, with the cube available, and with physical dice enabled.

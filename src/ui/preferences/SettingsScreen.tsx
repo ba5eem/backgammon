@@ -181,6 +181,7 @@ export function SettingsScreen({
                         {
                           backgroundColor: board.panel,
                           borderColor: board.line,
+                          experimental_backgroundImage: board.wood?.grain,
                         },
                       ]}
                     >
@@ -224,6 +225,9 @@ export function SettingsScreen({
             {toggle('Roll dice automatically', preferences.autoRoll, autoRoll =>
               update({ autoRoll }),
             )}
+            <Text style={{ color: app.muted }}>
+              Auto-roll waits when you can double or are using physical dice.
+            </Text>
             {toggle(
               'Play forced moves automatically',
               preferences.autoForced,

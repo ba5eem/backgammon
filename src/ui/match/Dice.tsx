@@ -3,10 +3,18 @@ import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { diceForTurn, type Roll } from '../../game/dice';
 import { type Move } from '../../game/rules';
 import { usePreferences } from '../preferences/PreferencesProvider';
-import { type Palette } from '../preferences/preferences';
+import { type BoardPalette } from '../preferences/preferences';
 
 const dieSize = 33;
 const dieGap = 6;
+const pips = {
+  1: [4],
+  2: [0, 8],
+  3: [0, 4, 8],
+  4: [0, 2, 6, 8],
+  5: [0, 2, 4, 6, 8],
+  6: [0, 2, 3, 5, 6, 8],
+};
 
 export function Dice({
   roll,
@@ -59,7 +67,24 @@ export function Dice({
                   consumed >= 0 && styles.spent,
                 ]}
               >
-                <Text style={styles.value}>{die}</Text>
+                {matchroom.wood ? (
+                  <View style={styles.pips}>
+                    {pips[die].map(position => (
+                      <View
+                        key={position}
+                        style={[
+                          styles.pip,
+                          {
+                            top: Math.floor(position / 3) * 7,
+                            left: (position % 3) * 7,
+                          },
+                        ]}
+                      />
+                    ))}
+                  </View>
+                ) : (
+                  <Text style={styles.value}>{die}</Text>
+                )}
               </View>
             );
           })}
@@ -68,7 +93,7 @@ export function Dice({
   );
 }
 
-const createStyles = (matchroom: Palette) =>
+const createStyles = (matchroom: BoardPalette) =>
   StyleSheet.create({
     row: {
       flexDirection: 'row',
@@ -81,9 +106,17 @@ const createStyles = (matchroom: Palette) =>
       borderRadius: 8,
       borderWidth: 1,
       borderColor: matchroom.line,
-      backgroundColor: matchroom.rail,
+      backgroundColor: matchroom.wood ? '#F5EBDC' : matchroom.rail,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    pips: { width: 19, height: 19 },
+    pip: {
+      position: 'absolute',
+      width: 5,
+      height: 5,
+      borderRadius: 3,
+      backgroundColor: '#28211C',
     },
     spent: { opacity: 0.45 },
     value: { color: matchroom.text, fontSize: 16, fontWeight: '700' },

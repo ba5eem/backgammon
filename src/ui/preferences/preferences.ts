@@ -1,11 +1,14 @@
 import { matchroom } from '../match/palette';
 
 export type Palette = { [Key in keyof typeof matchroom]: string };
+export type BoardPalette = Palette & { wood?: { grain: string; bar: string } };
 export const appearances = ['system', 'light', 'dark'] as const;
 export const animationSpeeds = ['slow', 'normal', 'fast', 'instant'] as const;
 export const boardThemes = {
   classic: 'Classic Wood',
+  honeyOak: 'Honey Oak',
   walnut: 'Walnut',
+  rosewood: 'Rosewood',
   obsidian: 'Obsidian',
   ivory: 'Ivory',
   chrome: 'Chrome',
@@ -132,30 +135,82 @@ const light: Palette = {
   opponentRim: '#6F400F',
 };
 
-const boards: Record<BoardTheme, Palette> = {
+const classicWood: BoardPalette = {
+  ...matchroom,
+  panel: '#DFAD7A',
+  rail: '#D4A16F',
+  line: '#986039',
+  pointDark: '#A96A43',
+  pointLight: '#C18A5E',
+  text: '#29180E',
+  muted: '#302016',
+  accent: '#16483F',
+  accentInk: '#F7F4EA',
+  highlight: '#ECD5A9',
+  player: '#F5EBDC',
+  opponent: '#222625',
+  opponentRim: '#514239',
+  opponentInk: '#FFF7E9',
+  wood: {
+    grain:
+      'linear-gradient(89deg, #DEAB79, #E7BA87 9%, #DDA674 15%, #E5B581 24%, #E0AC7B 31%, #E9BC8A 46%, #DFAD79 56%, #E8B885 68%, #DEAB78 75%, #E9BE8B 90%, #DDA675)',
+    bar: '#CA945E',
+  },
+};
+
+const boards: Record<BoardTheme, BoardPalette> = {
   obsidian: matchroom,
-  classic: {
-    ...matchroom,
-    panel: '#4B3024',
-    rail: '#3E261C',
-    line: '#926649',
-    pointDark: '#664332',
-    pointLight: '#A06E48',
-    opponent: '#EDAB5F',
-    opponentRim: '#FFDEAA',
-    muted: '#F7DBC0',
+  classic: classicWood,
+  honeyOak: {
+    ...classicWood,
+    panel: '#E8C78D',
+    rail: '#DFBA7B',
+    line: '#9A6F39',
+    pointDark: '#AD7840',
+    pointLight: '#CA9B61',
+    player: '#FFFAEA',
+    opponent: '#31241D',
+    wood: {
+      grain:
+        'linear-gradient(89deg, #E9C58A, #F2D7A5 8%, #E7BE7D 14%, #EFD19C 24%, #EBC58B 39%, #F1D4A1 54%, #E6BE80 64%, #F0D19A 76%, #E7BE7D 88%, #EFCF95)',
+      bar: '#D6AC6E',
+    },
   },
   walnut: {
     ...matchroom,
-    panel: '#2B1714',
-    rail: '#34211B',
-    line: '#6C4C3D',
-    pointDark: '#492C24',
-    pointLight: '#79564A',
+    panel: '#66442F',
+    rail: '#523622',
+    line: '#A5744F',
+    pointDark: '#43291E',
+    pointLight: '#946343',
     player: '#F7E4C6',
-    opponent: '#CA604B',
-    opponentRim: '#FFB29A',
-    muted: '#E7C7B5',
+    opponent: '#252928',
+    opponentRim: '#998476',
+    opponentInk: '#FFF4E0',
+    muted: '#FFF1DD',
+    wood: {
+      grain:
+        'linear-gradient(89deg, #66432D, #775239 11%, #65402C 19%, #745039 29%, #694631 44%, #775139 57%, #65422F 73%, #77523A 88%, #65432F)',
+      bar: '#553924',
+    },
+  },
+  rosewood: {
+    ...matchroom,
+    panel: '#784241',
+    rail: '#593131',
+    line: '#B17A65',
+    pointDark: '#512B30',
+    pointLight: '#A06452',
+    muted: '#FFF0DD',
+    player: '#F9EBDC',
+    opponent: '#30252D',
+    opponentRim: '#997682',
+    opponentInk: '#FFF4E6',
+    wood: {
+      grain:
+        'linear-gradient(89deg, #7B4544, #8B514B 12%, #794342 23%, #884B47 33%, #7D4346 46%, #915552 55%, #7C4243 70%, #925652 83%, #794243)',
+      bar: '#673636',
+    },
   },
   ivory: {
     ...light,

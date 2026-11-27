@@ -54,7 +54,7 @@ import { useReducedMotion } from './useReducedMotion';
 
 const staticMotion = { moveMs: 0, gapMs: 0 };
 const motionSpeeds = {
-  slow: { moveMs: 530, gapMs: 190 },
+  slow: { moveMs: 900, gapMs: 330, leadMs: 420 },
   fast: { moveMs: 180, gapMs: 55 },
   instant: staticMotion,
 };

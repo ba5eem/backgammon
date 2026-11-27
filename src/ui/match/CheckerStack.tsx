@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { type Side } from '../../game/rules';
 import { usePreferences } from '../preferences/PreferencesProvider';
-import { type Palette } from '../preferences/preferences';
+import { type BoardPalette } from '../preferences/preferences';
 
 export function CheckerStack({
   count,
@@ -52,18 +52,27 @@ export function CheckerStack({
   );
 }
 
-const createStyles = (matchroom: Palette) =>
+const createStyles = (matchroom: BoardPalette) =>
   StyleSheet.create({
     stack: { alignItems: 'center', gap: 1 },
     reversed: { flexDirection: 'column-reverse' },
     checker: { borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-    light: { backgroundColor: matchroom.player, borderColor: '#B6C8C2' },
+    light: {
+      backgroundColor: matchroom.player,
+      borderColor: matchroom.wood ? '#B39D7E' : '#B6C8C2',
+      experimental_backgroundImage: matchroom.wood
+        ? `linear-gradient(145deg, #FFF9EB, ${matchroom.player} 55%, #BAA889)`
+        : undefined,
+    },
     dark: {
       backgroundColor: matchroom.opponent,
       borderColor: matchroom.opponentRim,
+      experimental_backgroundImage: matchroom.wood
+        ? `linear-gradient(145deg, #595754, ${matchroom.opponent} 58%, #141310)`
+        : undefined,
     },
     rotated: { transform: [{ rotate: '180deg' }] },
     count: { color: matchroom.text, fontSize: 10, fontWeight: '800' },
     darkCount: { color: matchroom.opponentInk },
-    lightCount: { color: matchroom.accentInk },
+    lightCount: { color: matchroom.wood ? '#2B211B' : matchroom.accentInk },
   });

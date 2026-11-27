@@ -3,6 +3,7 @@ import {
   AccessibilityInfo,
   Animated,
   ScrollView,
+  Settings,
   StyleSheet,
 } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
@@ -11,11 +12,23 @@ import { startingBoard } from '../src/game/rules';
 import { type Roll } from '../src/game/dice';
 import { createActiveMatchStorage } from '../src/storage/activeMatch';
 import { MatchScreen } from '../src/ui/match/MatchScreen';
+import { PreferencesProvider } from '../src/ui/preferences/PreferencesProvider';
+import {
+  defaultPreferences,
+  savePreferences,
+} from '../src/ui/preferences/preferences';
 import { applyAction, createGame } from '../src/game/state';
 
 jest.mock(
   'react-native-safe-area-context',
   () => require('react-native-safe-area-context/jest/mock').default,
+);
+jest.mock(
+  'react-native/src/private/specs_DEPRECATED/modules/NativeSettingsManager',
+  () => ({
+    __esModule: true,
+    default: { getConstants: () => ({ settings: {} }), setValues: jest.fn() },
+  }),
 );
 jest.mock('../specs/NativeBackgammonEngine', () => ({
   __esModule: true,
@@ -72,6 +85,45 @@ test('opens the standalone match setup and starts the requested length', async (
   expect(button('roll').accessibilityLabel).toBe('Opening roll');
   expect(button('point-6').accessibilityLabel).toContain('5 of your checkers');
 });
+
+test.each([
+  { target: 1 as const, manualDice: false, rolls: 1 },
+  { target: 5 as const, manualDice: false, rolls: 0 },
+  { target: 1 as const, manualDice: true, rolls: 0 },
+])(
+  'auto-roll behavior before a $target-point turn with physical dice $manualDice',
+  async ({ target, manualDice, rolls }) => {
+    jest.useFakeTimers();
+    savePreferences(Settings, { ...defaultPreferences, autoRoll: true });
+    const roll = jest.fn(playerRoll);
+    try {
+      await act(async () => {
+        view = create(
+          <PreferencesProvider>
+            <MatchScreen
+              roll={roll}
+              storage={fixtureStorage({
+                ...createMatch('test', target),
+                game: {
+                  phase: 'roll',
+                  board: startingBoard(),
+                  side: 'player',
+                  turn: 1,
+                },
+                ...(manualDice ? { manualDice: true } : {}),
+              })}
+            />
+          </PreferencesProvider>,
+        );
+      });
+      await act(async () => jest.advanceTimersByTime(240));
+      expect(roll).toHaveBeenCalledTimes(rolls);
+    } finally {
+      savePreferences(Settings, defaultPreferences);
+      jest.useRealTimers();
+    }
+  },
+);
 
 test('highlights legal destinations, ignores an invalid tap, and undoes the draft', async () => {
   await act(async () => {
@@ -370,6 +422,7 @@ test('uses a fixed gameplay viewport without a scroll container', async () => {
 });
 
 test('waits for the motion preference before starting a resumed AI checker turn', async () => {
+  jest.useFakeTimers();
   let resolvePreference = (_: boolean) => {};
   jest.mocked(AccessibilityInfo.isReduceMotionEnabled).mockImplementationOnce(
     () =>
@@ -392,12 +445,21 @@ test('waits for the motion preference before starting a resumed AI checker turn'
     await act(async () => {
       resolvePreference(false);
     });
+    await act(() => jest.advanceTimersByTimeAsync(269));
+    expect(
+      view.root.findAllByProps({ testID: 'ai-checker-flight' }),
+    ).toHaveLength(0);
+    await act(() => jest.advanceTimersByTimeAsync(1));
+    expect(
+      view.root.findAllByProps({ testID: 'ai-checker-flight' }).length,
+    ).toBeGreaterThan(0);
     expect(animation).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ duration: 360, useNativeDriver: true }),
+      expect.objectContaining({ duration: 620, useNativeDriver: true }),
     );
   } finally {
     animation.mockRestore();
+    jest.useRealTimers();
   }
 });
 

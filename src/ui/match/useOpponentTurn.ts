@@ -48,7 +48,7 @@ export function useOpponentTurn(
   useEffect(() => {
     if (!match || match.result || waitingForMotion) return;
     const { game, offerBy } = match;
-    const { moveMs, gapMs } = getMotion() ?? opponentMotion;
+    const { moveMs, gapMs, leadMs } = getMotion() ?? opponentMotion;
     const responding = offerBy === 'player';
     const moving =
       !offerBy &&
@@ -94,6 +94,7 @@ export function useOpponentTurn(
         await playOpponentMoves(game.board, decision.steps, {
           moveMs,
           gapMs,
+          leadMs,
           move(frame, duration) {
             if (cancelled) return Promise.resolve(false);
             const progress = new Animated.Value(0);
