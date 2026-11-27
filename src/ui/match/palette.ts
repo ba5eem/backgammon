@@ -1,0 +1,17 @@
+export const matchroom = {
+  background: '#14181C',
+  panel: '#1C2329',
+  rail: '#192026',
+  line: '#35434C',
+  text: '#F2F7F6',
+  muted: '#A4B4BA',
+  accent: '#7CE5D8',
+  accentInk: '#112522',
+  highlight: '#244A49',
+  pointDark: '#253139',
+  pointLight: '#364951',
+  player: '#E5EFEB',
+  opponent: '#DD9D5A',
+  opponentRim: '#FFE0AC',
+  opponentInk: '#301B0A',
+} as const;

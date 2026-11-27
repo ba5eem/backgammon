@@ -1,0 +1,20 @@
+# Feature backlog
+
+Phase 2 scope and approval checkpoints live in the [implementation plan](superpowers/plans/2026-11-26-phase-2.md). Add new ideas here with a status, dependencies, and any design consequence for current work. Update the roadmap when an idea is approved for a specific phase.
+
+| Feature | Roadmap status | Dependency and design consequence |
+| --- | --- | --- |
+| Skip or fast play | Proposed | Needs a clear definition of what can be skipped. Keep turn timing separate from animation so presentation speed can change safely. |
+| Automatic moves and forced moves | Proposed | Use the same legal action set and confirmation rules as manual play. Phase 2 covers the legality of forced moves. |
+| Difficulty levels and percentage adjustment | Phases 4–5 | Needs a calibrated baseline, versioned opponent policies, and a distinction between rated play and practice. |
+| Human-derived personalities | Phases 3 and 5 | Needs the Arkadium audit, five validated fictional profiles, then calibration and expansion to approximately 100. Reuse the one engine adapter. |
+| Hints and recommendations | Proposed | Needs a way to request analysis of the current position and discard stale results. |
+| Game history and replay | History planned for Phase 4. Replay proposed. | Needs durable result records. Replay also needs stored accepted actions and rolls. Keep those actions reproducible in Phase 2. |
+| Post-game analysis and player statistics | Phase 4 | Needs completed-match records, decision context, and a versioned analysis reference. |
+| Training and practice modes | Practice planned for Phase 4. Training proposed. | Needs reusable rules and match setup. Training can add scenario data when approved. |
+| Board and checker customization, animation speeds | Proposed | Needs preference choices and a settings store. Keep visual tokens and motion policy in Matchroom. |
+| Career Circuit and Analysis Studio | Post-MVP stretch goal | Requires mature career and analysis screens and a Settings selection. Reuse the same state and records. |
+| Online multiplayer | Post-MVP idea | Would need a separate decision on authoritative play, reconnection, and backend costs. Phase 2 uses deterministic local transitions. |
+| Additional match formats | Proposed | Phase 2 covers configurable standard match lengths. Evaluate variants when their rules have been specified. |
+
+**Configurable haptics.** Future Settings feature. Gameplay feedback stays visual for now. When approved, use a persisted preference and verify it independently of Reduce Motion.

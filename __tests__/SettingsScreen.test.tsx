@@ -1,0 +1,131 @@
+import React from 'react';
+import { Linking, Share } from 'react-native';
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { SettingsScreen } from '../src/ui/preferences/SettingsScreen';
+
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
+);
+
+let view: ReactTestRenderer;
+const diagnostic = jest.fn(() => 'OS: local test');
+
+beforeEach(() => diagnostic.mockClear());
+afterEach(async () => {
+  await act(async () => view.unmount());
+  jest.restoreAllMocks();
+});
+
+function control(label: string, handler = 'onPress') {
+  return view.root.find(
+    node =>
+      typeof node.props[handler] === 'function' &&
+      (node.props.accessibilityLabel === label ||
+        node.props.children?.props?.children === label),
+  );
+}
+
+async function tap(label: string) {
+  await act(async () => control(label).props.onPress());
+}
+
+test('previews authored feedback and includes diagnostics only after explicit consent', async () => {
+  const share = jest
+    .spyOn(Share, 'share')
+    .mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
+  await act(async () => {
+    view = create(<SettingsScreen onBack={() => {}} diagnostic={diagnostic} />);
+  });
+  await tap('Feedback');
+  await tap('Report a bug');
+  await act(async () =>
+    control('Feedback message', 'onChangeText').props.onChangeText(
+      'The cube label overlaps.',
+    ),
+  );
+  await tap('Preview feedback');
+  expect(JSON.stringify(view.toJSON())).toContain('The cube label overlaps.');
+  expect(diagnostic).not.toHaveBeenCalled();
+  expect(share).not.toHaveBeenCalled();
+  await tap('Open share sheet');
+  expect(share).toHaveBeenLastCalledWith({
+    message: 'Report a bug · Matchroom\n\nThe cube label overlaps.',
+  });
+
+  await tap('Edit feedback');
+  await act(async () =>
+    control('Include local diagnostics', 'onValueChange').props.onValueChange(
+      true,
+    ),
+  );
+  await tap('Preview feedback');
+  expect(JSON.stringify(view.toJSON())).toContain('OS: local test');
+  expect(diagnostic).toHaveBeenCalledTimes(1);
+  await tap('Open share sheet');
+  expect(share).toHaveBeenLastCalledWith({
+    message: expect.stringContaining('Matchroom 1.0 (build 1)\nOS: local test'),
+  });
+  expect(diagnostic).toHaveBeenCalledTimes(1);
+});
+
+test('uses configured Mail and shares the same preview if Mail is unavailable', async () => {
+  const address = 'contact@example.invalid';
+  const openURL = jest
+    .spyOn(Linking, 'openURL')
+    .mockRejectedValue(new Error('Mail unavailable'));
+  const share = jest
+    .spyOn(Share, 'share')
+    .mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
+  await act(async () => {
+    view = create(
+      <SettingsScreen
+        onBack={() => {}}
+        diagnostic={diagnostic}
+        releaseConfig={{ supportEmail: address }}
+      />,
+    );
+  });
+  await tap('Feedback');
+  await tap('Request a feature');
+  await act(async () =>
+    control('Feedback message', 'onChangeText').props.onChangeText(
+      'Board markers & more.',
+    ),
+  );
+  await tap('Preview feedback');
+  await tap('Open email draft');
+  expect(openURL).toHaveBeenCalledWith(
+    expect.stringContaining('mailto:contact@example.invalid?subject='),
+  );
+  expect(openURL.mock.calls[0][0]).toContain('Board%20markers%20%26%20more.');
+  expect(share).toHaveBeenCalledWith({
+    message: 'Request a feature · Matchroom\n\nBoard markers & more.',
+  });
+  expect(diagnostic).not.toHaveBeenCalled();
+});
+
+test('shows release build and privacy information and keeps unset payment and review affordances hidden', async () => {
+  const training = jest.fn();
+  await act(async () => {
+    view = create(
+      <SettingsScreen
+        onBack={() => {}}
+        diagnostic={diagnostic}
+        onTraining={training}
+      />,
+    );
+  });
+  await tap('Training');
+  expect(training).toHaveBeenCalledTimes(1);
+  expect(control('Drag checkers', 'onValueChange').props.value).toBe(true);
+  await tap('About and privacy');
+  expect(JSON.stringify(view.toJSON())).toContain('Version 1.0 · Build 1');
+  expect(JSON.stringify(view.toJSON())).toContain('Privacy');
+  await tap('Back');
+  await tap('Support development');
+  const screen = JSON.stringify(view.toJSON());
+  expect(screen).toContain('Share Matchroom');
+  expect(screen).not.toContain('Rate on the App Store');
+  expect(screen).not.toContain('Bitcoin receiving address');
+});

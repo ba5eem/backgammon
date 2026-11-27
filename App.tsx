@@ -1,195 +1,452 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
+  Platform,
   Pressable,
-  ScrollView,
+  Settings,
   StatusBar,
   StyleSheet,
   Text,
-  View,
 } from 'react-native';
 import {
   initialWindowMetrics,
   SafeAreaProvider,
   SafeAreaView,
 } from 'react-native-safe-area-context';
-import { analyze, type AnalysisRequest } from './src/engine/EngineClient';
-import fixturesJSON from './src/engine/fixtures.json';
+import { analyzePreparedDecision } from './src/career/decisionQuality';
+import { openSage, type CareerMode } from './src/career/progression';
+import { createMatch, matchWinner, type MatchLength } from './src/game/match';
+import { getRosterOpponent } from './src/opponents/roster';
+import {
+  createCareerStorage,
+  type CareerSnapshot,
+} from './src/storage/careerStorage';
+import { InvalidMatchSave } from './src/storage/activeMatch';
+import { deviceMatchBackend } from './src/storage/deviceMatch';
+import { CareerShell } from './src/ui/career/CareerShell';
+import { MatchScreen } from './src/ui/match/MatchScreen';
+import {
+  PreferencesProvider,
+  usePreferences,
+} from './src/ui/preferences/PreferencesProvider';
+import { SettingsScreen } from './src/ui/preferences/SettingsScreen';
+import { DiceStatisticsScreen } from './src/ui/journal/DiceStatisticsScreen';
+import { ReplayScreen } from './src/ui/journal/ReplayScreen';
+import { LocalPlayScreen } from './src/ui/local/LocalPlayScreen';
+import { TrainingScreen } from './src/ui/training/TrainingScreen';
+import { TournamentScreen } from './src/ui/career/TournamentScreen';
+import {
+  advanceTournament,
+  attachTournamentMatch,
+  createTournament,
+  currentTournamentOpponent,
+  isTournament,
+  type Tournament,
+  type TournamentKind,
+} from './src/career/tournaments';
 
-const fixtures = fixturesJSON as {
-  name: string;
-  request: Omit<AnalysisRequest, 'id' | 'ply'>;
-}[];
-const sampleCount = 20;
+const deviceCareer = createCareerStorage(deviceMatchBackend);
+type CareerStorage = ReturnType<typeof createCareerStorage>;
+const tournamentKey = 'matchroom.tournaments.v1';
 
-type Row = {
-  name: string;
-  ply: 1 | 2;
-  p50: string;
-  p95: string;
-  detail: string;
-};
-
-function isTimeout(error: unknown): boolean {
-  return (
-    typeof error === 'object' &&
-    error !== null &&
-    'code' in error &&
-    error.code === 'ANALYSIS_TIMEOUT'
-  );
+function readTournaments(): Tournament[] {
+  try {
+    const raw = Settings.get(tournamentKey);
+    if (typeof raw !== 'string') return [];
+    const list: unknown = JSON.parse(raw);
+    return Array.isArray(list) ? list.filter(isTournament) : [];
+  } catch {
+    return [];
+  }
 }
 
-function percentile(timings: number[], fraction: number): string {
-  const measured = timings[Math.ceil(sampleCount * fraction) - 1];
-  return measured === undefined ? '>1,000 ms' : `${measured.toFixed(2)} ms`;
+function startupDetails(cause: unknown): string {
+  if (cause instanceof InvalidMatchSave) {
+    return 'The saved career format could not be read. Your save has been kept.';
+  }
+  if (
+    cause instanceof Error &&
+    'code' in cause &&
+    typeof cause.code === 'string' &&
+    cause.code.startsWith('MATCH_STORAGE_')
+  ) {
+    return cause.message;
+  }
+  return 'Keep your iPhone unlocked and try again. Your save has been kept.';
 }
 
-function BenchmarkScreen() {
-  const [running, setRunning] = useState(false);
-  const [rows, setRows] = useState<Row[]>([]);
-  const [firstResponse, setFirstResponse] = useState<number>();
+export function Backgammon({
+  storage = deviceCareer,
+}: {
+  storage?: CareerStorage;
+}) {
+  const { app, scheme, preferences, update } = usePreferences();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [extra, setExtra] = useState<
+    'dice' | 'local' | 'tournaments' | 'training'
+  >();
+  const [tournaments, setTournaments] = useState(readTournaments);
+  const [selectedTournament, setSelectedTournament] = useState<string>();
+  const [replayId, setReplayId] = useState<string>();
+  const [data, setData] = useState<CareerSnapshot>();
+  const [mode, setMode] = useState<CareerMode>();
+  const [reviewId, setReviewId] = useState<string>();
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [startupError, setStartupError] = useState('');
+  const analysis = useRef<string | undefined>(undefined);
+  const operating = useRef(false);
+  const scoped = useMemo(
+    () => ({
+      career: storage.scope('career'),
+      practice: storage.scope('practice'),
+    }),
+    [storage],
+  );
 
-  async function run() {
-    setRunning(true);
-    setRows([]);
-    setFirstResponse(undefined);
+  useEffect(() => {
+    let cancelled = false;
+    const unsubscribe = storage.subscribe(setData);
+    storage.load().then(
+      value => {
+        if (!cancelled) setData(value);
+      },
+      (cause: unknown) => {
+        if (!cancelled) setStartupError(startupDetails(cause));
+      },
+    );
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, [storage, loadAttempt]);
+
+  const completed = data?.history;
+  useEffect(() => {
+    if (!completed) return;
+    const next = tournaments.map(tournament => {
+      const result = completed.find(
+        record => record.id === tournament.currentMatchId,
+      );
+      return result ? advanceTournament(tournament, result) : tournament;
+    });
+    if (next.some((tournament, index) => tournament !== tournaments[index])) {
+      Settings.set({ [tournamentKey]: JSON.stringify(next) });
+      setTournaments(next);
+    }
+  }, [completed, tournaments]);
+  const pending = data?.jobs.find(job =>
+    completed?.some(result => result.id === job.matchId),
+  );
+  useEffect(() => {
+    if (mode || !pending || analysis.current === pending.decision.id) return;
+    analysis.current = pending.decision.id;
+    analyzePreparedDecision(pending.decision)
+      .catch(() => undefined)
+      .then(decision => storage.completeReview(pending, decision))
+      .catch(() =>
+        setError(
+          'Could not save match analysis. Your match result is still saved.',
+        ),
+      )
+      .finally(() => {
+        if (analysis.current === pending.decision.id)
+          analysis.current = undefined;
+      });
+  }, [mode, pending, storage]);
+
+  async function start(
+    targetMode: CareerMode,
+    target: MatchLength,
+    opponentId: string | undefined,
+    strength: number,
+    matchId?: string,
+  ) {
+    if (!data || operating.current) return;
+    const opponent = getRosterOpponent(opponentId);
+    if ((opponentId && !opponent) || (targetMode === 'career' && !opponent)) {
+      setError('Choose an available opponent.');
+      return;
+    }
+    const id =
+      matchId ?? `match-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const skill = opponent
+      ? targetMode === 'career'
+        ? opponent.strength
+        : Math.max(0, Math.min(1, strength))
+      : undefined;
+    operating.current = true;
+    setBusy(true);
     setError('');
-    const measured: Row[] = [];
     try {
-      const firstStarted = Date.now();
-      const firstRequest = {
-        ...fixtures[0].request,
-        id: 'first',
-        ply: 1,
-      } as AnalysisRequest;
-      try {
-        await analyze(firstRequest);
-      } catch (failure) {
-        if (!isTimeout(failure)) throw failure;
-      }
-      setFirstResponse(Date.now() - firstStarted);
-      for (const ply of [1, 2] as const) {
-        for (const fixture of fixtures) {
-          const timings: number[] = [];
-          let detail = '';
-          for (let sample = 0; sample < sampleCount; sample++) {
-            const request = {
-              ...fixture.request,
-              id: `${ply}-${fixture.name}-${sample}`,
-              ply,
-            } as AnalysisRequest;
-            try {
-              const result = await analyze(request);
-              timings.push(result.elapsedMs);
-              if (result.kind === 'checker') {
-                const { moves } = result.analysis;
-                detail = moves.length
-                  ? `${
-                      moves.length
-                    } legal positions · Top equity ${moves[0].equity.toFixed(
-                      3,
-                    )}`
-                  : 'No legal checker move';
-              } else {
-                detail = result.analysis.optimal_action;
-              }
-            } catch (failure) {
-              if (!isTimeout(failure)) throw failure;
-            }
-          }
-          timings.sort((left, right) => left - right);
-          measured.push({
-            name: fixture.name,
-            ply,
-            p50: percentile(timings, 0.5),
-            p95: percentile(timings, 0.95),
-            detail:
-              timings.length < sampleCount
-                ? [detail, `${sampleCount - timings.length} timed out`]
-                    .filter(Boolean)
-                    .join(' · ')
-                : detail,
-          });
-          setRows([...measured]);
-        }
-      }
-    } catch (failure) {
-      setError(failure instanceof Error ? failure.message : String(failure));
+      const match = createMatch(
+        id,
+        targetMode === 'career' ? 5 : target,
+        opponent?.id,
+        skill,
+      );
+      await storage.start(
+        targetMode,
+        targetMode === 'practice' && preferences.practiceManualDice
+          ? { ...match, manualDice: true }
+          : match,
+        opponent ?? openSage,
+      );
+      setReviewId(undefined);
+      setMode(targetMode);
+    } catch {
+      setError(
+        'Could not start the match. Resume or resign any active match in this mode.',
+      );
     } finally {
-      setRunning(false);
+      operating.current = false;
+      setBusy(false);
     }
   }
 
+  async function resign(targetMode: CareerMode) {
+    const match = data?.active[targetMode]?.match;
+    if (!match || operating.current) return;
+    operating.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      await storage.resign(targetMode, match.id, Date.now());
+      setReviewId(match.id);
+    } catch {
+      setError('Could not save the resignation.');
+    } finally {
+      operating.current = false;
+      setBusy(false);
+    }
+  }
+
+  if (mode) {
+    return (
+      <MatchScreen
+        key={mode}
+        practice={mode === 'practice'}
+        storage={scoped[mode]}
+        onExit={() => {
+          setReviewId(undefined);
+          setMode(undefined);
+        }}
+        onReview={id => {
+          setReviewId(id);
+          setExtra(undefined);
+          setMode(undefined);
+        }}
+      />
+    );
+  }
+  if (!data) {
+    return (
+      <SafeAreaView
+        style={[styles.loading, { backgroundColor: app.background }]}
+      >
+        <StatusBar
+          barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'}
+        />
+        {startupError ? (
+          <>
+            <Text
+              accessibilityRole="header"
+              style={[styles.text, { color: app.text }]}
+            >
+              Could not open your local career
+            </Text>
+            <Text
+              accessibilityRole="alert"
+              style={[styles.text, { color: app.text }]}
+            >
+              {startupError}
+            </Text>
+            <Pressable
+              testID="retry-career-load"
+              accessibilityRole="button"
+              onPress={() => {
+                setStartupError('');
+                setLoadAttempt(attempt => attempt + 1);
+              }}
+            >
+              <Text style={[styles.retry, { color: app.accent }]}>Retry</Text>
+            </Pressable>
+          </>
+        ) : (
+          <ActivityIndicator
+            color={app.accent}
+            accessibilityLabel="Opening local career"
+          />
+        )}
+      </SafeAreaView>
+    );
+  }
+
+  if (extra === 'dice') {
+    return (
+      <DiceStatisticsScreen
+        journals={data.journals}
+        onBack={() => setExtra(undefined)}
+      />
+    );
+  }
+  if (extra === 'local') {
+    return <LocalPlayScreen onBack={() => setExtra(undefined)} />;
+  }
+  if (extra === 'training') {
+    return <TrainingScreen onBack={() => setExtra(undefined)} />;
+  }
+  if (extra === 'tournaments') {
+    function storeTournaments(next: Tournament[]) {
+      Settings.set({ [tournamentKey]: JSON.stringify(next) });
+      setTournaments(next);
+    }
+    function enter(kind: TournamentKind) {
+      const now = Date.now();
+      storeTournaments([
+        ...tournaments,
+        createTournament(kind, `tournament-${now}-${tournaments.length}`, now),
+      ]);
+    }
+    function play(id: string) {
+      if (operating.current) return;
+      const tournament = tournaments.find(entry => entry.id === id);
+      const opponent = tournament && currentTournamentOpponent(tournament);
+      if (!tournament || !opponent) return;
+      setSelectedTournament(id);
+      const active = availableMatch('career');
+      if (active && active.id === tournament.currentMatchId) {
+        setMode('career');
+      } else if (active) {
+        setError(
+          'Resume or resign your active Career match before starting this round.',
+        );
+        setExtra(undefined);
+      } else {
+        const pendingId =
+          tournament.currentMatchId ??
+          `${tournament.id}-round-${tournament.rounds.length}`;
+        const attached = attachTournamentMatch(tournament, pendingId);
+        if (attached !== tournament)
+          storeTournaments(
+            tournaments.map(item => (item === tournament ? attached : item)),
+          );
+        start('career', 5, opponent.id, opponent.strength, pendingId);
+      }
+    }
+    return (
+      <TournamentScreen
+        tournaments={tournaments}
+        initialTournamentId={selectedTournament}
+        onBack={() => setExtra(undefined)}
+        onCreate={enter}
+        onPlay={play}
+        busy={busy}
+        error={error || undefined}
+      />
+    );
+  }
+  if (replayId && data.journals[replayId]) {
+    return (
+      <ReplayScreen
+        journal={data.journals[replayId]}
+        record={data.history.find(record => record.id === replayId)}
+        reviews={data.reviews[replayId]}
+        onBack={() => setReplayId(undefined)}
+      />
+    );
+  }
+  if (settingsOpen) {
+    return (
+      <SettingsScreen
+        onBack={() => setSettingsOpen(false)}
+        onDice={() => setExtra('dice')}
+        onLocal={() => setExtra('local')}
+        onTraining={() => setExtra('training')}
+        exportData={() => JSON.stringify(data, null, 2)}
+        onDataAction={async action => {
+          if (action === 'discard-practice') await storage.discardPractice();
+          else {
+            await storage.resetMode(action);
+            if (action === 'career') {
+              Settings.set({ [tournamentKey]: '[]' });
+              setTournaments([]);
+            }
+          }
+          setReviewId(undefined);
+        }}
+        diagnostic={() => `System: iOS ${Platform.Version}`}
+      />
+    );
+  }
+
+  function availableMatch(targetMode: CareerMode) {
+    const match = data?.active[targetMode]?.match;
+    return match && !matchWinner(match) ? match : null;
+  }
+
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="light-content" />
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.heading} accessibilityRole="header">
-          On-device engine benchmark
-        </Text>
-        <Text style={styles.muted}>
-          Open Sage · 20 samples per position and search depth
-        </Text>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ busy: running, disabled: running }}
-          disabled={running}
-          onPress={run}
-          style={styles.button}
-        >
-          <Text style={styles.buttonText}>
-            {running ? 'Running benchmark…' : 'Run benchmark'}
-          </Text>
-        </Pressable>
-        {firstResponse !== undefined && (
-          <Text style={styles.muted}>
-            First response: {firstResponse.toFixed(1)} ms
-          </Text>
-        )}
-        {!!error && (
-          <Text style={styles.error} accessibilityRole="alert">
-            {error}
-          </Text>
-        )}
-        {rows.map(row => (
-          <View key={`${row.ply}-${row.name}`} style={styles.row}>
-            <Text style={styles.label}>
-              {row.name} · {row.ply}-ply
-            </Text>
-            <Text style={styles.muted}>{row.detail}</Text>
-            <Text style={styles.muted}>
-              p50 {row.p50} · p95 {row.p95}
-            </Text>
-          </View>
-        ))}
-      </ScrollView>
-    </SafeAreaView>
+    <CareerShell
+      key={reviewId ?? 'dashboard'}
+      initialPage={reviewId ? 'history' : 'home'}
+      initialMatchId={reviewId}
+      active={{
+        career: availableMatch('career'),
+        practice: availableMatch('practice'),
+      }}
+      history={data.history}
+      journals={data.journals}
+      tournaments={tournaments}
+      reviews={data.reviews}
+      pendingReviewIds={data.jobs.map(job => job.matchId)}
+      onResume={targetMode => {
+        setReviewId(undefined);
+        setError('');
+        setMode(targetMode);
+      }}
+      onStart={start}
+      onResign={resign}
+      onOpenSettings={() => setSettingsOpen(true)}
+      onOpenTournaments={() => setExtra('tournaments')}
+      onOpenDice={() => setExtra('dice')}
+      onOpenReplay={id => {
+        setReviewId(id);
+        setReplayId(id);
+      }}
+      replayMatchIds={Object.keys(data.journals)}
+      favoriteIds={preferences.favoriteIds}
+      onToggleFavorite={id =>
+        update({
+          favoriteIds: preferences.favoriteIds.includes(id)
+            ? preferences.favoriteIds.filter(favorite => favorite !== id)
+            : [...preferences.favoriteIds, id],
+        })
+      }
+      error={error || undefined}
+      busy={busy}
+    />
   );
 }
 
 export default function App() {
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <BenchmarkScreen />
+      <PreferencesProvider>
+        <Backgammon />
+      </PreferencesProvider>
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#14181c' },
-  content: { padding: 22, paddingBottom: 35, gap: 10 },
-  heading: { color: '#f2f7f6', fontSize: 30, fontWeight: '700' },
-  muted: { color: '#a4b4ba', fontSize: 15 },
-  button: {
-    backgroundColor: '#7ce5d8',
-    borderRadius: 12,
-    marginVertical: 6,
-    minHeight: 44,
-    justifyContent: 'center',
+  loading: {
+    flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 14,
+    paddingHorizontal: 24,
   },
-  buttonText: { color: '#112522', fontSize: 16, fontWeight: '700' },
-  row: { borderTopColor: '#303d45', borderTopWidth: 1, paddingTop: 8, gap: 3 },
-  label: { color: '#f2f7f6', fontSize: 16, fontWeight: '600' },
-  error: { color: '#f7bd90', fontSize: 15 },
+  text: { fontSize: 15, textAlign: 'center' },
+  retry: { fontSize: 16, padding: 14 },
 });

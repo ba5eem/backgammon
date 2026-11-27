@@ -1,6 +1,6 @@
 import React from 'react';
 import { act, create } from 'react-test-renderer';
-import App from '../App';
+import { BenchmarkScreen } from '../src/ui/benchmark/BenchmarkScreen';
 import NativeEngine from '../specs/NativeBackgammonEngine';
 
 jest.mock(
@@ -15,7 +15,7 @@ jest.mock('../specs/NativeBackgammonEngine', () => ({
 test('shows the Phase 1 engine benchmark', async () => {
   let view!: ReturnType<typeof create>;
   await act(() => {
-    view = create(<App />);
+    view = create(<BenchmarkScreen />);
   });
   expect(JSON.stringify(view.toJSON())).toContain('On-device engine benchmark');
   await act(() => view.unmount());
@@ -44,7 +44,7 @@ test('records censored timings and continues to later fixtures after native time
 
   let view!: ReturnType<typeof create>;
   await act(() => {
-    view = create(<App />);
+    view = create(<BenchmarkScreen />);
   });
   await act(async () => {
     const button = view.root.findAll(

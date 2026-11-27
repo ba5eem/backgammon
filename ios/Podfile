@@ -5,7 +5,8 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
-platform :ios, min_ios_version_supported
+ios_minimum = min_ios_version_supported
+platform :ios, ios_minimum
 prepare_react_native_project!
 
 linkage = ENV['USE_FRAMEWORKS']
@@ -34,5 +35,25 @@ target 'Backgammon' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # React Native's codegen and prebuilt replacement scripts access paths
+    # outside their declared Xcode script inputs and outputs.
+    unsandboxed_pod_targets = %w[ReactCodegen React-Core-prebuilt ReactNativeDependencies hermes-engine]
+    minimum_deployment_target = Gem::Version.new(ios_minimum)
+    installer.pods_project.targets.each do |pod_target|
+      pod_target.build_configurations.each do |build_configuration|
+        settings = build_configuration.build_settings
+        deployment_target = settings['IPHONEOS_DEPLOYMENT_TARGET']
+        # Older podspec defaults can fall below the app's deployment floor.
+        if deployment_target.to_s.match?(/\A\d+(?:\.\d+)*\z/) &&
+           Gem::Version.new(deployment_target) < minimum_deployment_target
+          settings['IPHONEOS_DEPLOYMENT_TARGET'] = ios_minimum
+        end
+
+        if unsandboxed_pod_targets.include?(pod_target.name)
+          settings['ENABLE_USER_SCRIPT_SANDBOXING'] = 'NO'
+        end
+      end
+    end
   end
 end

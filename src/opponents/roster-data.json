@@ -1,0 +1,1709 @@
+{
+  "tierNames": [
+    "Beginner",
+    "Intermediate",
+    "Expert"
+  ],
+  "opponents": [
+    {
+      "id": "alder-vale-v1",
+      "name": "Alder Vale",
+      "weights": [
+        0.37438,
+        0.467057,
+        0.386147,
+        0.016291,
+        -0.539675
+      ],
+      "strength": 0.0,
+      "avatar": "AV",
+      "personality": "Cartographer who keeps a meticulous notebook.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Alder Vale leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "atlas-wren-v1",
+      "name": "Atlas Wren",
+      "weights": [
+        -0.604232,
+        1.07362,
+        0.01728,
+        0.323096,
+        -0.649733
+      ],
+      "strength": 0.0,
+      "avatar": "AWA",
+      "personality": "Kite maker who keeps a meticulous notebook.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Atlas Wren leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "bronze-quill-v1",
+      "name": "Bronze Quill",
+      "weights": [
+        0.263527,
+        0.503194,
+        0.291821,
+        0.070121,
+        -0.571949
+      ],
+      "strength": 0.0,
+      "avatar": "BQ",
+      "personality": "Hill walker who keeps a meticulous notebook.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Bronze Quill leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "clove-tarn-v1",
+      "name": "Clove Tarn",
+      "weights": [
+        -0.503755,
+        0.978227,
+        -0.016153,
+        0.36748,
+        -0.695899
+      ],
+      "strength": 0.0,
+      "avatar": "CT",
+      "personality": "Sailmaker who keeps a meticulous notebook.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Clove Tarn leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "cove-reed-v1",
+      "name": "Cove Reed",
+      "weights": [
+        0.161364,
+        0.599979,
+        0.322209,
+        0.028105,
+        -0.526966
+      ],
+      "strength": 0.0,
+      "avatar": "CRC",
+      "personality": "Glassblower who works one corner at a time.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Cove Reed leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "dune-sorrel-v1",
+      "name": "Dune Sorrel",
+      "weights": [
+        -0.538025,
+        1.007528,
+        -0.084732,
+        0.420427,
+        -0.722522
+      ],
+      "strength": 0.0,
+      "avatar": "DS",
+      "personality": "Bookbinder who works one corner at a time.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Dune Sorrel leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "ferro-beck-v1",
+      "name": "Ferro Beck",
+      "weights": [
+        0.092964,
+        0.598714,
+        0.291702,
+        0.086775,
+        -0.573216
+      ],
+      "strength": 0.0,
+      "avatar": "FB",
+      "personality": "Woodcarver who works one corner at a time.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Ferro Beck leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "floe-crest-v1",
+      "name": "Floe Crest",
+      "weights": [
+        -0.403737,
+        0.973742,
+        -0.09534,
+        0.440242,
+        -0.730441
+      ],
+      "strength": 0.0,
+      "avatar": "FC",
+      "personality": "Mosaic artist who works one corner at a time.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Floe Crest leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "glass-orris-v1",
+      "name": "Glass Orris",
+      "weights": [
+        -0.110182,
+        0.722142,
+        0.226049,
+        0.15401,
+        -0.599922
+      ],
+      "strength": 0.0,
+      "avatar": "GO",
+      "personality": "Wayfinder who leaves by the first open route.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Glass Orris leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "grove-lark-v1",
+      "name": "Grove Lark",
+      "weights": [
+        -0.345714,
+        0.915751,
+        -0.192591,
+        0.479785,
+        -0.762633
+      ],
+      "strength": 0.0,
+      "avatar": "GL",
+      "personality": "Tile setter who leaves by the first open route.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Grove Lark leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "ibis-grain-v1",
+      "name": "Ibis Grain",
+      "weights": [
+        -0.144771,
+        0.782484,
+        0.218368,
+        0.188113,
+        -0.607925
+      ],
+      "strength": 0.0,
+      "avatar": "IG",
+      "personality": "Harbor pilot who leaves by the first open route.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Ibis Grain leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "jade-way-v1",
+      "name": "Jade Way",
+      "weights": [
+        -0.279,
+        0.91841,
+        -0.16513,
+        0.423481,
+        -0.717566
+      ],
+      "strength": 0.0,
+      "avatar": "JW",
+      "personality": "Map conservator who leaves by the first open route.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Jade Way leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "ledge-starling-v1",
+      "name": "Ledge Starling",
+      "weights": [
+        -0.255625,
+        0.81862,
+        0.124042,
+        0.241943,
+        -0.640199
+      ],
+      "strength": 0.0,
+      "avatar": "LS",
+      "personality": "Watchmaker who always remembers the way back.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Ledge Starling leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "marsh-morrow-v1",
+      "name": "Marsh Morrow",
+      "weights": [
+        -0.178524,
+        0.823017,
+        -0.198563,
+        0.467864,
+        -0.763733
+      ],
+      "strength": 0.0,
+      "avatar": "MMM",
+      "personality": "Story collector who always remembers the way back.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Marsh Morrow leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "nettle-span-v1",
+      "name": "Nettle Span",
+      "weights": [
+        -0.357788,
+        0.915406,
+        0.154429,
+        0.199926,
+        -0.595216
+      ],
+      "strength": 0.0,
+      "avatar": "NS",
+      "personality": "Potter who always remembers the way back.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Nettle Span leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "onyx-gale-v1",
+      "name": "Onyx Gale",
+      "weights": [
+        -0.212793,
+        0.852318,
+        -0.267141,
+        0.520811,
+        -0.790356
+      ],
+      "strength": 0.0,
+      "avatar": "OG",
+      "personality": "Bridge builder who always remembers the way back.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Onyx Gale leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "pine-kepler-v1",
+      "name": "Pine Kepler",
+      "weights": [
+        -0.426188,
+        0.914141,
+        0.123923,
+        0.258597,
+        -0.641466
+      ],
+      "strength": 0.0,
+      "avatar": "PK",
+      "personality": "Naturalist who spots a gap before anyone else.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Pine Kepler leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "ridge-cormorant-v1",
+      "name": "Ridge Cormorant",
+      "weights": [
+        -0.078506,
+        0.818532,
+        -0.277749,
+        0.540627,
+        -0.798275
+      ],
+      "strength": 0.0,
+      "avatar": "RC",
+      "personality": "Gardener who spots a gap before anyone else.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Ridge Cormorant leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "sedge-shore-v1",
+      "name": "Sedge Shore",
+      "weights": [
+        -0.629334,
+        1.037569,
+        0.05827,
+        0.325832,
+        -0.668172
+      ],
+      "strength": 0.0,
+      "avatar": "SS",
+      "personality": "Clock repairer who spots a gap before anyone else.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Sedge Shore leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "amber-wick-v1",
+      "name": "Amber Wick",
+      "weights": [
+        0.439746,
+        0.43724,
+        0.352428,
+        0.035483,
+        -0.552395
+      ],
+      "strength": 0.28,
+      "avatar": "AW",
+      "personality": "Glassblower who keeps a meticulous notebook.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Amber Wick leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "bay-oriel-v1",
+      "name": "Bay Oriel",
+      "weights": [
+        -0.567059,
+        1.044502,
+        0.087179,
+        0.26755,
+        -0.621034
+      ],
+      "strength": 0.28,
+      "avatar": "BO",
+      "personality": "Bookbinder who keeps a meticulous notebook.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Bay Oriel leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "canvas-pike-v1",
+      "name": "Canvas Pike",
+      "weights": [
+        0.409971,
+        0.531157,
+        0.409865,
+        -0.006806,
+        -0.501507
+      ],
+      "strength": 0.28,
+      "avatar": "CP",
+      "personality": "Woodcarver who keeps a meticulous notebook.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Canvas Pike leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "cobalt-linn-v1",
+      "name": "Cobalt Linn",
+      "weights": [
+        -0.599585,
+        1.109034,
+        0.08545,
+        0.240645,
+        -0.586359
+      ],
+      "strength": 0.28,
+      "avatar": "CL",
+      "personality": "Mosaic artist who keeps a meticulous notebook.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Cobalt Linn leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "crag-flintwood-v1",
+      "name": "Crag Flintwood",
+      "weights": [
+        0.41396,
+        0.527023,
+        0.406409,
+        0.051592,
+        -0.541853
+      ],
+      "strength": 0.28,
+      "avatar": "CFR",
+      "personality": "Wayfinder who works one corner at a time.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Crag Flintwood leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "echo-strand-v1",
+      "name": "Echo Strand",
+      "weights": [
+        -0.463554,
+        1.11048,
+        0.141691,
+        0.180608,
+        -0.53298
+      ],
+      "strength": 0.28,
+      "avatar": "ES",
+      "personality": "Tile setter who works one corner at a time.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Echo Strand leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "field-roan-v1",
+      "name": "Field Roan",
+      "weights": [
+        0.283203,
+        0.647583,
+        0.367806,
+        0.118553,
+        -0.562655
+      ],
+      "strength": 0.28,
+      "avatar": "FR",
+      "personality": "Harbor pilot who works one corner at a time.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Field Roan leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "forge-pipit-v1",
+      "name": "Forge Pipit",
+      "weights": [
+        -0.403788,
+        1.087722,
+        0.111289,
+        0.140298,
+        -0.503873
+      ],
+      "strength": 0.28,
+      "avatar": "FPF",
+      "personality": "Map conservator who works one corner at a time.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Forge Pipit leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "glen-teal-v1",
+      "name": "Glen Teal",
+      "weights": [
+        0.321003,
+        0.705055,
+        0.387174,
+        0.152383,
+        -0.564753
+      ],
+      "strength": 0.28,
+      "avatar": "GT",
+      "personality": "Watchmaker who leaves by the first open route.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Glen Teal leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "hearth-bunting-v1",
+      "name": "Hearth Bunting",
+      "weights": [
+        -0.335331,
+        1.125612,
+        0.2056,
+        0.004142,
+        -0.397509
+      ],
+      "strength": 0.28,
+      "avatar": "HB",
+      "personality": "Story collector who leaves by the first open route.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Hearth Bunting leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "indigo-loom-v1",
+      "name": "Indigo Loom",
+      "weights": [
+        0.282538,
+        0.738324,
+        0.319899,
+        0.205939,
+        -0.591123
+      ],
+      "strength": 0.28,
+      "avatar": "IL",
+      "personality": "Potter who leaves by the first open route.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Indigo Loom leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "kite-ripple-v1",
+      "name": "Kite Ripple",
+      "weights": [
+        -0.233112,
+        1.065452,
+        0.239018,
+        -0.031327,
+        -0.382377
+      ],
+      "strength": 0.28,
+      "avatar": "KR",
+      "personality": "Bridge builder who leaves by the first open route.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Kite Ripple leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "linen-bell-v1",
+      "name": "Linen Bell",
+      "weights": [
+        0.252764,
+        0.832241,
+        0.377336,
+        0.16365,
+        -0.540235
+      ],
+      "strength": 0.28,
+      "avatar": "LB",
+      "personality": "Naturalist who always remembers the way back.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Linen Bell leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "mirth-low-v1",
+      "name": "Mirth Low",
+      "weights": [
+        -0.265638,
+        1.129984,
+        0.237288,
+        -0.058232,
+        -0.347702
+      ],
+      "strength": 0.28,
+      "avatar": "ML",
+      "personality": "Gardener who always remembers the way back.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Mirth Low leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "nimbus-lake-v1",
+      "name": "Nimbus Lake",
+      "weights": [
+        0.256752,
+        0.828107,
+        0.37388,
+        0.222047,
+        -0.580581
+      ],
+      "strength": 0.28,
+      "avatar": "NL",
+      "personality": "Clock repairer who always remembers the way back.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Nimbus Lake leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "opal-scout-v1",
+      "name": "Opal Scout",
+      "weights": [
+        -0.129607,
+        1.13143,
+        0.29353,
+        -0.118269,
+        -0.294323
+      ],
+      "strength": 0.28,
+      "avatar": "OS",
+      "personality": "Cartographer who spots a gap before anyone else.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Opal Scout preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "plume-flintwood-v1",
+      "name": "Plume Flintwood",
+      "weights": [
+        0.125995,
+        0.948666,
+        0.335277,
+        0.289009,
+        -0.601383
+      ],
+      "strength": 0.28,
+      "avatar": "PF",
+      "personality": "Kite maker who spots a gap before anyone else.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Plume Flintwood leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "rime-nook-v1",
+      "name": "Rime Nook",
+      "weights": [
+        -0.069841,
+        1.108672,
+        0.263128,
+        -0.158579,
+        -0.265216
+      ],
+      "strength": 0.28,
+      "avatar": "RN",
+      "personality": "Hill walker who spots a gap before anyone else.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Rime Nook preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "shell-ash-v1",
+      "name": "Shell Ash",
+      "weights": [
+        0.163795,
+        1.006139,
+        0.354646,
+        0.322839,
+        -0.60348
+      ],
+      "strength": 0.28,
+      "avatar": "SA",
+      "personality": "Sailmaker who spots a gap before anyone else.",
+      "tier": 0,
+      "rating": 1105,
+      "description": "Shell Ash leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "anvil-finch-v1",
+      "name": "Anvil Finch",
+      "weights": [
+        0.434071,
+        0.442767,
+        0.352839,
+        -0.020547,
+        -0.513233
+      ],
+      "strength": 0.55,
+      "avatar": "AF",
+      "personality": "Wayfinder who keeps a meticulous notebook.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Anvil Finch leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "birch-sol-v1",
+      "name": "Birch Sol",
+      "weights": [
+        0.119655,
+        1.044934,
+        0.287781,
+        0.320365,
+        -0.590689
+      ],
+      "strength": 0.55,
+      "avatar": "BS",
+      "personality": "Tile setter who keeps a meticulous notebook.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Birch Sol leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "cedar-glint-v1",
+      "name": "Cedar Glint",
+      "weights": [
+        0.430717,
+        0.41046,
+        0.28585,
+        0.058201,
+        -0.573049
+      ],
+      "strength": 0.55,
+      "avatar": "CG",
+      "personality": "Harbor pilot who keeps a meticulous notebook.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Cedar Glint leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "comet-ford-v1",
+      "name": "Comet Ford",
+      "weights": [
+        0.147743,
+        0.95241,
+        0.227299,
+        0.365021,
+        -0.642759
+      ],
+      "strength": 0.55,
+      "avatar": "CFC",
+      "personality": "Map conservator who keeps a meticulous notebook.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Comet Ford leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "dart-foxglove-v1",
+      "name": "Dart Foxglove",
+      "weights": [
+        0.292617,
+        0.502845,
+        0.183716,
+        0.145512,
+        -0.613323
+      ],
+      "strength": 0.55,
+      "avatar": "DF",
+      "personality": "Watchmaker who works one corner at a time.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Dart Foxglove leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "elm-junco-v1",
+      "name": "Elm Junco",
+      "weights": [
+        0.041085,
+        0.984579,
+        0.13167,
+        0.418241,
+        -0.675287
+      ],
+      "strength": 0.55,
+      "avatar": "EJ",
+      "personality": "Story collector who works one corner at a time.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Elm Junco leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "firth-nacre-v1",
+      "name": "Firth Nacre",
+      "weights": [
+        0.323075,
+        0.532145,
+        0.139552,
+        0.199692,
+        -0.634892
+      ],
+      "strength": 0.55,
+      "avatar": "FN",
+      "personality": "Potter who works one corner at a time.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Firth Nacre leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "flint-v1",
+      "name": "Flint",
+      "description": "Looks for chances to hit an exposed checker.",
+      "weights": [
+        0.508285,
+        0.346373,
+        0.425926,
+        -0.050682,
+        -0.518616
+      ],
+      "avatar": "F",
+      "strength": 0.55,
+      "personality": "Keeps a tally of improbable hits.",
+      "tier": 1,
+      "rating": 1215
+    },
+    {
+      "id": "frost-gorse-v1",
+      "name": "Frost Gorse",
+      "weights": [
+        0.102984,
+        0.953662,
+        0.094012,
+        0.43833,
+        -0.689111
+      ],
+      "strength": 0.55,
+      "avatar": "FG",
+      "personality": "Bridge builder who works one corner at a time.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Frost Gorse leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "glow-rind-v1",
+      "name": "Glow Rind",
+      "weights": [
+        0.277268,
+        0.537239,
+        0.008744,
+        0.273598,
+        -0.680733
+      ],
+      "strength": 0.55,
+      "avatar": "GRG",
+      "personality": "Naturalist who leaves by the first open route.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Glow Rind leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "helix-wold-v1",
+      "name": "Helix Wold",
+      "weights": [
+        0.088618,
+        0.89854,
+        -0.03029,
+        0.478146,
+        -0.727206
+      ],
+      "strength": 0.55,
+      "avatar": "HW",
+      "personality": "Gardener who leaves by the first open route.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Helix Wold leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "iris-flintwood-v1",
+      "name": "Iris Flintwood",
+      "weights": [
+        0.240151,
+        0.602983,
+        0.002649,
+        0.251659,
+        -0.649316
+      ],
+      "strength": 0.55,
+      "avatar": "IF",
+      "personality": "Clock repairer who leaves by the first open route.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Iris Flintwood leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "keel-v1",
+      "name": "Keel",
+      "description": "Prioritizes anchors in your home board.",
+      "weights": [
+        0.065405,
+        1.150752,
+        0.387807,
+        -0.35451,
+        -0.11112
+      ],
+      "avatar": "K",
+      "strength": 0.55,
+      "personality": "Checks the wind before leaving harbor.",
+      "tier": 1,
+      "rating": 1215
+    },
+    {
+      "id": "knoll-brass-v1",
+      "name": "Knoll Brass",
+      "weights": [
+        0.082943,
+        0.904067,
+        -0.029879,
+        0.422115,
+        -0.688044
+      ],
+      "strength": 0.55,
+      "avatar": "KB",
+      "personality": "Cartographer who always remembers the way back.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Knoll Brass leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "lumen-crick-v1",
+      "name": "Lumen Crick",
+      "weights": [
+        0.236797,
+        0.570676,
+        -0.064339,
+        0.330407,
+        -0.709133
+      ],
+      "strength": 0.55,
+      "avatar": "LC",
+      "personality": "Kite maker who always remembers the way back.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Lumen Crick leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "mica-v1",
+      "name": "Mica",
+      "description": "Favors moves that leave fewer blots in contact.",
+      "weights": [
+        -0.733164,
+        1.100654,
+        0.024714,
+        0.360196,
+        -0.681822
+      ],
+      "avatar": "M",
+      "strength": 0.55,
+      "personality": "Records hazards in a small field journal.",
+      "tier": 1,
+      "rating": 1215
+    },
+    {
+      "id": "mist-robin-v1",
+      "name": "Mist Robin",
+      "weights": [
+        0.111031,
+        0.811543,
+        -0.090362,
+        0.466771,
+        -0.740115
+      ],
+      "strength": 0.55,
+      "avatar": "MR",
+      "personality": "Hill walker who always remembers the way back.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Mist Robin leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "mortar-v1",
+      "name": "Mortar",
+      "description": "Favors making points in the home board.",
+      "weights": [
+        0.132353,
+        1.066356,
+        0.34814,
+        0.35693,
+        -0.611226
+      ],
+      "avatar": "MM",
+      "strength": 0.55,
+      "personality": "Notices how small structures fit together.",
+      "tier": 1,
+      "rating": 1215
+    },
+    {
+      "id": "north-vellum-v1",
+      "name": "North Vellum",
+      "weights": [
+        0.098698,
+        0.663062,
+        -0.166474,
+        0.417718,
+        -0.749406
+      ],
+      "strength": 0.55,
+      "avatar": "NV",
+      "personality": "Sailmaker who always remembers the way back.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "North Vellum leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "orchard-plume-v1",
+      "name": "Orchard Plume",
+      "weights": [
+        0.004373,
+        0.843712,
+        -0.185991,
+        0.519992,
+        -0.772643
+      ],
+      "strength": 0.55,
+      "avatar": "OPO",
+      "personality": "Glassblower who spots a gap before anyone else.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Orchard Plume leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "quartz-furze-v1",
+      "name": "Quartz Furze",
+      "weights": [
+        0.129155,
+        0.692361,
+        -0.210637,
+        0.471898,
+        -0.770975
+      ],
+      "strength": 0.55,
+      "avatar": "QF",
+      "personality": "Bookbinder who spots a gap before anyone else.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Quartz Furze leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "river-yarrow-v1",
+      "name": "River Yarrow",
+      "weights": [
+        0.066272,
+        0.812795,
+        -0.223649,
+        0.540081,
+        -0.786466
+      ],
+      "strength": 0.55,
+      "avatar": "RY",
+      "personality": "Woodcarver who spots a gap before anyone else.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "River Yarrow leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "slate-bloom-v1",
+      "name": "Slate Bloom",
+      "weights": [
+        0.083348,
+        0.697456,
+        -0.341445,
+        0.545805,
+        -0.816816
+      ],
+      "strength": 0.55,
+      "avatar": "SB",
+      "personality": "Mosaic artist who spots a gap before anyone else.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Slate Bloom leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "swift-v1",
+      "name": "Swift",
+      "description": "Looks for chances to bring back checkers forward.",
+      "weights": [
+        0.044564,
+        0.729499,
+        -0.411483,
+        0.600246,
+        -0.844033
+      ],
+      "avatar": "S",
+      "strength": 0.55,
+      "personality": "Packs light for the long way home.",
+      "tier": 1,
+      "rating": 1215
+    },
+    {
+      "id": "ash-brindle-v1",
+      "name": "Ash Brindle",
+      "weights": [
+        0.471244,
+        0.413648,
+        0.422738,
+        -0.076093,
+        -0.484535
+      ],
+      "strength": 0.78,
+      "avatar": "AB",
+      "personality": "Watchmaker who keeps a meticulous notebook.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Ash Brindle makes more points at home and leaves fewer blots in contact."
+    },
+    {
+      "id": "bramble-firth-v1",
+      "name": "Bramble Firth",
+      "weights": [
+        0.156828,
+        1.015816,
+        0.35768,
+        0.264819,
+        -0.56199
+      ],
+      "strength": 0.78,
+      "avatar": "BF",
+      "personality": "Story collector who keeps a meticulous notebook.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Bramble Firth leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "chalk-rue-v1",
+      "name": "Chalk Rue",
+      "weights": [
+        0.334887,
+        0.541266,
+        0.387453,
+        -0.068634,
+        -0.46351
+      ],
+      "strength": 0.78,
+      "avatar": "CR",
+      "personality": "Potter who keeps a meticulous notebook.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Chalk Rue leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "copper-thorne-v1",
+      "name": "Copper Thorne",
+      "weights": [
+        0.051913,
+        1.083217,
+        0.328901,
+        0.238187,
+        -0.53322
+      ],
+      "strength": 0.78,
+      "avatar": "CTC",
+      "personality": "Bridge builder who keeps a meticulous notebook.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Copper Thorne leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "dew-kestrel-v1",
+      "name": "Dew Kestrel",
+      "weights": [
+        0.367088,
+        0.605798,
+        0.410139,
+        -0.094306,
+        -0.42378
+      ],
+      "strength": 0.78,
+      "avatar": "DK",
+      "personality": "Naturalist who works one corner at a time.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Dew Kestrel leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "ember-rook-v1",
+      "name": "Ember Rook",
+      "weights": [
+        0.115555,
+        1.087532,
+        0.358093,
+        0.178423,
+        -0.485745
+      ],
+      "strength": 0.78,
+      "avatar": "ER",
+      "personality": "Gardener who works one corner at a time.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Ember Rook leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "flare-dell-v1",
+      "name": "Flare Dell",
+      "weights": [
+        0.323024,
+        0.646124,
+        0.346181,
+        -0.100252,
+        -0.408323
+      ],
+      "strength": 0.78,
+      "avatar": "FD",
+      "personality": "Clock repairer who works one corner at a time.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Flare Dell leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "garnet-kite-v1",
+      "name": "Garnet Kite",
+      "weights": [
+        0.102933,
+        1.067642,
+        0.300641,
+        0.138386,
+        -0.462542
+      ],
+      "strength": 0.78,
+      "avatar": "GK",
+      "personality": "Cartographer who leaves by the first open route.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Garnet Kite leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "grain-arbor-v1",
+      "name": "Grain Arbor",
+      "weights": [
+        0.28765,
+        0.7471,
+        0.406936,
+        -0.202044,
+        -0.315609
+      ],
+      "strength": 0.78,
+      "avatar": "GA",
+      "personality": "Kite maker who leaves by the first open route.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Grain Arbor preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "hemlock-spring-v1",
+      "name": "Hemlock Spring",
+      "weights": [
+        0.099001,
+        1.108401,
+        0.367901,
+        0.002504,
+        -0.362082
+      ],
+      "strength": 0.78,
+      "avatar": "HS",
+      "personality": "Hill walker who leaves by the first open route.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Hemlock Spring leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "islet-tern-v1",
+      "name": "Islet Tern",
+      "weights": [
+        0.28604,
+        0.750025,
+        0.406797,
+        -0.203148,
+        -0.314127
+      ],
+      "strength": 0.78,
+      "avatar": "IT",
+      "personality": "Sailmaker who leaves by the first open route.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Islet Tern preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "lace-fernwood-v1",
+      "name": "Lace Fernwood",
+      "weights": [
+        0.128832,
+        1.051109,
+        0.374269,
+        -0.032692,
+        -0.352855
+      ],
+      "strength": 0.78,
+      "avatar": "LF",
+      "personality": "Glassblower who always remembers the way back.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Lace Fernwood leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "lunar-clay-v1",
+      "name": "Lunar Clay",
+      "weights": [
+        0.149683,
+        0.877643,
+        0.371512,
+        -0.195689,
+        -0.293102
+      ],
+      "strength": 0.78,
+      "avatar": "LCL",
+      "personality": "Bookbinder who always remembers the way back.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Lunar Clay preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "moth-pumice-v1",
+      "name": "Moth Pumice",
+      "weights": [
+        0.023917,
+        1.11851,
+        0.345489,
+        -0.059325,
+        -0.324084
+      ],
+      "strength": 0.78,
+      "avatar": "MP",
+      "personality": "Woodcarver who always remembers the way back.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Moth Pumice preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "oak-pebble-v1",
+      "name": "Oak Pebble",
+      "weights": [
+        0.181883,
+        0.942174,
+        0.394198,
+        -0.221362,
+        -0.253373
+      ],
+      "strength": 0.78,
+      "avatar": "OP",
+      "personality": "Mosaic artist who always remembers the way back.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Oak Pebble preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "parch-moss-v1",
+      "name": "Parch Moss",
+      "weights": [
+        0.087559,
+        1.122825,
+        0.374681,
+        -0.119088,
+        -0.27661
+      ],
+      "strength": 0.78,
+      "avatar": "PM",
+      "personality": "Wayfinder who spots a gap before anyone else.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Parch Moss preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "quill-shale-v1",
+      "name": "Quill Shale",
+      "weights": [
+        0.137819,
+        0.982501,
+        0.33024,
+        -0.227307,
+        -0.237916
+      ],
+      "strength": 0.78,
+      "avatar": "QS",
+      "personality": "Tile setter who spots a gap before anyone else.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Quill Shale preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "rose-cinder-v1",
+      "name": "Rose Cinder",
+      "weights": [
+        0.074936,
+        1.102935,
+        0.317229,
+        -0.159125,
+        -0.253407
+      ],
+      "strength": 0.78,
+      "avatar": "RCR",
+      "personality": "Harbor pilot who spots a gap before anyone else.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Rose Cinder preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "spruce-dapple-v1",
+      "name": "Spruce Dapple",
+      "weights": [
+        0.102446,
+        1.083477,
+        0.390995,
+        -0.329099,
+        -0.145201
+      ],
+      "strength": 0.78,
+      "avatar": "SD",
+      "personality": "Map conservator who spots a gap before anyone else.",
+      "tier": 1,
+      "rating": 1215,
+      "description": "Spruce Dapple preserves more deep anchors and leaves fewer blots in contact."
+    },
+    {
+      "id": "aster-moss-v1",
+      "name": "Aster Moss",
+      "weights": [
+        -0.598557,
+        1.068093,
+        0.016868,
+        0.379127,
+        -0.688894
+      ],
+      "strength": 1.0,
+      "avatar": "AM",
+      "personality": "Naturalist who keeps a meticulous notebook.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Aster Moss leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "briar-knot-v1",
+      "name": "Briar Knot",
+      "weights": [
+        0.083405,
+        0.734081,
+        -0.277641,
+        0.468319,
+        -0.756701
+      ],
+      "strength": 1.0,
+      "avatar": "BK",
+      "personality": "Gardener who keeps a meticulous notebook.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Briar Knot leaves fewer blots in contact and brings back checkers forward sooner."
+    },
+    {
+      "id": "cinder-fell-v1",
+      "name": "Cinder Fell",
+      "weights": [
+        -0.524501,
+        1.098925,
+        0.107862,
+        0.302473,
+        -0.624357
+      ],
+      "strength": 1.0,
+      "avatar": "CF",
+      "personality": "Clock repairer who keeps a meticulous notebook.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Cinder Fell leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "coral-aven-v1",
+      "name": "Coral Aven",
+      "weights": [
+        -0.014168,
+        0.829656,
+        -0.242888,
+        0.421337,
+        -0.70846
+      ],
+      "strength": 1.0,
+      "avatar": "CA",
+      "personality": "Cartographer who works one corner at a time.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Coral Aven leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "drift-loam-v1",
+      "name": "Drift Loam",
+      "weights": [
+        -0.416682,
+        1.031706,
+        0.137961,
+        0.326506,
+        -0.651052
+      ],
+      "strength": 1.0,
+      "avatar": "DL",
+      "personality": "Kite maker who works one corner at a time.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Drift Loam leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "fern-plover-v1",
+      "name": "Fern Plover",
+      "weights": [
+        0.056816,
+        0.862144,
+        -0.150164,
+        0.341224,
+        -0.641514
+      ],
+      "strength": 1.0,
+      "avatar": "FP",
+      "personality": "Hill walker who works one corner at a time.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Fern Plover leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "flax-fen-v1",
+      "name": "Flax Fen",
+      "weights": [
+        -0.443609,
+        1.08918,
+        0.132915,
+        0.359103,
+        -0.658204
+      ],
+      "strength": 1.0,
+      "avatar": "FF",
+      "personality": "Sailmaker who works one corner at a time.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Flax Fen leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "gilt-run-v1",
+      "name": "Gilt Run",
+      "weights": [
+        0.051536,
+        0.870427,
+        -0.144084,
+        0.280837,
+        -0.59884
+      ],
+      "strength": 1.0,
+      "avatar": "GR",
+      "personality": "Glassblower who leaves by the first open route.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Gilt Run leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "granite-skiff-v1",
+      "name": "Granite Skiff",
+      "weights": [
+        -0.301979,
+        1.083567,
+        0.185839,
+        0.358569,
+        -0.646652
+      ],
+      "strength": 1.0,
+      "avatar": "GS",
+      "personality": "Bookbinder who leaves by the first open route.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Granite Skiff leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "hollow-peak-v1",
+      "name": "Hollow Peak",
+      "weights": [
+        0.054947,
+        0.93936,
+        -0.013291,
+        0.124604,
+        -0.478909
+      ],
+      "strength": 1.0,
+      "avatar": "HP",
+      "personality": "Woodcarver who leaves by the first open route.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Hollow Peak leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "ivory-dusk-v1",
+      "name": "Ivory Dusk",
+      "weights": [
+        -0.236614,
+        1.05375,
+        0.152119,
+        0.377761,
+        -0.659373
+      ],
+      "strength": 1.0,
+      "avatar": "ID",
+      "personality": "Mosaic artist who leaves by the first open route.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Ivory Dusk leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "lake-hush-v1",
+      "name": "Lake Hush",
+      "weights": [
+        0.09212,
+        0.910241,
+        0.056608,
+        0.069058,
+        -0.450211
+      ],
+      "strength": 1.0,
+      "avatar": "LH",
+      "personality": "Wayfinder who always remembers the way back.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Lake Hush leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "maple-dent-v1",
+      "name": "Maple Dent",
+      "weights": [
+        -0.162558,
+        1.084582,
+        0.243113,
+        0.301107,
+        -0.594835
+      ],
+      "strength": 1.0,
+      "avatar": "MD",
+      "personality": "Tile setter who always remembers the way back.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Maple Dent leaves fewer blots in contact and passes on more hitting chances."
+    },
+    {
+      "id": "myrtle-wharf-v1",
+      "name": "Myrtle Wharf",
+      "weights": [
+        -0.005453,
+        1.005816,
+        0.091361,
+        0.022076,
+        -0.401969
+      ],
+      "strength": 1.0,
+      "avatar": "MW",
+      "personality": "Harbor pilot who always remembers the way back.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Myrtle Wharf leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "ocher-jet-v1",
+      "name": "Ocher Jet",
+      "weights": [
+        -0.054739,
+        1.017363,
+        0.273212,
+        0.325141,
+        -0.62153
+      ],
+      "strength": 1.0,
+      "avatar": "OJ",
+      "personality": "Map conservator who always remembers the way back.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Ocher Jet leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "pewter-drift-v1",
+      "name": "Pewter Drift",
+      "weights": [
+        0.065532,
+        1.038304,
+        0.184085,
+        -0.058038,
+        -0.335023
+      ],
+      "strength": 1.0,
+      "avatar": "PD",
+      "personality": "Watchmaker who spots a gap before anyone else.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Pewter Drift leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "reef-linden-v1",
+      "name": "Reef Linden",
+      "weights": [
+        -0.081666,
+        1.074837,
+        0.268166,
+        0.357738,
+        -0.628682
+      ],
+      "strength": 1.0,
+      "avatar": "RL",
+      "personality": "Story collector who spots a gap before anyone else.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Reef Linden leaves fewer blots in contact and makes more points at home."
+    },
+    {
+      "id": "sable-kite-v1",
+      "name": "Sable Kite",
+      "weights": [
+        0.060252,
+        1.046588,
+        0.190164,
+        -0.118425,
+        -0.292349
+      ],
+      "strength": 1.0,
+      "avatar": "SK",
+      "personality": "Potter who spots a gap before anyone else.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Sable Kite leaves fewer blots in contact and preserves more deep anchors."
+    },
+    {
+      "id": "willow-rail-v1",
+      "name": "Willow Rail",
+      "weights": [
+        0.059964,
+        1.069225,
+        0.32109,
+        0.357203,
+        -0.61713
+      ],
+      "strength": 1.0,
+      "avatar": "WR",
+      "personality": "Bridge builder who spots a gap before anyone else.",
+      "tier": 2,
+      "rating": 1300,
+      "description": "Willow Rail leaves fewer blots in contact and makes more points at home."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "equityWeight": 20.844153,
+  "profiles": [
+    {
+      "id": "flint-v1",
+      "name": "Flint",
+      "description": "Looks for chances to hit an exposed checker.",
+      "weights": [0.508285, 0.346373, 0.425926, -0.050682, -0.518616]
+    },
+    {
+      "id": "mica-v1",
+      "name": "Mica",
+      "description": "Favors moves that leave fewer blots in contact.",
+      "weights": [-0.733164, 1.100654, 0.024714, 0.360196, -0.681822]
+    },
+    {
+      "id": "mortar-v1",
+      "name": "Mortar",
+      "description": "Favors making points in the home board.",
+      "weights": [0.132353, 1.066356, 0.34814, 0.35693, -0.611226]
+    },
+    {
+      "id": "swift-v1",
+      "name": "Swift",
+      "description": "Looks for chances to bring back checkers forward.",
+      "weights": [0.044564, 0.729499, -0.411483, 0.600246, -0.844033]
+    },
+    {
+      "id": "keel-v1",
+      "name": "Keel",
+      "description": "Prioritizes anchors in your home board.",
+      "weights": [0.065405, 1.150752, 0.387807, -0.35451, -0.11112]
+    }
+  ]
+}

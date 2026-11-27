@@ -1,6 +1,6 @@
 # Phase 1 evidence
 
-Updated November 26, 2026. **Phase 1 remains open.** The attached Arkadium archive passed integrity checks. Xcode 27.2 and the iOS 27.2 SDK are active. The functional run now targets iOS Simulator, with physical-device offline and performance validation deferred.
+Updated November 26, 2026. **The engine proof of concept passed on the simulator and on a physical iPhone.** The attached Arkadium archive passed integrity checks. Any separate dataset access terms remain a Phase 3 dependency.
 
 ## Matchroom and future interface styles
 
@@ -38,14 +38,13 @@ Matchroom is the MVP interface. The design and implementation plan keep game sta
 - CocoaPods installed 88 pods and generated the Xcode workspace, the native-module provider, and the resource bundle configuration. Bundler and CocoaPods lockfiles capture the versions used.
 - Open Sage's C++ core and the Objective-C++ wrapper compiled for ARM64 iOS against SDK 27.2. The React Native Objective-C++ bridge compiled against the generated Codegen and CocoaPods headers for ARM64 iOS Simulator. These are compile checks.
 - Xcode built both the CocoaPods aggregate and the app in ARM64 iOS Simulator Release configuration. The app bundle is about 34 MB on disk. Inspection verified the simulator executable, the packaged JavaScript, all 24 model files, the bearoff table, the Open Sage license, and the React Native and Hermes frameworks. The Simulator ZIP contains an ad-hoc-signed copy for local testing.
-- The install command itself was run and failed because this session could not initialize a CoreSimulator device set. No simulator launch, on-screen benchmark run, or simulator timing was observed.
-- macOS lists iOS 27.2 simulator runtime records, but `simctl` from this session repeatedly reported `CoreSimulatorService` connection refused. The functional Simulator run is pending. [Apple simulator guidance](https://developer.apple.com/documentation/Xcode/running-your-app-on-simulated-or-physical-devices)
+- The user installed the Release Simulator ZIP and shared its benchmark screen from iPhone 17. The first response was 70.0 ms and the 2-ply opening p95 was 18.51 ms.
+- The user ran all eight benchmark cases on an iPhone 15 Pro (`NTU03LL/A`, iOS 27.2) and confirmed it was offline. First response was 82.0 ms. Visible p95 values ranged from 0.03 to 0.56 ms. The 2-ply bear-off case returned three legal positions and its timing fell below the screenshot. These synthetic fixtures establish a device baseline. Full-match latency and responsiveness remain Phase 2 checks.
 
-## Phase 1 exit still required
+## Follow-up checks
 
-1. Cold-start the Release app in an iPhone simulator, run all four benchmark positions, and record results and simulator timings.
-2. Review the simulator evidence before starting the playable game. Run the physical-device offline and latency checks later.
-3. Byte-level archive verification is complete. Review any separate account access notice if one was shown before relying on the logs for commercial profile development.
+1. Verify full-match offline play, responsiveness, and save/resume on a physical iPhone in Phase 2.
+2. Review any separate account access notice if one was shown before relying on the logs for commercial profile development.
 
 ## Execution decisions
 

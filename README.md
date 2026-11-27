@@ -1,10 +1,24 @@
-# Backgammon Phase 1
+# Backgammon
 
-An iOS proof of concept for the Matchroom MVP. The screen exercises the Open Sage mobile C API from a React Native TurboModule. It loads its models and bearoff database from an app resource bundle and evaluates on a serial native queue. This project is the benchmark increment.
+Matchroom is an offline iOS backgammon app. Play standard matches against 100 fictional opponents or the original Open Sage engine. Career, adjustable Practice, tournaments, local multiplayer, history, replay, and estimated match analysis use on-device storage and the bundled engine.
 
-## Set up the proof of concept
+## Project status and roadmap
 
-Use full Xcode with the iOS Simulator runtime, a Node 24 release supported by React Native 0.88.1, Python 3.12 or later, and Bundler. A paired iPhone is needed for later hardware validation.
+The full release brief and current evidence are in [Requirements](REQUIREMENTS.md), [Progress](PROGRESS.md), and [Validation](VALIDATION.md).
+
+- [Phase 1 evidence](docs/evidence/phase-1.md) records the offline benchmark on iPhone 15 Pro.
+- [Architecture](docs/architecture.md) describes the boundaries for the playable game and later phases.
+- [Phase 2 implementation plan](docs/superpowers/plans/2026-11-26-phase-2.md) records device feedback and the Increment 2.3 review checkpoint.
+- [Approved functionality and decisions](docs/approved-functionality.md) records behaviors to preserve in later phases.
+- [Phase 3 evidence](docs/evidence/phase-3.md) records the archive audit, fitting workflow, and pilot validation.
+- [Career evidence](docs/evidence/phase-4.md) records the progression and migration behavior.
+- [Roster calibration](docs/evidence/phase-5.md) records the 100 profiles and strength estimates.
+- [App Store draft](docs/release/app-store.md) contains listing copy and submission follow-up.
+- [Feature backlog](docs/backlog.md) tracks later roadmap work and ideas awaiting approval.
+
+## Set up the app
+
+Use full Xcode, a Node 24 release supported by React Native 0.88.1, Python 3.12 or later, and Bundler. A paired iPhone is needed for hardware validation. The commands below are for a fresh checkout.
 
 ```sh
 npm ci
@@ -15,11 +29,17 @@ bundle exec pod install
 open Backgammon.xcworkspace
 ```
 
-The preparation script downloads the pinned, hash-checked Open Sage source and creates the offline asset bundle. It also accepts an existing source archive with `--archive`. No Arkadium files are required for this benchmark.
+The preparation script downloads the pinned, hash-checked Open Sage source and creates the offline asset bundle. It also accepts an existing source archive with `--archive`. The baseline opponent uses the bundled engine assets.
 
-In Xcode, select an iPhone simulator. Set **Product > Scheme > Edit Scheme > Run > Build Configuration** to **Release**. Run the app and tap **Run benchmark**. Release loads its packaged JavaScript without Metro. Record the first response and each row's p50, p95, and timeout count as simulator results.
+## One-pass iPhone review
 
-For later hardware validation, sign and install the Release app on an iPhone. Stop the debugger, enable Airplane Mode with Wi-Fi off, and relaunch from the Home Screen. Repeat under sustained use. The current native API supports 1- and 2-ply and caps requests at one second. The benchmark displays censored percentiles and continues when a sample times out.
+1. Open `ios/Backgammon.xcworkspace`, select your physical iPhone, confirm **Release**, and press **⌘R**. Unplug, enable Airplane Mode with Wi-Fi off, then reopen Backgammon.
+2. Start a five-point Career match with any opponent. Return Home and start a short Practice match at a different difficulty. Force-quit during a draft and confirm each mode restores its own board, roll, and opponent.
+3. Check that the board, scores, and turn controls fit together. Watch sequential AI animation. Try a hit, bar reentry, Undo, and the cube when available. Repeat with Reduce Motion or VoiceOver enabled.
+4. Complete a Career match and check rating, first wins, achievements and collection progress. Complete Practice and confirm it adds history while leaving the rating unchanged. Check checker and cube decisions and replay in **History**, and the rating trend and dice totals under **Stats**.
+5. Confirm the installed app name and icon. Capture App Store screenshots from the approved Release build.
+
+The Phase 1 benchmark remains in `src/ui/benchmark/BenchmarkScreen.tsx` with its fixture tests. The current entry screen is Matchroom.
 
 ## Verify locally
 

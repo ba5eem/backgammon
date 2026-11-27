@@ -1,0 +1,405 @@
+import React, { useState } from 'react';
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  Share,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { usePreferences } from './PreferencesProvider';
+import {
+  animationSpeeds,
+  appearances,
+  boardThemes,
+  selectPalette,
+  type BoardTheme,
+} from './preferences';
+
+import {
+  AboutPanel,
+  FeedbackPanel,
+  SupportPanel,
+} from './SettingsSupportPanels';
+import { releaseSupport, type ReleaseSupport } from './supportConfig';
+
+type DataAction = 'career' | 'practice' | 'discard-practice';
+const dataActions: readonly [DataAction, string, string][] = [
+  [
+    'career',
+    'Reset Career',
+    'This removes your local Career rating, match history, achievements, tournaments and saved Career match. Practice is kept.',
+  ],
+  [
+    'practice',
+    'Reset Practice',
+    'This removes your Practice history, stats and saved Practice match. Career is kept.',
+  ],
+  [
+    'discard-practice',
+    'Delete saved Practice match',
+    'This removes only the unfinished Practice match and its moves.',
+  ],
+];
+
+export function SettingsScreen({
+  onBack,
+  onDice,
+  onLocal,
+  onTraining,
+  onDataAction,
+  releaseConfig = releaseSupport,
+  exportData,
+  diagnostic,
+}: {
+  onBack(): void;
+  onDice?(): void;
+  onLocal?(): void;
+  onTraining?(): void;
+  onDataAction?(action: DataAction): Promise<void>;
+  releaseConfig?: ReleaseSupport;
+  exportData?(): string;
+  diagnostic(): string;
+}) {
+  const { app, preferences, update, scheme } = usePreferences();
+  const [page, setPage] = useState<
+    'settings' | 'about' | 'support' | 'feedback'
+  >('settings');
+  const [shareError, setShareError] = useState(false);
+  const title = {
+    settings: 'Settings',
+    about: 'About Matchroom',
+    support: 'Support development',
+    feedback: 'Feedback',
+  }[page];
+  const txt = { color: app.text };
+  const [dataMessage, setDataMessage] = useState('');
+  function action(
+    label: string,
+    onPress: () => void,
+    selected?: boolean,
+    disabled?: boolean,
+  ) {
+    return (
+      <Pressable
+        key={label}
+        accessibilityRole="button"
+        accessibilityState={{ selected, disabled }}
+        disabled={disabled}
+        onPress={onPress}
+        style={[
+          s.action,
+          {
+            borderColor: selected ? app.accent : app.line,
+            backgroundColor: selected ? app.highlight : app.panel,
+          },
+        ]}
+      >
+        <Text style={txt}>{label}</Text>
+      </Pressable>
+    );
+  }
+  function toggle(label: string, value: boolean, set: (next: boolean) => void) {
+    return (
+      <View key={label} style={s.toggle}>
+        <Text style={[s.toggleText, txt]}>{label}</Text>
+        <Switch
+          accessibilityLabel={label}
+          value={value}
+          onValueChange={set}
+          trackColor={{ true: app.accent }}
+        />
+      </View>
+    );
+  }
+  function section(label: string) {
+    return (
+      <Text accessibilityRole="header" style={[s.section, txt]}>
+        {label}
+      </Text>
+    );
+  }
+  function send(message: string) {
+    setShareError(false);
+    Share.share({ message }).catch(() => setShareError(true));
+  }
+
+  return (
+    <SafeAreaView style={[s.safe, { backgroundColor: app.background }]}>
+      <View style={s.header}>
+        {action(
+          'Back',
+          page === 'settings' ? onBack : () => setPage('settings'),
+        )}
+        <Text accessibilityRole="header" style={[s.title, txt]}>
+          {title}
+        </Text>
+      </View>
+      <ScrollView contentContainerStyle={s.content}>
+        {page === 'settings' && (
+          <>
+            {section('Appearance')}
+            <View style={s.choices}>
+              {appearances.map(value =>
+                action(
+                  value === 'system'
+                    ? 'Follow system'
+                    : value === 'light'
+                    ? 'Light'
+                    : 'Dark',
+                  () => update({ appearance: value }),
+                  preferences.appearance === value,
+                ),
+              )}
+            </View>
+            {section('Board theme')}
+            <View style={s.choices}>
+              {(Object.keys(boardThemes) as BoardTheme[]).map(value => {
+                const { board } = selectPalette(scheme, value);
+                const selected = preferences.boardTheme === value;
+                return (
+                  <Pressable
+                    key={value}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected }}
+                    onPress={() => update({ boardTheme: value })}
+                    style={[
+                      s.theme,
+                      {
+                        backgroundColor: app.panel,
+                        borderColor: selected ? app.accent : app.line,
+                      },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        s.preview,
+                        {
+                          backgroundColor: board.panel,
+                          borderColor: board.line,
+                        },
+                      ]}
+                    >
+                      {[
+                        board.pointDark,
+                        board.pointLight,
+                        board.pointDark,
+                        board.pointLight,
+                      ].map((color, index) => (
+                        <View
+                          key={index}
+                          style={[s.previewPoint, { borderTopColor: color }]}
+                        />
+                      ))}
+                      <View
+                        style={[s.checker, { backgroundColor: board.player }]}
+                      />
+                      <View
+                        style={[s.checker, { backgroundColor: board.opponent }]}
+                      />
+                    </View>
+                    <Text style={txt}>{boardThemes[value]}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {section('Checker animation')}
+            <View style={s.choices}>
+              {animationSpeeds.map(value =>
+                action(
+                  value.charAt(0).toUpperCase() + value.slice(1),
+                  () => update({ animation: value }),
+                  preferences.animation === value,
+                ),
+              )}
+            </View>
+            {toggle('Reduce motion', preferences.reducedMotion, reducedMotion =>
+              update({ reducedMotion }),
+            )}
+            {section('Gameplay')}
+            {toggle('Roll dice automatically', preferences.autoRoll, autoRoll =>
+              update({ autoRoll }),
+            )}
+            {toggle(
+              'Play forced moves automatically',
+              preferences.autoForced,
+              autoForced => update({ autoForced }),
+            )}
+            {toggle(
+              'Confirm forced turns automatically',
+              preferences.autoConfirm,
+              autoConfirm => update({ autoConfirm }),
+            )}
+            {toggle('Show legal moves', preferences.legalMoves, legalMoves =>
+              update({ legalMoves }),
+            )}
+            {toggle('Show pip counts', preferences.pipCount, pipCount =>
+              update({ pipCount }),
+            )}
+            {toggle(
+              'Show point numbers',
+              preferences.pointNumbers,
+              pointNumbers => update({ pointNumbers }),
+            )}
+            {toggle(
+              'Highlight the last AI move',
+              preferences.lastMove,
+              lastMove => update({ lastMove }),
+            )}
+            {toggle(
+              'Mirror the board',
+              preferences.reverseBoard,
+              reverseBoard => update({ reverseBoard }),
+            )}
+            {toggle(
+              'Physical dice for new Practice matches',
+              preferences.practiceManualDice,
+              practiceManualDice => update({ practiceManualDice }),
+            )}
+            {toggle('Drag checkers', preferences.dragMoves, dragMoves =>
+              update({ dragMoves }),
+            )}
+            {section('Audio and haptics')}
+            {toggle('Dice sounds', preferences.diceSound, diceSound =>
+              update({ diceSound }),
+            )}
+            {toggle('Checker sounds', preferences.checkerSound, checkerSound =>
+              update({ checkerSound }),
+            )}
+            {toggle(
+              'Game completion sounds',
+              preferences.completionSound,
+              completionSound => update({ completionSound }),
+            )}
+            {toggle('Haptic feedback', preferences.haptics, haptics =>
+              update({ haptics }),
+            )}
+            {onTraining && action('Training', onTraining)}
+            {section('Matchroom')}
+            {onDice && action('Dice statistics', onDice)}
+            {onLocal && action('Local multiplayer', onLocal)}
+            {section('Local data')}
+            {exportData &&
+              action('Export local career and practice data', () =>
+                send(exportData()),
+              )}
+            {onDataAction &&
+              dataActions.map(([kind, label, explanation]) =>
+                action(label, () =>
+                  Alert.alert(label, explanation, [
+                    { text: 'Cancel', style: 'cancel' },
+                    {
+                      text: label,
+                      style: 'destructive',
+                      onPress: () => {
+                        setDataMessage('');
+                        onDataAction(kind).then(
+                          () => setDataMessage('Local data updated.'),
+                          () => setDataMessage('Could not update local data.'),
+                        );
+                      },
+                    },
+                  ]),
+                ),
+              )}
+            {!!dataMessage && (
+              <Text accessibilityRole="alert" style={txt}>
+                {dataMessage}
+              </Text>
+            )}
+            {action('About and privacy', () => setPage('about'))}
+            {action('Feedback', () => setPage('feedback'))}
+            {action('Support development', () => setPage('support'))}
+          </>
+        )}
+        {page === 'about' && (
+          <AboutPanel
+            config={releaseConfig}
+            action={action}
+            section={section}
+            onSupport={() => setPage('support')}
+          />
+        )}
+        {page === 'support' && (
+          <SupportPanel
+            config={releaseConfig}
+            action={action}
+            section={section}
+          />
+        )}
+        {page === 'feedback' && (
+          <FeedbackPanel
+            config={releaseConfig}
+            action={action}
+            section={section}
+            toggle={toggle}
+            diagnostic={diagnostic}
+          />
+        )}
+        {shareError && (
+          <Text accessibilityRole="alert" style={txt}>
+            Could not open the share sheet.
+          </Text>
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const s = StyleSheet.create({
+  safe: { flex: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
+  title: { fontSize: 26, fontWeight: '800', flexShrink: 1 },
+  content: { padding: 16, gap: 12 },
+  section: { fontSize: 18, fontWeight: '700', marginTop: 10 },
+  choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  action: {
+    minHeight: 44,
+    borderRadius: 10,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+    justifyContent: 'center',
+  },
+  theme: {
+    minWidth: 110,
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 8,
+    gap: 6,
+  },
+  preview: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    borderWidth: 1,
+    borderRadius: 5,
+    padding: 3,
+  },
+  previewPoint: {
+    width: 0,
+    height: 0,
+    borderLeftWidth: 7,
+    borderRightWidth: 7,
+    borderTopWidth: 20,
+    borderLeftColor: 'transparent',
+    borderRightColor: 'transparent',
+  },
+  checker: { width: 11, height: 11, borderRadius: 6 },
+  toggle: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  toggleText: { fontSize: 15, flexShrink: 1 },
+});

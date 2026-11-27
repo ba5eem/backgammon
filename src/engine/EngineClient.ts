@@ -22,7 +22,15 @@ type AnalysisResult = { id: string; elapsedMs: number } & (
     }
   | {
       kind: 'cube';
-      analysis: { optimal_action: string; optimal_equity: number };
+      analysis: {
+        optimal_action: string;
+        optimal_equity: number;
+        should_double: boolean;
+        should_take: boolean;
+        equity_nd?: number;
+        equity_dt?: number;
+        equity_dp?: number;
+      };
     }
 );
 

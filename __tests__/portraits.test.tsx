@@ -1,0 +1,65 @@
+import React from 'react';
+import { StyleSheet } from 'react-native';
+import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { roster } from '../src/opponents/roster';
+import { OpponentAvatar } from '../src/ui/portraits/OpponentAvatar';
+import { portraitFor, portraitIdentity } from '../src/ui/portraits/portrait';
+
+test('gives each calibrated opponent a distinct portrait without consuming gameplay randomness', () => {
+  const random = jest.spyOn(Math, 'random');
+  try {
+    const identities = roster.map(({ id }) => portraitIdentity(id));
+    const artwork = roster.map(({ id }) => portraitFor(id));
+    expect(random).not.toHaveBeenCalled();
+    expect(new Set(artwork.map(value => JSON.stringify(value))).size).toBe(100);
+
+    for (const [index, left] of identities.entries()) {
+      expect(left).not.toEqual(portraitIdentity('unknown'));
+      for (const right of identities.slice(index + 1)) {
+        // Compare only large, recognizable traits. Fine expression details do
+        // not count toward the distance between two portraits.
+        const distance = left
+          .slice(0, 8)
+          .filter((value, trait) => value !== right[trait]);
+        expect(distance.length).toBeGreaterThanOrEqual(3);
+      }
+    }
+  } finally {
+    random.mockRestore();
+  }
+});
+
+test('pins portrait identity by ID and covers the Open Sage fallback', () => {
+  // Appearance tuple positions are a versioned format. Reordering the roster
+  // or updating opponent ratings must never alter them.
+  const ids = ['open-sage', ...roster.map(opponent => opponent.id)].sort();
+  const pinned = JSON.stringify(
+    ids.map(id => [id, portraitIdentity(id), portraitFor(id)]),
+  );
+  let checksum = 0;
+  for (const character of pinned) {
+    checksum = (checksum * 31 + character.charCodeAt(0)) % 2147483647;
+  }
+  expect(checksum).toBe(1248684924);
+  expect(portraitFor(undefined)).toEqual(portraitFor('open-sage'));
+  expect(portraitFor('retired-profile')).toEqual(portraitFor('open-sage'));
+});
+
+test('renders the same decorative avatar geometry at roster and profile sizes', async () => {
+  let view!: ReactTestRenderer;
+  await act(async () => {
+    view = create(<OpponentAvatar opponentId="flint-v1" size={32} />);
+  });
+  const avatar = () =>
+    view.root.findAllByProps({ testID: 'opponent-avatar' })[0];
+  const style = () => StyleSheet.flatten(avatar().props.style);
+  expect(avatar().props.accessibilityElementsHidden).toBe(true);
+  expect(style().width).toBe(32);
+  const count = avatar().props.children.length;
+  await act(async () =>
+    view.update(<OpponentAvatar opponentId="flint-v1" size={88} />),
+  );
+  expect(style().width).toBe(88);
+  expect(avatar().props.children).toHaveLength(count);
+  await act(async () => view.unmount());
+});

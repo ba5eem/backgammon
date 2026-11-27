@@ -45,7 +45,8 @@
     "jsSrcsDir": "specs",
     "ios": {
       "modulesProvider": {
-        "NativeBackgammonEngine": "RCTNativeBackgammonEngine"
+        "NativeBackgammonEngine": "RCTNativeBackgammonEngine",
+        "NativeActiveMatchStorage": "RCTNativeActiveMatchStorage"
       }
     }
   }

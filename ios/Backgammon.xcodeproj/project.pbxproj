@@ -7,8 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		18D57A4A5224432A81896035 /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = 18D57A4A5224432A81896036 /* ThirdPartyNotices.txt */; };
+		18D57A4A5224432A81896031 /* MatchroomFeedback.m in Sources */ = {isa = PBXBuildFile; fileRef = 18D57A4A5224432A81896032 /* MatchroomFeedback.m */; };
+		18D57A4A5224432A81896033 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 18D57A4A5224432A81896034 /* AVFoundation.framework */; };
 		0C80B921A6F3F58F76C31292 /* libPods-Backgammon.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-Backgammon.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		4F0930922EC846E19899E391 /* RCTNativeActiveMatchStorage.mm in Sources */ = {isa = PBXBuildFile; fileRef = 23BA8420B08F4928A382AE6C /* RCTNativeActiveMatchStorage.mm */; };
 		60CE67C65B2ED52C70885FCA /* RCTNativeBackgammonEngine.mm in Sources */ = {isa = PBXBuildFile; fileRef = DAFF91C564063FE5E0A6C9DA /* RCTNativeBackgammonEngine.mm */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EE2CA45674006654EF /* SceneDelegate.swift */; };
@@ -17,17 +21,21 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		18D57A4A5224432A81896036 /* ThirdPartyNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Backgammon/ThirdPartyNotices.txt; sourceTree = "<group>"; };
+		18D57A4A5224432A81896032 /* MatchroomFeedback.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MatchroomFeedback.m; path = Backgammon/MatchroomFeedback.m; sourceTree = "<group>"; };
+		18D57A4A5224432A81896034 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		13B07F961A680F5B00A75B9A /* Backgammon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Backgammon.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Backgammon/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Backgammon/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = Backgammon/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		23BA8420B08F4928A382AE6C /* RCTNativeActiveMatchStorage.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = RCTNativeActiveMatchStorage.mm; path = Backgammon/RCTNativeActiveMatchStorage.mm; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-Backgammon.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Backgammon.debug.xcconfig"; path = "Target Support Files/Pods-Backgammon/Pods-Backgammon.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-Backgammon.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Backgammon.release.xcconfig"; path = "Target Support Files/Pods-Backgammon/Pods-Backgammon.release.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-Backgammon.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Backgammon.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Backgammon/AppDelegate.swift; sourceTree = "<group>"; };
 		761780EE2CA45674006654EF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SceneDelegate.swift; path = Backgammon/SceneDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Backgammon/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		DAFF91C564063FE5E0A6C9DA /* RCTNativeBackgammonEngine.mm */ = {isa = PBXFileReference; includeInIndex = 1; name = RCTNativeBackgammonEngine.mm; path = Backgammon/RCTNativeBackgammonEngine.mm; sourceTree = "<group>"; };
+		DAFF91C564063FE5E0A6C9DA /* RCTNativeBackgammonEngine.mm */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.cpp.objcpp; name = RCTNativeBackgammonEngine.mm; path = Backgammon/RCTNativeBackgammonEngine.mm; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -36,6 +44,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				18D57A4A5224432A81896033 /* AVFoundation.framework in Frameworks */,
 				0C80B921A6F3F58F76C31292 /* libPods-Backgammon.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -51,8 +60,11 @@
 				761780EE2CA45674006654EF /* SceneDelegate.swift */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
+				18D57A4A5224432A81896036 /* ThirdPartyNotices.txt */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 				DAFF91C564063FE5E0A6C9DA /* RCTNativeBackgammonEngine.mm */,
+				18D57A4A5224432A81896032 /* MatchroomFeedback.m */,
+				23BA8420B08F4928A382AE6C /* RCTNativeActiveMatchStorage.mm */,
 			);
 			name = Backgammon;
 			sourceTree = "<group>";
@@ -60,6 +72,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				18D57A4A5224432A81896034 /* AVFoundation.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-Backgammon.a */,
 			);
@@ -166,6 +179,7 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				18D57A4A5224432A81896035 /* ThirdPartyNotices.txt in Resources */,
 				94915495C18435C0BE15B9C0 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -255,6 +269,8 @@
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 				761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */,
 				60CE67C65B2ED52C70885FCA /* RCTNativeBackgammonEngine.mm in Sources */,
+				18D57A4A5224432A81896031 /* MatchroomFeedback.m in Sources */,
+				4F0930922EC846E19899E391 /* RCTNativeActiveMatchStorage.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -268,6 +284,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6257C22D4Z;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Backgammon/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
@@ -280,8 +297,9 @@
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
+					"-lsqlite3",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.cyclebyte.backgammon.test;
 				PRODUCT_NAME = Backgammon;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -298,6 +316,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6257C22D4Z;
 				INFOPLIST_FILE = Backgammon/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -309,8 +328,9 @@
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
+					"-lsqlite3",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.cyclebyte.backgammon.test;
 				PRODUCT_NAME = Backgammon;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;

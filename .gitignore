@@ -77,3 +77,6 @@ yarn-error.log
 # Pinned Open Sage build inputs
 /ios/Engine/vendor/
 /ios/Engine/assets/
+
+# Python data tooling
+__pycache__/
