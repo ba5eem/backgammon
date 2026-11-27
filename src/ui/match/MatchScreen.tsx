@@ -482,8 +482,12 @@ export function MatchScreen({
           : selected === null
           ? 'Select a checker.'
           : selected === 'bar'
-          ? 'Tap a highlighted point to reenter.'
-          : 'Select a highlighted destination.';
+          ? preferences.legalMoves
+            ? 'Tap a highlighted point to reenter.'
+            : 'Choose an entry point.'
+          : preferences.legalMoves
+          ? 'Select a highlighted destination.'
+          : 'Select a destination.';
       if (game.phase === 'roll' && lastTurn) {
         detail = `AI rolled ${lastTurn.dice.join('–')}${
           lastTurn.passed
@@ -721,6 +725,15 @@ export function MatchScreen({
           roll={game.phase === 'move' ? game.dice : undefined}
           steps={playback?.steps ?? (game.phase === 'move' ? game.steps : [])}
           fontScale={fontScale}
+          animationMs={
+            reducedMotion !== false ||
+            preferences.reducedMotion ||
+            selectedMotion.moveMs === 0
+              ? 0
+              : fastForward
+              ? 75
+              : 130
+          }
         />
       </View>
       <Text

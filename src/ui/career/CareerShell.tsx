@@ -154,49 +154,55 @@ function Home({
             const name =
               getRosterOpponent(match.profileId)?.name ?? 'Open Sage';
             return (
-              <View key={mode} style={s.savedRow}>
-                <OpponentAvatar opponentId={match.profileId} size={32} />
-                <View style={ui.stretch}>
-                  <Text style={ui.body}>
-                    {modeLabel(mode)} · {name}
-                  </Text>
-                  <Text style={ui.tag}>
-                    {match.score.player}–{match.score.opponent} · Game{' '}
-                    {match.gameNumber} · To {match.target}
-                  </Text>
+              <View key={mode} style={ui.stack}>
+                <View style={s.savedRow}>
+                  <OpponentAvatar opponentId={match.profileId} size={32} />
+                  <View style={ui.stretch}>
+                    <Text style={ui.body}>
+                      {modeLabel(mode)} · {name}
+                    </Text>
+                    <Text style={ui.tag}>
+                      {match.score.player}–{match.score.opponent} · Game{' '}
+                      {match.gameNumber} · To {match.target}
+                    </Text>
+                  </View>
                 </View>
-                <Action
-                  label={`Resume ${mode}`}
-                  testID={`resume-${mode}`}
-                  onPress={() => onResume(mode)}
-                  disabled={busy}
-                  secondary={index > 0}
-                />
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`Resign ${mode} match`}
-                  testID={`resign-${mode}`}
-                  disabled={busy}
-                  style={s.inlineAction}
-                  onPress={() => {
-                    Alert.alert(
-                      `Resign ${mode} match?`,
-                      mode === 'career'
-                        ? 'This records a loss and updates your career rating.'
-                        : 'This records a practice loss in your history.',
-                      [
-                        { text: 'Keep playing', style: 'cancel' },
-                        {
-                          text: 'Resign',
-                          style: 'destructive',
-                          onPress: () => onResign(mode),
-                        },
-                      ],
-                    );
-                  }}
-                >
-                  <Text style={ui.muted}>Resign</Text>
-                </Pressable>
+                <View style={s.savedRow}>
+                  <View style={ui.stretch}>
+                    <Action
+                      label={`Resume ${mode}`}
+                      testID={`resume-${mode}`}
+                      onPress={() => onResume(mode)}
+                      disabled={busy}
+                      secondary={index > 0}
+                    />
+                  </View>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Resign ${mode} match`}
+                    testID={`resign-${mode}`}
+                    disabled={busy}
+                    style={s.inlineAction}
+                    onPress={() => {
+                      Alert.alert(
+                        `Resign ${mode} match?`,
+                        mode === 'career'
+                          ? 'This records a loss and updates your career rating.'
+                          : 'This records a practice loss in your history.',
+                        [
+                          { text: 'Keep playing', style: 'cancel' },
+                          {
+                            text: 'Resign',
+                            style: 'destructive',
+                            onPress: () => onResign(mode),
+                          },
+                        ],
+                      );
+                    }}
+                  >
+                    <Text style={ui.muted}>Resign</Text>
+                  </Pressable>
+                </View>
               </View>
             );
           })}
@@ -323,22 +329,33 @@ function Home({
       </View>
       {recent.length > 0 && (
         <View style={ui.panel}>
-          <Text accessibilityRole="header" style={ui.title}>Recent results</Text>
+          <Text accessibilityRole="header" style={ui.title}>
+            Recent results
+          </Text>
           {recent.map((match, index) => (
             <Pressable
               key={match.id}
               accessibilityRole="button"
-              accessibilityLabel={`${match.opponentName}, ${match.winner === 'player' ? 'win' : 'loss'}. Review match.`}
-              testID={index === 0 ? 'review-last-match' : `review-recent-${match.id}`}
+              accessibilityLabel={`${match.opponentName}, ${
+                match.winner === 'player' ? 'win' : 'loss'
+              }. Review match.`}
+              testID={
+                index === 0 ? 'review-last-match' : `review-recent-${match.id}`
+              }
               style={({ pressed }) => [s.recentRow, pressed && s.dimmed]}
               onPress={() => onReview(match.id)}
             >
               <OpponentAvatar opponentId={match.opponentId} size={34} />
               <View style={ui.stretch}>
                 <Text style={ui.body}>{match.opponentName}</Text>
-                <Text style={ui.tag}>{modeLabel(match.mode)} · {match.winner === 'player' ? 'Win' : 'Loss'}</Text>
+                <Text style={ui.tag}>
+                  {modeLabel(match.mode)} ·{' '}
+                  {match.winner === 'player' ? 'Win' : 'Loss'}
+                </Text>
               </View>
-              <Text style={ui.number}>{match.score.player}–{match.score.opponent}</Text>
+              <Text style={ui.number}>
+                {match.score.player}–{match.score.opponent}
+              </Text>
             </Pressable>
           ))}
         </View>
@@ -460,7 +477,10 @@ export function CareerShell({
   );
   const now = new Date();
   const today = dailyOpponent(
-    `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
+    `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
+      2,
+      '0',
+    )}-${String(now.getDate()).padStart(2, '0')}`,
   );
   const reviewMatch = records.find(record => record.id === reviewId);
   const recentCareer = progress.rated.slice(-10);
@@ -819,7 +839,12 @@ const createStyles = (matchroom: Palette) =>
     progressMetrics: { paddingTop: 5 },
     links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     historyRow: { flexDirection: 'row', alignItems: 'center' },
-  recentRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
+    recentRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      minHeight: 48,
+    },
     summary: { alignItems: 'flex-end' },
     dimmed: { opacity: 0.65 },
     tabBar: {

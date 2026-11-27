@@ -141,7 +141,10 @@ export function useActiveMatch(storage: ActiveMatchStorage) {
       const { start, buffered } = clock.current;
       const foregroundMs =
         expected && !expected.result
-          ? Math.round(buffered + (start === null ? 0 : now - start))
+          ? Math.max(
+              0,
+              Math.round(buffered + (start === null ? 0 : now - start)),
+            )
           : 0;
       clock.current = { start: start === null ? null : now, buffered: 0 };
       nextWrite.current = {

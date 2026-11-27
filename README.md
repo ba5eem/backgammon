@@ -18,14 +18,13 @@ The full release brief and current evidence are in [Requirements](REQUIREMENTS.m
 
 ## Set up the app
 
-Use full Xcode, a Node 24 release supported by React Native 0.88.1, Python 3.12 or later, and Bundler. A paired iPhone is needed for hardware validation. The commands below are for a fresh checkout.
+Use full Xcode, Node 24, Python 3.12 or later and Homebrew CocoaPods. A paired iPhone is needed for hardware validation. The commands below are for a fresh checkout on Apple Silicon.
 
 ```sh
 npm ci
 python3 scripts/prepare_sage.py
-bundle install
 cd ios
-bundle exec pod install
+/opt/homebrew/bin/pod install
 open Backgammon.xcworkspace
 ```
 

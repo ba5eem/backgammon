@@ -1,6 +1,6 @@
 # Backgammon architecture
 
-Matchroom is the offline iPhone MVP. Standard matches support the original engine opponent and five human-derived pilot profiles on the shared engine. Later phases add career progression and a calibrated roster of approximately 100 fictional opponents.
+Matchroom runs on iPhone with a shared native engine, a calibrated roster of 100 fictional opponents, rated Career and adjustable Practice. The five pilot profiles and the original Open Sage opponent remain available.
 
 ## Phase 1 baseline
 
@@ -19,11 +19,11 @@ Use one serializable game state with a stable match ID, turn and revision identi
 
 Use one board coordinate system throughout the game. At the engine boundary, translate player perspective, bar counts, cube ownership, and away scores explicitly. Match returned boards against legal final positions and keep a deterministic tie-break when move orders reach the same result. On timeout, engine failure, or an unmatched result, use an available legal turn and expose a diagnostic. Ignore responses for an earlier turn or revision. On resume during an AI turn, reissue the request using the saved position and roll.
 
-## Later extension points
+## Release expansion
 
-- **Modes and match formats.** Use explicit match options where needed. Future modes can compose the same rules and store their own match records. Add variant-specific rules only with an approved variant.
-- **Replay, analysis, and practice.** Keep accepted actions and explicit rolls reproducible. Introduce a historical action log, analysis records, and practice setup when their features need them.
+- **Modes and match formats.** Career runs fixed-strength five-point matches. Practice can use physical dice, analysis hints or assistance. Pass-and-play uses the same rules with its own save and results. Tournaments reference stable rated Career match IDs and advance idempotently when their results become durable.
+- **Replay, analysis, and practice.** SQLite snapshot V3 preserves older match and career saves and adds journals of accepted actions, explicit dice and automated play. A migrated active match starts logging at its saved state. Replay reads the recorded state without changing results. Training uses standalone positions and the same Open Sage analysis.
 - **Opponents and skill.** The pilot weights checker features within a strength-specific engine equity band. Strength controls the band and the equity weight. A stable per-turn draw is independent of dice. A versioned profile ID stays with the saved match, with legacy saves using Open Sage. Cube play uses the existing engine.
-- **Settings and appearance.** Matchroom honors system Reduce Motion. Configurable gameplay haptics, Career Circuit, and Analysis Studio remain future Settings work. Add preferences as approved settings arrive.
+- **Settings and appearance.** System, light and dark appearance are independent of seven board palettes. UserDefaults stores preferences, local tournament state and pass-and-play data on the device. Haptics and audio are opt-in. Career Circuit and Analysis Studio remain possible future interface styles.
 
 Use targeted Jest fixtures before implementing each behavior. Review the [approved functionality record](approved-functionality.md) before changing shared code and obtain approval for conflicts. Keep physical Release builds and manual iPhone checks with the user. Preserve the current signing, CocoaPods, and native engine setup. Record each increment's verified behavior, known issues, and next checkpoint in its plan.

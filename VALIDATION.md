@@ -5,11 +5,36 @@ Record commands, environment, result and relevant artifacts here before marking 
 ## Baseline
 
 - Physical iPhone evidence from the prior phases lives in [Phase 1](docs/evidence/phase-1.md) and [approved functionality](docs/approved-functionality.md).
-- Previous automated baseline reported 75 passing tests after the AI playback adjustment. A fresh baseline for the expanded release scope is running.
-- The first simulator probe returned CoreSimulator service connection errors in the restricted shell. Retrying with desktop simulator access.
-
 - Fresh Jest baseline: 13 suites and 75 tests passed.
 - Baseline simulator Release build succeeded with Xcode for iPhone 17e (iOS 27.2), `CODE_SIGNING_ALLOWED=NO`. The uncompressed baseline simulator app measured 55,308 KiB by `du -sk`. Log: `/private/tmp/matchroom-baseline-build.log`. Physical Release from the earlier session measured 34 MiB by `du -sh` and cannot be compared to the simulator artifact.
 - Moving into feature work, 20 automated suites with 102 tests passed. Additions since that run have their own focused verification before final validation.
 - Production iOS Metro output compiled to optimized Hermes bytecode and evaluated locally for V2-to-V3 journal restoration with preserved dice and replayed position. The desktop Hermes probe averaged 52.4 ms for fresh decode of 100 synthetic journals totaling 1,839,543 ASCII bytes over 30 runs. This excludes simulator launch and device I/O.
 - Avatar contact sheet and geometry evidence: [portraits](docs/evidence/portraits/).
+
+## Release integration
+
+- Ran the React Native Jest suite. The final run passed 116 tests in 26 suites. TypeScript and scoped ESLint passed. Tests cover duplicate-input protections, drag geometry, fair dice combinatorics, separate Career/Practice state, V1/V2 migrations, accepted-action replay, physical dice isolation, rated tournament restoration, settings persistence, and disabled-by-default haptics.
+- The Python Arkadium replay, style fitting, and calibration suites passed 13 tests in total. No change to the pinned Open Sage engine or to the measured five-point opponent policy warrants rerunning the existing 3,000-match ladder.
+- The macOS native Open Sage smoke script passed the local checker, match-score cube, missing asset, malformed input and eight case/depth timings. Host timing p95 ranged from 0.020 to 0.819 ms. Log at `/private/tmp/matchroom-evidence/engine-smoke.log`. This is not an iPhone performance measurement.
+- Xcode produced an unsigned ARM64 iPhoneOS Release build. This verifies device-SDK compilation and linking. It does not verify provisioning, installation or execution on a physical phone.
+- The expanded Release ran on the iPhone 17e simulator with iOS 27.2. Observed the Career dashboard. Corrected the rank label that clipped in the initial light-mode capture. Inspected the independent native visual fixture in gameplay, including the dark Chrome board with full controls visible. The fixture uses real production components and synthetic data and is absent from the shipping Metro entry.
+- The native XCUITest harness compiled. Its first simulator run failed before invoking any test with `XCTDaemonErrorDomain Code=18` while waiting for accessibility. Enabled accessibility and retried. The runner aborted while preparing tests. Do not count these as executed UI tests. Logs and .xcresult bundles at `/private/tmp/matchroom-evidence/smoke-17e*`.
+- The iPhone 18 Pro Max simulator reported a runtime data migration failure after 22 minutes. Direct installation and launch succeeded afterward. The rendered light Ivory board fit on the display. Subsequent XCTest on that device changed appearance and the board theme, started a rated Career match, force-closed the app and resumed the board. One test passed. UI test result at `/private/tmp/matchroom-evidence/smoke-18pro-max.xcresult`.
+
+## Performance evidence
+
+- The final simulator app used 55,488 KiB on disk versus 55,308 KiB at baseline on the same host. Both simulator executables contain arm64 and x86_64. Gzip with no filename metadata measured 644,624 bytes for the baseline Hermes bundle and 733,944 bytes for the expanded bundle. The unsigned arm64 iPhoneOS Release used 34,748 KiB.
+- The original vector avatar module plus descriptors compresses to 5,094 bytes in isolation. No avatar SDK or raster portrait set was added. A 100-portrait desktop geometry pass measured 0.271 ms p50 and 1.810 ms p95. [Portrait methods](docs/evidence/portraits/README.md)
+- 500 timed host samples after warm-up measured 3.041 ms p50 and 8.235 ms p95 for 64-entrant tournament construction, before caching each deterministic draw within a single sort. The same probe measured 0.026 ms p50 and 0.194 ms p95 for opening checker sequence generation. These are desktop Node readings, independent of startup, simulator rendering or battery.
+- App launch-to-interaction, device RSS, frame pacing, energy, list scroll and Instruments comparisons are open. OS launch logs, synthetic screenshots, and engine smoke timings are not substitutes.
+
+- The [visual review](docs/evidence/release/README.md) records both simulator sizes, distinct board palettes and separate captures of Career, opponent list, profiles, brackets, result review, Stats and Settings. The screen review also caught a narrow Continue-playing row. Its identity and actions now use separate rows.
+- On iPhone 17e, a separately installed build with the unmodified Release JS started with a synthetic V1 SQLite save and showed Resume Practice before and after termination. Its V1 database compared byte-for-byte equal to the original fixture after both launches. The QA installation has a separate bundle ID. This does not use any user save or physical data.
+- The full original directive matches REQUIREMENTS.md byte-for-byte after reversing the numbered heading IDs and stripping surrounding whitespace. PROGRESS.md contains all 49 IDs in the original order.
+
+## Native results and release gates
+
+- iPhone 18 Pro Max, iOS 27.2: three XCTest journeys passed. They covered appearance and Chrome selection followed by Career restore, a genuine Open Sage Training recommendation, and completion of a seeded rated game with result review. The last test migrated the V2 fixture to V3, recorded exactly one rated match, and persisted a rating change from 1200 to 1213 after winning 5–0. The three xcresult bundles are under /private/tmp/matchroom-evidence/.
+- Latest-source Xcode Release builds succeeded for iPhone Simulator and generic iPhoneOS with signing disabled. The Release bundle contains the engine assets, third-party notices and a privacy manifest with tracking disabled.
+- VoiceOver and maximum Dynamic Type, device startup, memory and frame pacing, the full native journey matrix, and signed physical run remain open. Data export uses versioned JSON. Standard match-file exchange and completed-turn Practice undo remain open.
+- App Store submission requires a public privacy policy and support details, along with review of the logged-in Arkadium archive conditions. The public dataset card identifies CC BY 4.0. Its archive gate requires signing in to read the access conditions. [Apple App Privacy](https://developer.apple.com/help/app-store-connect/reference/app-information/app-privacy) · [Arkadium dataset card](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon)

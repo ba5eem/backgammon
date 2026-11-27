@@ -58,4 +58,50 @@ final class MatchroomSmoke: XCTestCase {
         XCTAssertTrue(board.waitForExistence(timeout: 8))
         capture("restored-board")
     }
+
+    func testTrainingUsesBundledEngine() {
+        XCTAssertTrue(button("open-settings").waitForExistence(timeout: 25))
+        button("open-settings").tap()
+        let training = button("Training")
+        reveal(training)
+        training.tap()
+        let checker = button("Practice checker play")
+        XCTAssertTrue(checker.waitForExistence(timeout: 10))
+        checker.tap()
+        let hint = button("Hint")
+        reveal(hint)
+        hint.tap()
+        let recommendation = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Suggested turn:")
+        ).firstMatch
+        reveal(recommendation)
+        XCTAssertTrue(recommendation.exists)
+        capture("offline-engine-training")
+    }
+}
+
+// This case is selected explicitly after the isolated simulator app is seeded.
+final class MatchroomSeededSmoke: XCTestCase {
+    func testCompletesRatedMatchAndOpensReview() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "com.cyclebyte.backgammon.final-qa")
+        app.launch()
+
+        let resume = app.buttons["resume-career"]
+        XCTAssertTrue(resume.waitForExistence(timeout: 25))
+        resume.tap()
+        let lastChecker = app.buttons["point-1"]
+        XCTAssertTrue(lastChecker.waitForExistence(timeout: 10))
+        lastChecker.tap()
+        app.buttons["off-player"].tap()
+        app.buttons["confirm"].tap()
+        XCTAssertTrue(app.staticTexts["You win the match"].waitForExistence(timeout: 10))
+        app.buttons["review-match"].tap()
+        XCTAssertTrue(app.staticTexts["Match review"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["Won 5–0"].exists)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "rated-match-review"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
 }

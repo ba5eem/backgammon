@@ -164,6 +164,7 @@ export function SettingsScreen({
                   <Pressable
                     key={value}
                     accessibilityRole="button"
+                    accessibilityLabel={boardThemes[value]}
                     accessibilityState={{ selected }}
                     onPress={() => update({ boardTheme: value })}
                     style={[

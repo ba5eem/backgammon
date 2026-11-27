@@ -216,8 +216,11 @@ export function MatchReview({
           </Text>
           {headToHead && (
             <Text style={ui.muted}>
-              Career head-to-head today · {headToHead.wins} wins ·{' '}
-              {headToHead.losses} losses
+              {`Career head-to-head today · ${headToHead.wins} ${
+                headToHead.wins === 1 ? 'win' : 'wins'
+              } · ${headToHead.losses} ${
+                headToHead.losses === 1 ? 'loss' : 'losses'
+              }`}
             </Text>
           )}
           {achievements.map(item => (

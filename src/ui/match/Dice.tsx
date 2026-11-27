@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 import { diceForTurn, type Roll } from '../../game/dice';
 import { type Move } from '../../game/rules';
 import { usePreferences } from '../preferences/PreferencesProvider';
@@ -12,38 +12,58 @@ export function Dice({
   roll,
   steps,
   fontScale,
+  animationMs,
 }: {
   roll?: Roll;
   steps: readonly Move[];
   fontScale: number;
+  animationMs: number;
 }) {
   const { board: matchroom } = usePreferences();
   const styles = useMemo(() => createStyles(matchroom), [matchroom]);
   const spent = steps.map(step => step.die);
   const height = Math.max(dieSize, 22 * fontScale);
+  const [reveal] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    if (!roll || !animationMs) {
+      reveal.setValue(1);
+      return;
+    }
+    reveal.setValue(0);
+    const timing = Animated.timing(reveal, {
+      toValue: 1,
+      duration: animationMs,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: true,
+    });
+    timing.start();
+    return () => timing.stop();
+  }, [roll, animationMs, reveal]);
   return (
     <View testID="turn-dice-slot" style={[styles.row, { minHeight: height }]}>
-      {roll &&
-        diceForTurn(roll).map((die, index) => {
-          const consumed = spent.indexOf(die);
-          if (consumed >= 0) spent.splice(consumed, 1);
-          return (
-            <View
-              key={index}
-              accessible
-              accessibilityLabel={`Die ${die}, ${
-                consumed >= 0 ? 'used' : 'available'
-              }`}
-              style={[
-                styles.die,
-                { minHeight: height },
-                consumed >= 0 && styles.spent,
-              ]}
-            >
-              <Text style={styles.value}>{die}</Text>
-            </View>
-          );
-        })}
+      <Animated.View style={[styles.values, { opacity: reveal }]}>
+        {roll &&
+          diceForTurn(roll).map((die, index) => {
+            const consumed = spent.indexOf(die);
+            if (consumed >= 0) spent.splice(consumed, 1);
+            return (
+              <View
+                key={index}
+                accessible
+                accessibilityLabel={`Die ${die}, ${
+                  consumed >= 0 ? 'used' : 'available'
+                }`}
+                style={[
+                  styles.die,
+                  { minHeight: height },
+                  consumed >= 0 && styles.spent,
+                ]}
+              >
+                <Text style={styles.value}>{die}</Text>
+              </View>
+            );
+          })}
+      </Animated.View>
     </View>
   );
 }
@@ -54,8 +74,8 @@ const createStyles = (matchroom: Palette) =>
       flexDirection: 'row',
       justifyContent: 'flex-end',
       width: 4 * dieSize + 3 * dieGap,
-      gap: dieGap,
     },
+    values: { flexDirection: 'row', gap: dieGap },
     die: {
       width: dieSize,
       borderRadius: 8,

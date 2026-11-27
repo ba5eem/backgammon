@@ -3,7 +3,7 @@
  * simulator. It uses production views with synthetic, isolated state.
  */
 import React from 'react';
-import { AppRegistry, ScrollView, Settings } from 'react-native';
+import { AppRegistry, ScrollView, Settings, StyleSheet } from 'react-native';
 import {
   initialWindowMetrics,
   SafeAreaProvider,
@@ -25,6 +25,12 @@ import {
   usePreferences,
 } from '../../src/ui/preferences/PreferencesProvider';
 import { SettingsScreen } from '../../src/ui/preferences/SettingsScreen';
+import {
+  boardThemes,
+  defaultPreferences,
+  savePreferences,
+  type BoardTheme,
+} from '../../src/ui/preferences/preferences';
 
 const noop = () => {};
 const opponent = roster[22];
@@ -69,8 +75,10 @@ function Screen() {
     );
   if (selected === 'profile')
     return (
-      <SafeAreaView style={{ flex: 1, backgroundColor: app.background }}>
-        <ScrollView contentContainerStyle={{ padding: 16 }}>
+      <SafeAreaView
+        style={[styles.profile, { backgroundColor: app.background }]}
+      >
+        <ScrollView contentContainerStyle={styles.profileContent}>
           <OpponentSetup
             opponent={opponent}
             mode="career"
@@ -127,3 +135,22 @@ function VisualFixture() {
 }
 
 AppRegistry.registerComponent('Backgammon', () => VisualFixture);
+
+const styles = StyleSheet.create({
+  profile: { flex: 1 },
+  profileContent: { padding: 16 },
+});
+
+const fixtureAppearance = Settings.get('matchroom.fixtureAppearance');
+const fixtureTheme = Settings.get('matchroom.fixtureTheme');
+if (fixtureAppearance === 'light' || fixtureAppearance === 'dark') {
+  savePreferences(Settings, {
+    ...defaultPreferences,
+    appearance: fixtureAppearance,
+    boardTheme:
+      typeof fixtureTheme === 'string' &&
+      Object.hasOwn(boardThemes, fixtureTheme)
+        ? (fixtureTheme as BoardTheme)
+        : defaultPreferences.boardTheme,
+  });
+}

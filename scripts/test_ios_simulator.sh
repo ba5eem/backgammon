@@ -30,4 +30,4 @@ xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" "$app"
 xcodebuild -project "$work/MatchroomSmoke.xcodeproj" -scheme MatchroomSmoke \
   -destination "id=$device" -derivedDataPath "$work/build" \
-  -parallel-testing-enabled NO -resultBundlePath "$result" CODE_SIGNING_ALLOWED=NO test
+  -parallel-testing-enabled NO -only-testing:MatchroomSmoke/MatchroomSmoke -resultBundlePath "$result" CODE_SIGNING_ALLOWED=NO test

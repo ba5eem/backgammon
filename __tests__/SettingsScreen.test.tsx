@@ -1,11 +1,19 @@
 import React from 'react';
-import { Linking, Share } from 'react-native';
+import { Linking, Settings, Share } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { SettingsScreen } from '../src/ui/preferences/SettingsScreen';
+import { PreferencesProvider } from '../src/ui/preferences/PreferencesProvider';
 
 jest.mock(
   'react-native-safe-area-context',
   () => require('react-native-safe-area-context/jest/mock').default,
+);
+jest.mock(
+  'react-native/src/private/specs_DEPRECATED/modules/NativeSettingsManager',
+  () => ({
+    __esModule: true,
+    default: { getConstants: () => ({ settings: {} }), setValues: jest.fn() },
+  }),
 );
 
 let view: ReactTestRenderer;
@@ -128,4 +136,35 @@ test('shows release build and privacy information and keeps unset payment and re
   expect(screen).toContain('Share Matchroom');
   expect(screen).not.toContain('Rate on the App Store');
   expect(screen).not.toContain('Bitcoin receiving address');
+});
+
+test('restores appearance, board theme and explicitly opted-in haptics after remount', async () => {
+  const render = () => (
+    <PreferencesProvider>
+      <SettingsScreen onBack={() => {}} diagnostic={diagnostic} />
+    </PreferencesProvider>
+  );
+  Settings.set({ 'matchroom.preferences.v1': null });
+  try {
+    await act(async () => {
+      view = create(render());
+    });
+    expect(control('Haptic feedback', 'onValueChange').props.value).toBe(false);
+    await tap('Dark');
+    await tap('Walnut');
+    await act(async () =>
+      control('Haptic feedback', 'onValueChange').props.onValueChange(true),
+    );
+    await act(async () => view.unmount());
+    await act(async () => {
+      view = create(render());
+    });
+    expect(control('Dark').props.accessibilityState.selected).toBe(true);
+    expect(control('Haptic feedback', 'onValueChange').props.value).toBe(true);
+    expect(
+      JSON.parse(Settings.get('matchroom.preferences.v1') as string).boardTheme,
+    ).toBe('walnut');
+  } finally {
+    Settings.set({ 'matchroom.preferences.v1': null });
+  }
 });

@@ -458,8 +458,11 @@ export function OpponentSetup({
           {record ? (
             <>
               <Text style={ui.body}>
-                {record.matches} matches · {record.wins} wins · {record.losses}{' '}
-                losses
+                {`${record.matches} ${
+                  record.matches === 1 ? 'match' : 'matches'
+                } · ${record.wins} ${record.wins === 1 ? 'win' : 'wins'} · ${
+                  record.losses
+                } ${record.losses === 1 ? 'loss' : 'losses'}`}
               </Text>
               <Text style={ui.muted}>
                 {Math.round((100 * record.wins) / record.matches)}% win rate ·{' '}
