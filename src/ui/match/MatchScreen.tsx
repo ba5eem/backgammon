@@ -652,9 +652,20 @@ export function MatchScreen({
               )}
             </View>
           </View>
-          <Text style={styles.matchMeta} testID="match-length">
-            To {match.target} · Game {match.gameNumber}
-          </Text>
+          <View
+            accessible
+            accessibilityLabel={`Match to ${match.target} ${
+              match.target === 1 ? 'point' : 'points'
+            }, game ${match.gameNumber}`}
+            style={styles.matchMeta}
+          >
+            <Text style={styles.matchTarget} testID="match-length">
+              {`To ${match.target} ${match.target === 1 ? 'point' : 'points'}`}
+            </Text>
+            <Text style={styles.gameNumber} testID="match-game-number">
+              {`Game ${match.gameNumber}`}
+            </Text>
+          </View>
           <View
             accessible
             accessibilityLabel={`${opponentName}, ${match.score.opponent}${
@@ -1145,12 +1156,18 @@ const createStyles = (matchroom: Palette) =>
     scoreGroup: { flexShrink: 1 },
     rightPlayer: { justifyContent: 'flex-end' },
     rightText: { textAlign: 'right' },
-    matchMeta: {
+    matchMeta: { alignItems: 'center', flexShrink: 1, gap: 2 },
+    matchTarget: {
       color: matchroom.text,
       fontSize: 15,
       fontWeight: '700',
       textAlign: 'center',
-      flexShrink: 1,
+    },
+    gameNumber: {
+      color: matchroom.muted,
+      fontSize: 13,
+      fontWeight: '600',
+      textAlign: 'center',
     },
     playerPicture: { flexShrink: 0 },
     avatarSwatch: {

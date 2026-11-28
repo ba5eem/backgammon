@@ -80,8 +80,10 @@ test('opens the standalone match setup and starts the requested length', async (
   expect(button('length-5').accessibilityState.selected).toBe(true);
   await act(async () => button('length-3').onPress());
   await act(async () => button('start-match').onPress());
-  const matchup = view.root.findAllByProps({ testID: 'match-length' })[0];
-  expect(matchup.props.children.join('')).toBe('To 3 · Game 1');
+  const target = view.root.findAllByProps({ testID: 'match-length' })[0];
+  const game = view.root.findAllByProps({ testID: 'match-game-number' })[0];
+  expect(target.props.children).toBe('To 3 points');
+  expect(game.props.children).toBe('Game 1');
   expect(button('roll').accessibilityLabel).toBe('Opening roll');
   expect(button('point-6').accessibilityLabel).toContain('5 of your checkers');
 });
