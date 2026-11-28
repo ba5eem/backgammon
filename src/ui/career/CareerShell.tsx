@@ -52,6 +52,7 @@ import {
   type LibraryFilters,
 } from './OpponentLibrary';
 
+import { PlayerAvatar } from '../portraits/PlayerAvatar';
 import { OpponentAvatar } from '../portraits/OpponentAvatar';
 import { PrivacyNotice } from './PrivacyNotice';
 
@@ -133,6 +134,9 @@ function Home({
   onHistory: () => void;
   onOpenTournaments?: () => void;
 }) {
+  const {
+    preferences: { playerPicture },
+  } = usePreferences();
   const ui = useUi();
   const s = useStyles();
   const saved = modes.filter(mode => Boolean(active[mode]));
@@ -210,9 +214,12 @@ function Home({
         </View>
       )}
       <View style={[ui.panel, s.progress]}>
-        <Text accessibilityRole="header" style={ui.title}>
-          Career progress
-        </Text>
+        <View style={[ui.row, ui.between]}>
+          <Text accessibilityRole="header" style={ui.title}>
+            Career progress
+          </Text>
+          <PlayerAvatar picture={playerPicture} size={32} />
+        </View>
         <View style={[ui.row, ui.between]}>
           <Text style={s.bigRating}>{progress.rating}</Text>
           <RankBadge rating={progress.rating} />

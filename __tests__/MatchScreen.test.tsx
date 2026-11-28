@@ -576,3 +576,32 @@ test('the second local player gets a turn without calling the AI', async () => {
     view.root.findAllByProps({ testID: 'confirm' }).length,
   ).toBeGreaterThan(0);
 });
+
+test('labels a double as an offer and raises the cube only when accepted', async () => {
+  await act(async () => {
+    view = create(
+      <MatchScreen
+        storage={fixtureStorage({
+          ...createMatch('local-cube', 5),
+          game: {
+            phase: 'roll',
+            board: startingBoard(),
+            side: 'player',
+            turn: 1,
+          },
+        })}
+        localNames={{ player: 'First player', opponent: 'Second player' }}
+      />,
+    );
+  });
+  expect(button('double').accessibilityLabel).toBe('Offer double');
+  expect(button('double').accessibilityHint).toContain('from 1 to 2');
+  await act(async () => button('double').onPress());
+  expect(
+    view.root.findAllByProps({ testID: 'cube-status' })[0].props.children,
+  ).toBe('Cube 1 · Centered');
+  await act(async () => button('take').onPress());
+  expect(
+    view.root.findAllByProps({ testID: 'cube-status' })[0].props.children,
+  ).toBe('Cube 2 · Second player’s');
+});

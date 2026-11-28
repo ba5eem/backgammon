@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import {
   Alert,
+  NativeModules,
   Pressable,
   ScrollView,
   Share,
@@ -25,6 +26,9 @@ import {
   SupportPanel,
 } from './SettingsSupportPanels';
 import { releaseSupport, type ReleaseSupport } from './supportConfig';
+
+import { PlayerAvatar } from '../portraits/PlayerAvatar';
+import { isProfilePhoto, playerEmblems } from '../portraits/playerPicture';
 
 type BackupPreview = { summary: string; restore(): Promise<void> };
 
@@ -72,11 +76,12 @@ export function SettingsScreen({
 }) {
   const { app, preferences, update, scheme } = usePreferences();
   const [page, setPage] = useState<
-    'settings' | 'career-data' | 'about' | 'support' | 'feedback'
+    'settings' | 'profile' | 'career-data' | 'about' | 'support' | 'feedback'
   >('settings');
   const [shareError, setShareError] = useState(false);
   const title = {
     settings: 'Settings',
+    profile: 'My Profile',
     'career-data': 'Career data',
     about: 'About Matchroom',
     support: 'Support development',
@@ -208,6 +213,7 @@ export function SettingsScreen({
       <ScrollView contentContainerStyle={s.content}>
         {page === 'settings' && (
           <>
+            {action('My Profile', () => setPage('profile'))}
             {section('Career')}
             {toggle(
               'Show all opponents',
@@ -218,16 +224,6 @@ export function SettingsScreen({
               Opens the full 100-player roster by default. Every opponent is
               available from Opponents.
             </Text>
-            {(onExportBackup || onPickBackup || onDataAction) &&
-              action(
-                'Transfer or reset Career',
-                () => {
-                  setDataMessage('');
-                  setPage('career-data');
-                },
-                undefined,
-                dataBusy,
-              )}
             {section('Appearance')}
             <View style={s.choices}>
               {appearances.map(value =>
@@ -373,6 +369,9 @@ export function SettingsScreen({
             {section('Matchroom')}
             {onDice && action('Dice statistics', onDice)}
             {onLocal && action('Local multiplayer', onLocal)}
+            {action('About and privacy', () => setPage('about'))}
+            {action('Feedback', () => setPage('feedback'))}
+            {action('Support development', () => setPage('support'))}
             {section('Local data')}
             {exportData &&
               action('Export local career and practice data', () =>
@@ -389,14 +388,95 @@ export function SettingsScreen({
                     dataBusy,
                   ),
                 )}
+            {(onExportBackup || onPickBackup || onDataAction) &&
+              action(
+                'Transfer or reset Career',
+                () => {
+                  setDataMessage('');
+                  setPage('career-data');
+                },
+                undefined,
+                dataBusy,
+              )}
             {!!dataMessage && (
               <Text accessibilityRole="alert" style={txt}>
                 {dataMessage}
               </Text>
             )}
-            {action('About and privacy', () => setPage('about'))}
-            {action('Feedback', () => setPage('feedback'))}
-            {action('Support development', () => setPage('support'))}
+          </>
+        )}
+        {page === 'profile' && (
+          <>
+            <View style={s.profilePreview}>
+              <PlayerAvatar picture={preferences.playerPicture} size={84} />
+            </View>
+            {action(
+              'Choose photo',
+              () =>
+                runDataAction(async () => {
+                  const picker = NativeModules.MatchroomProfilePhoto as
+                    | { choose(): Promise<unknown> }
+                    | undefined;
+                  if (!picker) throw new Error();
+                  const photo = await picker.choose();
+                  if (photo === null) return;
+                  if (!isProfilePhoto(photo)) throw new Error();
+                  update({ playerPicture: { kind: 'photo', jpeg: photo } });
+                }, 'Could not open that photo. Choose another picture.'),
+              undefined,
+              dataBusy,
+            )}
+            {preferences.playerPicture.kind === 'photo' &&
+              action(
+                'Remove photo',
+                () =>
+                  update({
+                    playerPicture: { kind: 'emblem', name: 'Default' },
+                  }),
+                undefined,
+                dataBusy,
+              )}
+            {section('Built-in avatars')}
+            <View style={s.choices}>
+              {(
+                Object.keys(playerEmblems) as (keyof typeof playerEmblems)[]
+              ).map(name => {
+                const selected =
+                  preferences.playerPicture.kind === 'emblem' &&
+                  preferences.playerPicture.name === name;
+                return (
+                  <Pressable
+                    key={name}
+                    accessibilityLabel={`${name} avatar`}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected, disabled: dataBusy }}
+                    disabled={dataBusy}
+                    onPress={() => {
+                      setDataMessage('');
+                      update({ playerPicture: { kind: 'emblem', name } });
+                    }}
+                    style={[
+                      s.avatarChoice,
+                      {
+                        borderColor: selected ? app.accent : app.line,
+                        backgroundColor: selected ? app.highlight : app.panel,
+                      },
+                    ]}
+                  >
+                    <PlayerAvatar
+                      picture={{ kind: 'emblem', name }}
+                      size={38}
+                    />
+                    <Text style={txt}>{name}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {!!dataMessage && (
+              <Text accessibilityRole="alert" style={txt}>
+                {dataMessage}
+              </Text>
+            )}
           </>
         )}
         {page === 'career-data' && (
@@ -515,6 +595,17 @@ const s = StyleSheet.create({
   content: { padding: 16, gap: 12 },
   section: { fontSize: 18, fontWeight: '700', marginTop: 10 },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  profilePreview: { alignItems: 'center', paddingVertical: 8 },
+  avatarChoice: {
+    borderWidth: 1,
+    borderRadius: 10,
+    minWidth: 89,
+    minHeight: 74,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    padding: 8,
+  },
   action: {
     minHeight: 44,
     borderRadius: 10,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linking, Settings, Share } from 'react-native';
+import { Linking, NativeModules, Settings, Share } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { SettingsScreen } from '../src/ui/preferences/SettingsScreen';
 import { PreferencesProvider } from '../src/ui/preferences/PreferencesProvider';
@@ -194,4 +194,60 @@ test('validates a selected backup before confirming replacement and allows cance
   await tap('Replace local progress');
   expect(restore).toHaveBeenCalledTimes(1);
   expect(JSON.stringify(view.toJSON())).toContain('Backup restored.');
+});
+
+test('keeps transfer with local data below the other Settings sections', async () => {
+  await act(async () => {
+    view = create(
+      <SettingsScreen
+        onBack={() => {}}
+        diagnostic={diagnostic}
+        onExportBackup={async () => false}
+      />,
+    );
+  });
+  const screen = JSON.stringify(view.toJSON());
+  expect(screen.indexOf('Transfer or reset Career')).toBeGreaterThan(
+    screen.indexOf('Local data'),
+  );
+});
+
+test('customizes the local profile and keeps the selected picture after reopening', async () => {
+  const key = 'matchroom.preferences.v1';
+  Settings.set({ [key]: null });
+  NativeModules.MatchroomProfilePhoto = {
+    choose: jest.fn(async () => '/9j/4AAQ'),
+  };
+  const render = () => (
+    <PreferencesProvider>
+      <SettingsScreen onBack={() => {}} diagnostic={diagnostic} />
+    </PreferencesProvider>
+  );
+  try {
+    await act(async () => {
+      view = create(render());
+    });
+    await tap('My Profile');
+    await tap('Comet avatar');
+    expect(control('Comet avatar').props.accessibilityState.selected).toBe(
+      true,
+    );
+    await tap('Choose photo');
+    expect(control('Remove photo').props.disabled).toBe(false);
+    await act(async () => view.unmount());
+    await act(async () => {
+      view = create(render());
+    });
+    await tap('My Profile');
+    expect(JSON.stringify(view.toJSON())).toContain(
+      'data:image/jpeg;base64,/9j/4AAQ',
+    );
+    await tap('Remove photo');
+    expect(control('Default avatar').props.accessibilityState.selected).toBe(
+      true,
+    );
+  } finally {
+    delete NativeModules.MatchroomProfilePhoto;
+    Settings.set({ [key]: null });
+  }
 });

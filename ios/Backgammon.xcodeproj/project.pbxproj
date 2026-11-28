@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B14A37CD18F84148A1C10005 /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B14A37CD18F84148A1C10006 /* ImageIO.framework */; };
+		B14A37CD18F84148A1C10003 /* PhotosUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B14A37CD18F84148A1C10004 /* PhotosUI.framework */; };
+		B14A37CD18F84148A1C10001 /* MatchroomProfilePhoto.m in Sources */ = {isa = PBXBuildFile; fileRef = B14A37CD18F84148A1C10002 /* MatchroomProfilePhoto.m */; };
 		A13B6D7F4A61467EB608D441 /* MatchroomCareerTransfer.m in Sources */ = {isa = PBXBuildFile; fileRef = A13B6D7F4A61467EB608D442 /* MatchroomCareerTransfer.m */; };
 		A13B6D7F4A61467EB608D443 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A13B6D7F4A61467EB608D444 /* UniformTypeIdentifiers.framework */; };
 		18D57A4A5224432A81896035 /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = 18D57A4A5224432A81896036 /* ThirdPartyNotices.txt */; };
@@ -23,6 +26,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B14A37CD18F84148A1C10006 /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		B14A37CD18F84148A1C10004 /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
+		B14A37CD18F84148A1C10002 /* MatchroomProfilePhoto.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MatchroomProfilePhoto.m; path = Backgammon/MatchroomProfilePhoto.m; sourceTree = "<group>"; };
 		A13B6D7F4A61467EB608D442 /* MatchroomCareerTransfer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MatchroomCareerTransfer.m; path = Backgammon/MatchroomCareerTransfer.m; sourceTree = "<group>"; };
 		A13B6D7F4A61467EB608D444 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		18D57A4A5224432A81896036 /* ThirdPartyNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Backgammon/ThirdPartyNotices.txt; sourceTree = "<group>"; };
@@ -50,6 +56,8 @@
 			files = (
 				18D57A4A5224432A81896033 /* AVFoundation.framework in Frameworks */,
 				A13B6D7F4A61467EB608D443 /* UniformTypeIdentifiers.framework in Frameworks */,
+				B14A37CD18F84148A1C10005 /* ImageIO.framework in Frameworks */,
+				B14A37CD18F84148A1C10003 /* PhotosUI.framework in Frameworks */,
 				0C80B921A6F3F58F76C31292 /* libPods-Backgammon.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -70,6 +78,7 @@
 				DAFF91C564063FE5E0A6C9DA /* RCTNativeBackgammonEngine.mm */,
 				18D57A4A5224432A81896032 /* MatchroomFeedback.m */,
 				A13B6D7F4A61467EB608D442 /* MatchroomCareerTransfer.m */,
+				B14A37CD18F84148A1C10002 /* MatchroomProfilePhoto.m */,
 				23BA8420B08F4928A382AE6C /* RCTNativeActiveMatchStorage.mm */,
 			);
 			name = Backgammon;
@@ -80,6 +89,8 @@
 			children = (
 				18D57A4A5224432A81896034 /* AVFoundation.framework */,
 				A13B6D7F4A61467EB608D444 /* UniformTypeIdentifiers.framework */,
+				B14A37CD18F84148A1C10006 /* ImageIO.framework */,
+				B14A37CD18F84148A1C10004 /* PhotosUI.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-Backgammon.a */,
 			);
@@ -278,6 +289,7 @@
 				60CE67C65B2ED52C70885FCA /* RCTNativeBackgammonEngine.mm in Sources */,
 				18D57A4A5224432A81896031 /* MatchroomFeedback.m in Sources */,
 				A13B6D7F4A61467EB608D441 /* MatchroomCareerTransfer.m in Sources */,
+				B14A37CD18F84148A1C10001 /* MatchroomProfilePhoto.m in Sources */,
 				4F0930922EC846E19899E391 /* RCTNativeActiveMatchStorage.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

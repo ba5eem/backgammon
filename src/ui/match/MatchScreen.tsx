@@ -39,6 +39,7 @@ import { legalContinuations } from '../../game/state';
 import { pilotProfiles } from '../../opponents/profiles';
 import { getRosterOpponent } from '../../opponents/roster';
 import { chooseOpponentTurn } from '../../opponents/baseline';
+import { PlayerAvatar } from '../portraits/PlayerAvatar';
 import { OpponentAvatar } from '../portraits/OpponentAvatar';
 import { type ActiveMatchStorage } from '../../storage/activeMatch';
 import { deviceMatchStorage } from '../../storage/deviceMatch';
@@ -62,6 +63,7 @@ const motionSpeeds = {
 function Button({
   id,
   title,
+  hint,
   onPress,
   disabled = false,
   secondary = false,
@@ -70,6 +72,7 @@ function Button({
 }: {
   id: string;
   title: string;
+  hint?: string;
   onPress: () => void;
   disabled?: boolean;
   secondary?: boolean;
@@ -83,6 +86,7 @@ function Button({
       testID={id}
       accessibilityRole="button"
       accessibilityLabel={title}
+      accessibilityHint={hint}
       accessibilityState={{ disabled, selected }}
       disabled={disabled}
       onPress={onPress}
@@ -474,7 +478,9 @@ export function MatchScreen({
       status = localNames ? `${localNames[game.side]}’s turn` : 'Your turn';
       detail =
         game.phase === 'roll'
-          ? 'Roll the dice.'
+          ? match && canOfferDouble(match, game.side)
+            ? 'Roll or offer to double the points at stake.'
+            : 'Roll the dice.'
           : passed
           ? 'No legal move.'
           : moves.length === 0
@@ -604,7 +610,20 @@ export function MatchScreen({
             }`}
             style={styles.playerLabel}
           >
-            <View style={[styles.swatch, styles.lightSwatch]} />
+            {localNames ? (
+              <View style={[styles.swatch, styles.lightSwatch]} />
+            ) : (
+              <View style={styles.playerPicture}>
+                <PlayerAvatar picture={preferences.playerPicture} size={26} />
+                <View
+                  style={[
+                    styles.swatch,
+                    styles.lightSwatch,
+                    styles.avatarSwatch,
+                  ]}
+                />
+              </View>
+            )}
             <View style={styles.scoreGroup}>
               <Text style={styles.playerText}>{playerName}</Text>
               <Text style={styles.score}>{match.score.player}</Text>
@@ -767,7 +786,10 @@ export function MatchScreen({
             {canOfferDouble(match, actingSide) && (
               <Button
                 id="double"
-                title="Double"
+                title="Offer double"
+                hint={`Offer to raise the value of this game from ${
+                  match.cube.value
+                } to ${match.cube.value * 2}.`}
                 secondary
                 disabled={locked}
                 onPress={() => act({ type: 'offer', side: actingSide })}
@@ -1110,6 +1132,14 @@ const createStyles = (matchroom: Palette) =>
       fontWeight: '700',
       textAlign: 'center',
       flexShrink: 1,
+    },
+    playerPicture: { flexShrink: 0 },
+    avatarSwatch: {
+      position: 'absolute',
+      right: -1,
+      bottom: -1,
+      borderWidth: 1,
+      borderColor: matchroom.panel,
     },
     swatch: { width: 11, height: 11, borderRadius: 6 },
     lightSwatch: { backgroundColor: matchroom.player },

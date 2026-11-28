@@ -50,3 +50,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 - An independent storage smoke test round-tripped legacy tournament data, a rated match result and an unfinished Practice game into a separate local backend. Malformed input and a simulated write failure preserved the destination's progress.
 - Xcode compiled and linked the transfer module for arm64 and x86_64 Simulator. Metro and Hermes produced the current production JavaScript bundle from hydrated dependencies. On the isolated iPhone 18 Pro Max simulator, the share sheet displayed the generated JSON backup and the native Save to Files action. The physical iPhone-to-iPhone AirDrop transfer remains open.
 - After the outage, all 143 tests, TypeScript and scoped ESLint passed again. A fresh full Release retry stalled during React Native code generation. The separate simulator restore run reached its test but timed out waiting for the app event loop to idle before exercising the Files picker. These runs do not establish a native restore round-trip.
+
+## Profile picture and doubling controls
+
+- All 146 Jest tests passed. TypeScript and scoped ESLint passed. Settings tests cover transfer placement, avatar selection, photo preference persistence across remount, and restoring the default avatar. The match test confirms an offer leaves the cube at its current value until accepted.
+- The final unsigned iOS Simulator Release build succeeded with the Photos picker module and system frameworks linked. Live photo selection on a physical iPhone remains open.

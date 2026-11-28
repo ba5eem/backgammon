@@ -1,4 +1,9 @@
 import { matchroom } from '../match/palette';
+import {
+  isProfilePhoto,
+  playerEmblems,
+  type PlayerPicture,
+} from '../portraits/playerPicture';
 
 export type Palette = { [Key in keyof typeof matchroom]: string };
 export type BoardPalette = Palette & { wood?: { grain: string; bar: string } };
@@ -21,6 +26,7 @@ export type BoardTheme = keyof typeof boardThemes;
 export type AnimationSpeed = (typeof animationSpeeds)[number];
 export type Preferences = {
   appearance: Appearance;
+  playerPicture: PlayerPicture;
   boardTheme: BoardTheme;
   animation: AnimationSpeed;
   favoriteIds: string[];
@@ -44,6 +50,7 @@ export type Preferences = {
 
 export const defaultPreferences: Preferences = {
   appearance: 'system',
+  playerPicture: { kind: 'emblem', name: 'Default' },
   boardTheme: 'obsidian',
   animation: 'normal',
   favoriteIds: [],
@@ -78,6 +85,14 @@ export function readPreferences(store: PreferenceStore): Preferences {
     const saved = JSON.parse(value);
     if (!saved || typeof saved !== 'object') return defaultPreferences;
     const result = { ...defaultPreferences };
+    const picture = saved.playerPicture;
+    if (
+      picture?.kind === 'emblem' &&
+      Object.hasOwn(playerEmblems, picture.name)
+    )
+      result.playerPicture = { kind: 'emblem', name: picture.name };
+    if (picture?.kind === 'photo' && isProfilePhoto(picture.jpeg))
+      result.playerPicture = { kind: 'photo', jpeg: picture.jpeg };
     if (appearances.includes(saved.appearance))
       result.appearance = saved.appearance;
     if (Object.hasOwn(boardThemes, saved.boardTheme))
