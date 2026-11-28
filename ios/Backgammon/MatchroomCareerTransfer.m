@@ -61,7 +61,7 @@ RCT_EXPORT_METHOD(shareBackup:(NSString *)payload
       }
 
       NSURL *file = [NSFileManager.defaultManager.temporaryDirectory
-          URLByAppendingPathComponent:[NSString stringWithFormat:@"Matchroom-Career-Backup-%@.json",
+          URLByAppendingPathComponent:[NSString stringWithFormat:@"Backgammon-Career-Backup-%@.json",
                                                                   NSUUID.UUID.UUIDString]];
       NSData *data = [payload dataUsingEncoding:NSUTF8StringEncoding];
       BOOL wrote = [data writeToURL:file

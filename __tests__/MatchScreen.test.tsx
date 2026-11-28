@@ -364,7 +364,8 @@ test('requires a destination tap even when only one legal bar entry remains', as
   });
 });
 
-test('Reduce Motion keeps the AI landing cue without animating the checker', async () => {
+test('Reduce Motion shows the dice and landing cue without animating the checker', async () => {
+  jest.useFakeTimers();
   jest
     .mocked(AccessibilityInfo.isReduceMotionEnabled)
     .mockResolvedValueOnce(true);
@@ -377,6 +378,15 @@ test('Reduce Motion keeps the AI landing cue without animating the checker', asy
     await act(async () => {
       view = create(<MatchScreen storage={fixtureStorage(match)} />);
     });
+    expect(
+      view.root.findAllByProps({ accessibilityLabel: 'Die 5, available' })
+        .length,
+    ).toBeGreaterThan(0);
+    await act(() => jest.advanceTimersByTimeAsync(719));
+    expect(
+      view.root.findAllByProps({ accessibilityHint: 'Open Sage landed here' }),
+    ).toHaveLength(0);
+    await act(() => jest.advanceTimersByTimeAsync(1500));
     expect(button('roll').accessibilityLabel).toBe('Roll dice');
     expect(animation).not.toHaveBeenCalled();
     expect(
@@ -386,6 +396,7 @@ test('Reduce Motion keeps the AI landing cue without animating the checker', asy
     ).toBeGreaterThan(0);
   } finally {
     animation.mockRestore();
+    jest.useRealTimers();
   }
 });
 
@@ -445,7 +456,7 @@ test('waits for the motion preference before starting a resumed AI checker turn'
     await act(async () => {
       resolvePreference(false);
     });
-    await act(() => jest.advanceTimersByTimeAsync(269));
+    await act(() => jest.advanceTimersByTimeAsync(719));
     expect(
       view.root.findAllByProps({ testID: 'ai-checker-flight' }),
     ).toHaveLength(0);
@@ -455,7 +466,7 @@ test('waits for the motion preference before starting a resumed AI checker turn'
     ).toBeGreaterThan(0);
     expect(animation).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ duration: 620, useNativeDriver: true }),
+      expect.objectContaining({ duration: 750, useNativeDriver: true }),
     );
   } finally {
     animation.mockRestore();
@@ -604,4 +615,73 @@ test('labels a double as an offer and raises the cube only when accepted', async
   expect(
     view.root.findAllByProps({ testID: 'cube-status' })[0].props.children,
   ).toBe('Cube 2 · Second player’s');
+});
+
+test('shows and plays a legal four-die route on the selected checker in one tap', async () => {
+  const initial = createMatch('shortcut', 1);
+  const storage = fixtureStorage({
+    ...initial,
+    game: { phase: 'roll', board: initial.game.board, side: 'player', turn: 1 },
+  });
+  await act(async () => {
+    view = create(<MatchScreen storage={storage} roll={() => [1, 1]} />);
+  });
+  await act(async () => button('roll').onPress());
+  await act(async () => button('point-24').onPress());
+  for (const point of [23, 22, 21, 20]) {
+    expect(button(`point-${point}`).accessibilityLabel).toContain(
+      'legal destination',
+    );
+  }
+  await act(async () => button('point-20').onPress());
+  expect(await storage.load()).toMatchObject({
+    game: {
+      steps: [
+        { from: 24, to: 23, die: 1 },
+        { from: 23, to: 22, die: 1 },
+        { from: 22, to: 21, die: 1 },
+        { from: 21, to: 20, die: 1 },
+      ],
+    },
+  });
+  expect(button('confirm').disabled).toBe(false);
+});
+
+test('fast playback holds the AI dice and uses a visible checker flight', async () => {
+  jest.useFakeTimers();
+  savePreferences(Settings, { ...defaultPreferences, animation: 'fast' });
+  const animation = jest.spyOn(Animated, 'timing');
+  try {
+    const match = applyMatch(createMatch('fast-visible', 1), {
+      type: 'game',
+      action: { type: 'roll', dice: [1, 5] },
+    });
+    await act(async () => {
+      view = create(
+        <PreferencesProvider>
+          <MatchScreen storage={fixtureStorage(match)} />
+        </PreferencesProvider>,
+      );
+    });
+    await act(() => jest.advanceTimersByTimeAsync(579));
+    expect(
+      view.root.findAllByProps({ accessibilityLabel: 'Die 5, available' })
+        .length,
+    ).toBeGreaterThan(0);
+    expect(
+      view.root.findAllByProps({ testID: 'ai-checker-flight' }),
+    ).toHaveLength(0);
+    await act(() => jest.advanceTimersByTimeAsync(1));
+    expect(
+      view.root.findAllByProps({ testID: 'ai-checker-flight' }).length,
+    ).toBeGreaterThan(0);
+    expect(animation).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ duration: 510, useNativeDriver: true }),
+    );
+  } finally {
+    animation.mockRestore();
+    savePreferences(Settings, defaultPreferences);
+    jest.useRealTimers();
+  }
 });

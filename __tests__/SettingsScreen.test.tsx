@@ -58,7 +58,7 @@ test('previews authored feedback and includes diagnostics only after explicit co
   expect(share).not.toHaveBeenCalled();
   await tap('Open share sheet');
   expect(share).toHaveBeenLastCalledWith({
-    message: 'Report a bug · Matchroom\n\nThe cube label overlaps.',
+    message: 'Report a bug · Backgammon\n\nThe cube label overlaps.',
   });
 
   await tap('Edit feedback');
@@ -72,7 +72,9 @@ test('previews authored feedback and includes diagnostics only after explicit co
   expect(diagnostic).toHaveBeenCalledTimes(1);
   await tap('Open share sheet');
   expect(share).toHaveBeenLastCalledWith({
-    message: expect.stringContaining('Matchroom 1.0 (build 1)\nOS: local test'),
+    message: expect.stringContaining(
+      'Backgammon 1.0 (build 1)\nOS: local test',
+    ),
   });
   expect(diagnostic).toHaveBeenCalledTimes(1);
 });
@@ -108,7 +110,7 @@ test('uses configured Mail and shares the same preview if Mail is unavailable', 
   );
   expect(openURL.mock.calls[0][0]).toContain('Board%20markers%20%26%20more.');
   expect(share).toHaveBeenCalledWith({
-    message: 'Request a feature · Matchroom\n\nBoard markers & more.',
+    message: 'Request a feature · Backgammon\n\nBoard markers & more.',
   });
   expect(diagnostic).not.toHaveBeenCalled();
 });
@@ -133,7 +135,7 @@ test('shows release build and privacy information and keeps unset payment and re
   await tap('Back');
   await tap('Support development');
   const screen = JSON.stringify(view.toJSON());
-  expect(screen).toContain('Share Matchroom');
+  expect(screen).toContain('Share Backgammon');
   expect(screen).not.toContain('Rate on the App Store');
   expect(screen).not.toContain('Bitcoin receiving address');
 });

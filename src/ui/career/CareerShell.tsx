@@ -551,7 +551,7 @@ export function CareerShell({
       <View style={s.frame}>
         <View style={s.brand}>
           <Text accessibilityRole="header" style={s.brandText}>
-            Matchroom
+            Backgammon
           </Text>
           <PrivacyNotice />
           {onOpenSettings && (

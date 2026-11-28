@@ -1,11 +1,17 @@
 import { playStep, type Board, type Move } from '../../game/rules';
 
-export type OpponentMotion = { moveMs: number; gapMs: number; leadMs?: number };
+export type OpponentMotion = {
+  moveMs: number;
+  gapMs: number;
+  leadMs?: number;
+  holdMs?: number;
+};
 
 export const opponentMotion: OpponentMotion = {
-  moveMs: 620,
-  gapMs: 230,
-  leadMs: 270,
+  moveMs: 750,
+  gapMs: 270,
+  leadMs: 720,
+  holdMs: 420,
 };
 
 export type MoveFrame = {
@@ -23,11 +29,7 @@ export async function playOpponentMoves(
     pause(duration: number): Promise<boolean>;
   },
 ): Promise<boolean> {
-  if (
-    steps.length > 0 &&
-    motion.leadMs &&
-    !(await motion.pause(motion.leadMs))
-  ) {
+  if (motion.leadMs && !(await motion.pause(motion.leadMs))) {
     return false;
   }
   let board = start;
@@ -39,5 +41,5 @@ export async function playOpponentMoves(
     if (index < steps.length - 1 && !(await motion.pause(motion.gapMs)))
       return false;
   }
-  return true;
+  return !steps.length || !motion.holdMs || motion.pause(motion.holdMs);
 }

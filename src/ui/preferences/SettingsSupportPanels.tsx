@@ -54,7 +54,7 @@ export function AboutPanel({
 
   return (
     <>
-      {section('Matchroom')}
+      {section('Backgammon')}
       <Text style={{ color: app.muted }}>
         {`Version ${releaseVersion.version} · Build ${releaseVersion.build}`}
       </Text>
@@ -66,7 +66,7 @@ export function AboutPanel({
       </Text>
       {section('Privacy')}
       <Text style={text}>
-        Matchroom stores your preferences, career and match records locally. It
+        Backgammon stores your preferences, career and match records locally. It
         has no account, ads, tracking or analytics. When you share feedback or
         export data, you choose what to share and where to send it.
       </Text>
@@ -80,13 +80,13 @@ export function AboutPanel({
       {section('Opponents, rating and analysis')}
       <Text style={text}>
         The computer opponents are fictional. Their styles are fitted to
-        patterns in human play. Your local Matchroom rating comes from rated
+        patterns in human play. Your local Backgammon rating comes from rated
         match results. Open Sage estimates checker and doubling decisions
         separately.
       </Text>
       {section('Credits')}
       <Text style={text}>
-        Matchroom’s portraits use original local illustrations. The app uses
+        Backgammon’s portraits use original local illustrations. The app uses
         React Native and Hermes under MIT licenses. Fictional styles adapt
         aggregate gameplay from the Arkadium Backgammon Dataset under CC BY 4.0.
         Open Sage by Mark Higgins is distributed under MPL 2.0.
@@ -122,16 +122,16 @@ export function SupportPanel({ config, action, section }: PanelProps) {
     <>
       {section('Independent and free')}
       <Text style={text}>
-        Matchroom is independently developed. Every opponent, theme and gameplay
-        feature is free. There are no ads, subscriptions or accounts.
+        Backgammon is independently developed. Every opponent, theme and
+        gameplay feature is free. There are no ads, subscriptions or accounts.
       </Text>
       <Text style={text}>
         Share the game with someone who plays backgammon.
       </Text>
-      {action('Share Matchroom', () => {
+      {action('Share Backgammon', () => {
         setNotice('');
         Share.share({
-          message: 'Matchroom · Free offline backgammon.',
+          message: 'Backgammon · Free offline backgammon.',
           ...(listing ? { url: listing } : {}),
         }).catch(() => setNotice('Could not open the share sheet.'));
       })}
@@ -199,12 +199,12 @@ export function FeedbackPanel({
     if (!canPreview) return;
     setError(false);
     const diagnostics = includeDiagnostics
-      ? `Local diagnostics\nMatchroom ${releaseVersion.version} (build ${
+      ? `Local diagnostics\nBackgammon ${releaseVersion.version} (build ${
           releaseVersion.build
         })${diagnostic ? '\n' + diagnostic() : ''}`
       : '';
     setPreview({
-      subject: `${category} · Matchroom`,
+      subject: `${category} · Backgammon`,
       body: [message.trim(), diagnostics].filter(Boolean).join('\n\n'),
     });
   }

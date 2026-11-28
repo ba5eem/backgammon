@@ -61,6 +61,28 @@ export function legalContinuations(state: GameState): Move[] {
   return moves;
 }
 
+export function checkerChoices(state: MovingGame) {
+  const moves: Move[] = [];
+  const paths = new Map<MoveSource, Map<MoveDestination, Move[]>>();
+  for (const turn of matchingTurns(state)) {
+    const [first, ...remaining] = turn.steps.slice(state.steps.length);
+    if (!first) continue;
+    if (!moves.some(move => sameStep(move, first))) moves.push(first);
+    const destinations =
+      paths.get(first.from) ?? new Map<MoveDestination, Move[]>();
+    paths.set(first.from, destinations);
+    const path: Move[] = [];
+    for (const step of [first, ...remaining]) {
+      if (path.length && path.at(-1)?.to !== step.from) break;
+      path.push(step);
+      const prior = destinations.get(step.to);
+      if (!prior || path.length < prior.length)
+        destinations.set(step.to, [...path]);
+    }
+  }
+  return { moves, paths };
+}
+
 export function applyAction(state: GameState, action: GameAction): GameState {
   if (action.type === 'roll') {
     if (state.phase !== 'opening' && state.phase !== 'roll') return state;

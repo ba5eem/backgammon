@@ -55,3 +55,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - All 146 Jest tests passed. TypeScript and scoped ESLint passed. Settings tests cover transfer placement, avatar selection, photo preference persistence across remount, and restoring the default avatar. The match test confirms an offer leaves the cube at its current value until accepted.
 - The final unsigned iOS Simulator Release build succeeded with the Photos picker module and system frameworks linked. Live photo selection on a physical iPhone remains open.
+
+## Backgammon naming, move choices, and checker visibility
+
+- The unsigned Simulator Release build succeeded. Its installed display name is Backgammon. The iPhone 17e Classic Wood visual fixture showed the larger, shadowed checkers with the board, dice and controls visible together.
+- All 148 tests passed. The new tests exercise a four-die direct destination and Fast playback that holds the dice before a visible checker flight. Reduce Motion uses paused static positions. TypeScript, scoped ESLint and git diff checks passed.

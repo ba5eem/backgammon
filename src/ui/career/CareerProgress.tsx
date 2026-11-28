@@ -28,7 +28,10 @@ export function RankBadge({ rating }: { rating: number }) {
       <View style={s.badge} accessibilityElementsHidden>
         <Text style={ui.accent}>{rank.mark}</Text>
       </View>
-      <Text accessibilityLabel={`${rank.name}, Matchroom rank`} style={ui.body}>
+      <Text
+        accessibilityLabel={`${rank.name}, Backgammon rank`}
+        style={ui.body}
+      >
         {rank.name}
       </Text>
     </View>
@@ -42,7 +45,7 @@ export function RankLadder({ rating }: { rating: number }) {
   return (
     <View style={ui.panel}>
       <Text accessibilityRole="header" style={ui.title}>
-        Matchroom skill ladder
+        Backgammon skill ladder
       </Text>
       <RankBadge rating={rating} />
       <Action

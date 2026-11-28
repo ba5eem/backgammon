@@ -1,4 +1,4 @@
-Matchroom third-party notices
+Backgammon third-party notices
 
 React Native, React, and Hermes
 ===============================
@@ -59,4 +59,4 @@ Arkadium gameplay data
 Fictional style parameters adapt observed aggregate play from the Arkadium Backgammon Dataset by Arkadium Inc.
 Source: https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon
 License: Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
-Matchroom models aggregate patterns, uses fictional character names and portraits, and bundles neither match logs nor screenshots.
+Backgammon models aggregate patterns, uses fictional character names and portraits, and bundles neither match logs nor screenshots.

@@ -83,7 +83,7 @@ export function SettingsScreen({
     settings: 'Settings',
     profile: 'My Profile',
     'career-data': 'Career data',
-    about: 'About Matchroom',
+    about: 'About Backgammon',
     support: 'Support development',
     feedback: 'Feedback',
   }[page];
@@ -132,7 +132,7 @@ export function SettingsScreen({
     return runDataAction(async () => {
       const backup = await onPickBackup?.();
       if (backup) setPendingBackup(backup);
-    }, 'Could not open this Matchroom backup. Your local progress was kept.');
+    }, 'Could not open this Backgammon backup. Your local progress was kept.');
   }
   function confirmRestore(backup: BackupPreview) {
     return runDataAction(async () => {
@@ -366,7 +366,7 @@ export function SettingsScreen({
               update({ haptics }),
             )}
             {onTraining && action('Training', onTraining)}
-            {section('Matchroom')}
+            {section('Backgammon')}
             {onDice && action('Dice statistics', onDice)}
             {onLocal && action('Local multiplayer', onLocal)}
             {action('About and privacy', () => setPage('about'))}

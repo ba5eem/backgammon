@@ -75,6 +75,7 @@ type Props = {
   rotated?: boolean;
   opponentName: string;
   moves: readonly Move[];
+  reachable?: readonly Move['to'][];
   selected: MoveSource | null;
   onPoint: (point: MoveSource | 'off') => void;
   onDragMove?: (from: MoveSource, to: Move['to']) => void;
@@ -97,6 +98,7 @@ export function Board({
   rotated = false,
   opponentName,
   moves,
+  reachable,
   selected,
   onPoint,
   onDragMove,
@@ -123,14 +125,14 @@ export function Board({
   const sources = new Set(
     preferences.legalMoves ? moves.map(move => move.from) : [],
   );
-  const destinations = new Set(
-    preferences.legalMoves
-      ? moves.filter(move => move.from === selected).map(move => move.to)
-      : [],
+  const legalDestinations = new Set(
+    reachable ??
+      moves.filter(move => move.from === selected).map(move => move.to),
   );
-  const canBearOff = moves.some(
-    move => move.from === selected && move.to === 'off',
-  );
+  const destinations = preferences.legalMoves
+    ? legalDestinations
+    : new Set<Move['to']>();
+  const canBearOff = legalDestinations.has('off');
   const canEnter = moves.some(move => move.from === 'bar');
   const describe = (count: number, side: Side) =>
     count && localNames

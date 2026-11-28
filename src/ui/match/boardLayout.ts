@@ -20,7 +20,7 @@ export function boardMetrics(availableWidth: number, availableHeight: number) {
     divider,
     barLeft: 1 + tray + 6 * column,
     rowHeight,
-    checker: Math.max(0, Math.min(column * 0.86, (rowHeight - 28) / 5)),
+    checker: Math.max(0, Math.min(column * 0.92, (rowHeight - 28) / 5)),
   };
 }
 

@@ -35,7 +35,7 @@ import {
 } from '../../game/match';
 import { legalTurns, type MoveSource } from '../../game/rules';
 import { guaranteedSingleGame } from '../../game/endgame';
-import { legalContinuations } from '../../game/state';
+import { checkerChoices } from '../../game/state';
 import { pilotProfiles } from '../../opponents/profiles';
 import { getRosterOpponent } from '../../opponents/roster';
 import { chooseOpponentTurn } from '../../opponents/baseline';
@@ -53,11 +53,13 @@ import { useActiveMatch } from './useActiveMatch';
 import { useOpponentTurn } from './useOpponentTurn';
 import { useReducedMotion } from './useReducedMotion';
 
-const staticMotion = { moveMs: 0, gapMs: 0 };
+const instantMotion = { moveMs: 0, gapMs: 0 };
+const finishMotion = { moveMs: 180, gapMs: 55 };
+const staticMotion = { moveMs: 0, gapMs: 380, leadMs: 720, holdMs: 420 };
 const motionSpeeds = {
-  slow: { moveMs: 900, gapMs: 330, leadMs: 420 },
-  fast: { moveMs: 180, gapMs: 55 },
-  instant: staticMotion,
+  slow: { moveMs: 1000, gapMs: 350, leadMs: 900, holdMs: 500 },
+  fast: { moveMs: 510, gapMs: 200, leadMs: 580, holdMs: 330 },
+  instant: instantMotion,
 };
 
 function Button({
@@ -174,9 +176,13 @@ export function MatchScreen({
     roll,
     reducedMotion === undefined
       ? undefined
+      : finish
+      ? reducedMotion || preferences.reducedMotion
+        ? instantMotion
+        : finishMotion
       : reducedMotion || preferences.reducedMotion
       ? staticMotion
-      : fastForward || finish
+      : fastForward
       ? motionSpeeds.fast
       : selectedMotion,
     finish,
@@ -224,16 +230,20 @@ export function MatchScreen({
     !result &&
     (game?.phase === 'opening' ||
       (game?.phase === 'roll' && game.side === actingSide));
-  const moves = useMemo(
-    () => (playerMoving && game ? legalContinuations(game) : []),
+  const choices = useMemo(
+    () =>
+      playerMoving && game?.phase === 'move' ? checkerChoices(game) : undefined,
     [game, playerMoving],
   );
+  const moves = choices?.moves ?? [];
+  const paths = choices?.paths;
   const selected =
     moves[0]?.from === 'bar'
       ? 'bar'
       : moves.some(move => move.from === selectedSource)
       ? selectedSource
       : null;
+  const reachable = selected === null ? undefined : paths?.get(selected);
   const passed = playerMoving && moves.length === 0 && game?.steps.length === 0;
   const automaticDraft = useRef(false);
   const suspended = useRef<string | undefined>(undefined);
@@ -363,6 +373,29 @@ export function MatchScreen({
     preferences.autoConfirm,
   ]);
 
+  function moveChecker(from: MoveSource, to: 'off' | number) {
+    const path = paths?.get(from)?.get(to);
+    if (!match || !playerMoving || locked || !path?.length) return;
+    automaticDraft.current = false;
+    suspended.current = turnId;
+    if (path.length === 1) {
+      act({ type: 'game', action: { type: 'move', ...path[0] } });
+      return;
+    }
+    const actions: MatchAction[] = path.map(step => ({
+      type: 'game',
+      action: { type: 'move', ...step },
+    }));
+    let next = match;
+    for (const action of actions) {
+      const advanced = applyMatch(next, action);
+      if (advanced === next) return;
+      next = advanced;
+    }
+    setSelected(null);
+    commit(match, next, undefined, { actions });
+  }
+
   function tapPoint(point: MoveSource | 'off') {
     if (!playerMoving || locked) return;
     automaticDraft.current = false;
@@ -372,27 +405,12 @@ export function MatchScreen({
     } else if (
       selected !== null &&
       point !== 'bar' &&
-      moves.some(move => move.from === selected && move.to === point)
+      paths?.get(selected)?.has(point)
     ) {
-      act({
-        type: 'game',
-        action: { type: 'move', from: selected, to: point },
-      });
-    } else if (point !== 'off' && moves.some(move => move.from === point)) {
+      moveChecker(selected, point);
+    } else if (point !== 'off' && paths?.has(point)) {
       setSelected(point);
     }
-  }
-
-  function dragMove(from: MoveSource, to: 'off' | number) {
-    if (
-      !playerMoving ||
-      locked ||
-      !moves.some(move => move.from === from && move.to === to)
-    )
-      return;
-    automaticDraft.current = false;
-    suspended.current = turnId;
-    act({ type: 'game', action: { type: 'move', from, to } });
   }
 
   async function suggest() {
@@ -574,7 +592,7 @@ export function MatchScreen({
     <View style={styles.header}>
       <View style={styles.titleRow}>
         <Text accessibilityRole="header" style={styles.title}>
-          Matchroom
+          Backgammon
         </Text>
         {match && !result && (
           <Pressable
@@ -719,9 +737,10 @@ export function MatchScreen({
         rotated={rotateLocal && actingSide === 'opponent'}
         opponentName={opponentName}
         moves={moves}
+        reachable={reachable && [...reachable.keys()]}
         selected={selected}
         onPoint={tapPoint}
-        onDragMove={preferences.dragMoves ? dragMove : undefined}
+        onDragMove={preferences.dragMoves ? moveChecker : undefined}
       />
     </View>
   );
