@@ -4,7 +4,7 @@ Phase 2 scope and approval checkpoints live in the [implementation plan](superpo
 
 | Feature | Roadmap status | Dependency and design consequence |
 | --- | --- | --- |
-| Skip or fast play | Proposed | Needs a clear definition of what can be skipped. Keep turn timing separate from animation so presentation speed can change safely. |
+| AI pace and fast play | Implemented | Natural pacing uses opponent style, skill and board contact. Settings sets the default. Match options can override it. Guaranteed finish and Practice assisted finish remain available. |
 | Automatic moves and forced moves | Proposed | Use the same legal action set and confirmation rules as manual play. Phase 2 covers the legality of forced moves. |
 | Difficulty levels and percentage adjustment | Implemented | Five named strength presets and six local player ranks. Practice can adjust strength independently from rated Career. |
 | Human-derived personalities | Implemented | One shared engine with 100 fitted behavioral profiles and original fictional character profiles. Preserve identity across saved matches. |

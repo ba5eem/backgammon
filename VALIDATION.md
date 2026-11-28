@@ -60,3 +60,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - The unsigned Simulator Release build succeeded. Its installed display name is Backgammon. The iPhone 17e Classic Wood visual fixture showed the larger, shadowed checkers with the board, dice and controls visible together.
 - All 148 tests passed. The new tests exercise a four-die direct destination and Fast playback that holds the dice before a visible checker flight. Reduce Motion uses paused static positions. TypeScript, scoped ESLint and git diff checks passed.
+
+## Individual opponent pace
+
+- All 151 Jest tests, TypeScript and scoped ESLint passed. The tests cover the natural rhythm, shorter race delays, and changing or clearing a match override. A separate check across 3,200 sample turns verified faster and slower overrides for all 100 profiles. Natural contact dice holds ranged from 590 to 1,161 ms in the sample.
+- The unsigned iOS Simulator Release build passed with the pace controls. Hands-on tuning of the timing on a physical iPhone remains open.

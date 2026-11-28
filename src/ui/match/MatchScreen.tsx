@@ -46,9 +46,14 @@ import { deviceMatchStorage } from '../../storage/deviceMatch';
 import { Board } from './Board';
 import { boardMetrics } from './boardLayout';
 import { Dice } from './Dice';
-import { opponentMotion } from './opponentMotion';
+import { opponentMotion, opponentPace } from './opponentMotion';
 import { usePreferences } from '../preferences/PreferencesProvider';
-import { type Palette } from '../preferences/preferences';
+import {
+  animationSpeedLabels,
+  animationSpeeds,
+  type AnimationSpeed,
+  type Palette,
+} from '../preferences/preferences';
 import { useActiveMatch } from './useActiveMatch';
 import { useOpponentTurn } from './useOpponentTurn';
 import { useReducedMotion } from './useReducedMotion';
@@ -160,16 +165,34 @@ export function MatchScreen({
     [app, boardPalette],
   );
   const styles = useMemo(() => createStyles(palette), [palette]);
-  const [fastForward, setFastForward] = useState(false);
+  const [paceOverride, setPaceOverride] = useState<{
+    matchId: string;
+    speed: AnimationSpeed;
+  }>();
   const [finish, setFinish] = useState<'guaranteed' | 'assisted'>();
   const finishRequest = useRef(0);
   const [hint, setHint] = useState<{ match: MatchState; text: string }>();
   const [hintPending, setHintPending] = useState(false);
   const reducedMotion = useReducedMotion();
-  const selectedMotion =
-    preferences.animation === 'normal'
-      ? motion
-      : motionSpeeds[preferences.animation];
+  const currentOverride =
+    paceOverride?.matchId === match?.id ? paceOverride : undefined;
+  const speed = currentOverride?.speed ?? preferences.animation;
+  const selectedMotion = speed === 'normal' ? motion : motionSpeeds[speed];
+  const reduceAiMotion = reducedMotion || preferences.reducedMotion;
+  const baseMotion = reduceAiMotion
+    ? speed === 'normal' || selectedMotion.moveMs === 0
+      ? staticMotion
+      : { ...selectedMotion, moveMs: 0 }
+    : selectedMotion;
+  const opponentProfile = getRosterOpponent(match?.profileId);
+  const naturalMotion =
+    match && opponentProfile
+      ? opponentPace(baseMotion, match.game, {
+          id: opponentProfile.id,
+          weights: opponentProfile.weights,
+          strength: match.strength ?? opponentProfile.strength,
+        })
+      : baseMotion;
   const { playback, lastTurn } = useOpponentTurn(
     localNames ? undefined : match,
     commit,
@@ -177,14 +200,10 @@ export function MatchScreen({
     reducedMotion === undefined
       ? undefined
       : finish
-      ? reducedMotion || preferences.reducedMotion
+      ? reduceAiMotion
         ? instantMotion
         : finishMotion
-      : reducedMotion || preferences.reducedMotion
-      ? staticMotion
-      : fastForward
-      ? motionSpeeds.fast
-      : selectedMotion,
+      : naturalMotion,
     finish,
   );
   const [selectedSource, setSelected] = useState<MoveSource | null>(null);
@@ -212,9 +231,7 @@ export function MatchScreen({
   const game = match?.game;
   const offerBy = match?.offerBy;
   const opponentName =
-    localNames?.opponent ??
-    getRosterOpponent(match?.profileId)?.name ??
-    'Open Sage';
+    localNames?.opponent ?? opponentProfile?.name ?? 'Open Sage';
   const playerName = localNames?.player ?? 'You';
   const moveSide =
     game?.phase === 'move' || game?.phase === 'roll' ? game.side : 'player';
@@ -554,10 +571,17 @@ export function MatchScreen({
     ];
     if (!localNames) {
       options.push({
-        text: fastForward
-          ? 'Restore normal playback'
-          : 'Fast-forward AI playback',
-        onPress: () => setFastForward(!fastForward),
+        text: 'AI pace',
+        onPress: () =>
+          Alert.alert('AI pace', 'Applies from the next AI turn.', [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Use Settings', onPress: () => setPaceOverride(undefined) },
+            ...[...animationSpeeds].reverse().map(choice => ({
+              text: animationSpeedLabels[choice],
+              onPress: () =>
+                setPaceOverride({ matchId: match.id, speed: choice }),
+            })),
+          ]),
       });
       if (!match.manualDice && (guaranteed || practice)) {
         options.push({
@@ -602,7 +626,11 @@ export function MatchScreen({
             style={styles.homeButton}
           >
             <Text style={styles.meta}>
-              {finish ? 'Stop' : fastForward ? 'Options · Fast' : 'Options'}
+              {finish
+                ? 'Stop'
+                : currentOverride
+                ? `Options · ${animationSpeedLabels[speed]}`
+                : 'Options'}
             </Text>
           </Pressable>
         )}
@@ -779,7 +807,7 @@ export function MatchScreen({
             preferences.reducedMotion ||
             selectedMotion.moveMs === 0
               ? 0
-              : fastForward
+              : speed === 'fast'
               ? 75
               : 130
           }

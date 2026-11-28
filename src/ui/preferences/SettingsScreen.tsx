@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePreferences } from './PreferencesProvider';
 import {
+  animationSpeedLabels,
   animationSpeeds,
   appearances,
   boardThemes,
@@ -291,11 +292,11 @@ export function SettingsScreen({
                 );
               })}
             </View>
-            {section('Checker animation')}
+            {section('AI pace')}
             <View style={s.choices}>
               {animationSpeeds.map(value =>
                 action(
-                  value.charAt(0).toUpperCase() + value.slice(1),
+                  animationSpeedLabels[value],
                   () => update({ animation: value }),
                   preferences.animation === value,
                 ),

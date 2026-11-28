@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   AccessibilityInfo,
+  Alert,
   Animated,
   ScrollView,
   Settings,
@@ -684,6 +685,48 @@ test('fast playback holds the AI dice and uses a visible checker flight', async 
   } finally {
     animation.mockRestore();
     savePreferences(Settings, defaultPreferences);
+    jest.useRealTimers();
+  }
+});
+
+test('can change a named opponent’s pace in Match options and restore Settings', async () => {
+  jest.useFakeTimers();
+  const menu = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  const animation = jest.spyOn(Animated, 'timing');
+  const match = createMatch('pace-override', 1, 'flint-v1', 0.55);
+  const choose = async (label: string) => {
+    const choice = menu.mock.lastCall?.[2]?.find(item => item.text === label);
+    expect(choice?.onPress).toBeDefined();
+    await act(async () => choice?.onPress?.());
+  };
+  const options = () =>
+    view.root.findAll(
+      node =>
+        node.props.accessibilityLabel === 'Match options' &&
+        typeof node.props.onPress === 'function',
+    )[0];
+  try {
+    await act(async () => {
+      view = create(
+        <MatchScreen storage={fixtureStorage(match)} roll={() => [1, 5]} />,
+      );
+    });
+    await act(async () => options().props.onPress());
+    await choose('AI pace');
+    await choose('Slower');
+    expect(JSON.stringify(view.toJSON())).toContain('Options · Slower');
+    await act(async () => button('roll').onPress());
+    await act(() => jest.advanceTimersByTimeAsync(1600));
+    expect(
+      animation.mock.calls.some(([, config]) => (config.duration ?? 0) > 850),
+    ).toBe(true);
+    await act(async () => options().props.onPress());
+    await choose('AI pace');
+    await choose('Use Settings');
+    expect(JSON.stringify(view.toJSON())).not.toContain('Options · Slower');
+  } finally {
+    menu.mockRestore();
+    animation.mockRestore();
     jest.useRealTimers();
   }
 });

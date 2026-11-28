@@ -21,6 +21,13 @@ export const boardThemes = {
   accessible: 'Colorblind-friendly',
 } as const;
 
+export const animationSpeedLabels = {
+  slow: 'Slower',
+  normal: 'Natural',
+  fast: 'Faster',
+  instant: 'Instant',
+} as const;
+
 export type Appearance = (typeof appearances)[number];
 export type BoardTheme = keyof typeof boardThemes;
 export type AnimationSpeed = (typeof animationSpeeds)[number];
