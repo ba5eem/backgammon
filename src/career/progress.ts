@@ -11,17 +11,34 @@ import { type Tournament } from './tournaments';
 const referenceRatings = tierNames.map(
   (_, tier) => roster.find(opponent => opponent.tier === tier)!.rating,
 );
-const ranks = [
+function midpoint(first: number, second: number) {
+  return Math.ceil((first + second) / 2);
+}
+
+// Matchroom ranks use the three measured opponent references and their midpoints.
+// These bands classify the player's rating without changing opponent calibration.
+export const careerRanks = [
   { name: 'Novice', mark: 'Ⅰ', minimum: -Infinity },
-  { name: 'Club Player', mark: 'Ⅱ', minimum: referenceRatings[0] },
-  { name: 'Contender', mark: 'Ⅲ', minimum: referenceRatings[1] },
-  { name: 'Expert', mark: 'Ⅳ', minimum: referenceRatings[2] },
-];
+  { name: 'Apprentice', mark: 'Ⅱ', minimum: referenceRatings[0] },
+  {
+    name: 'Club Player',
+    mark: 'Ⅲ',
+    minimum: midpoint(referenceRatings[0], referenceRatings[1]),
+  },
+  { name: 'Contender', mark: 'Ⅳ', minimum: referenceRatings[1] },
+  {
+    name: 'Advanced',
+    mark: 'Ⅴ',
+    minimum: midpoint(referenceRatings[1], referenceRatings[2]),
+  },
+  { name: 'Expert', mark: 'Ⅵ', minimum: referenceRatings[2] },
+] as const;
 
 export function localRank(rating: number) {
-  if (rating >= ranks[3].minimum) return ranks[3];
-  if (rating >= ranks[2].minimum) return ranks[2];
-  return rating >= ranks[1].minimum ? ranks[1] : ranks[0];
+  for (let index = careerRanks.length - 1; index > 0; index -= 1) {
+    if (rating >= careerRanks[index].minimum) return careerRanks[index];
+  }
+  return careerRanks[0];
 }
 
 export type HeadToHead = {

@@ -168,3 +168,30 @@ test('restores appearance, board theme and explicitly opted-in haptics after rem
     Settings.set({ 'matchroom.preferences.v1': null });
   }
 });
+
+test('validates a selected backup before confirming replacement and allows cancellation', async () => {
+  const restore = jest.fn(async () => {});
+  const onPickBackup = jest.fn(async () => ({
+    summary: '4 Career matches · 1 tournament',
+    restore,
+  }));
+  await act(async () => {
+    view = create(
+      <SettingsScreen
+        onBack={() => {}}
+        diagnostic={diagnostic}
+        onPickBackup={onPickBackup}
+      />,
+    );
+  });
+  await tap('Transfer or reset Career');
+  await tap('Restore backup file');
+  expect(JSON.stringify(view.toJSON())).toContain('4 Career matches');
+  expect(restore).not.toHaveBeenCalled();
+  await tap('Cancel restore');
+  expect(restore).not.toHaveBeenCalled();
+  await tap('Restore backup file');
+  await tap('Replace local progress');
+  expect(restore).toHaveBeenCalledTimes(1);
+  expect(JSON.stringify(view.toJSON())).toContain('Backup restored.');
+});

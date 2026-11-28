@@ -42,6 +42,7 @@ import {
   CollectionProgress,
   GameResults,
   RankBadge,
+  RankLadder,
   Rivals,
   type CareerProgressData,
 } from './CareerProgress';
@@ -447,7 +448,7 @@ export function CareerShell({
 }: CareerShellProps) {
   const ui = useUi();
   const s = useStyles();
-  const { scheme } = usePreferences();
+  const { scheme, preferences } = usePreferences();
   const [page, setPage] = useState<Page>(
     initialMatchId ? 'history' : initialPage,
   );
@@ -565,6 +566,8 @@ export function CareerShell({
             series={progress.byOpponent}
             favoriteIds={favoriteIds}
             filters={filters}
+            guidedTier={recommendations.quick.tier}
+            showAllByDefault={preferences.showAllOpponents}
             setFilters={setFilters}
             onSelect={setup}
           />
@@ -648,6 +651,7 @@ export function CareerShell({
                   peak={progress.peak}
                   values={progress.ratings}
                 />
+                <RankLadder rating={progress.rating} />
                 <View style={ui.panel}>
                   <Text accessibilityRole="header" style={ui.title}>
                     Rated Career

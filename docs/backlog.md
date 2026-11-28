@@ -6,8 +6,9 @@ Phase 2 scope and approval checkpoints live in the [implementation plan](superpo
 | --- | --- | --- |
 | Skip or fast play | Proposed | Needs a clear definition of what can be skipped. Keep turn timing separate from animation so presentation speed can change safely. |
 | Automatic moves and forced moves | Proposed | Use the same legal action set and confirmation rules as manual play. Phase 2 covers the legality of forced moves. |
-| Difficulty levels and percentage adjustment | Phases 4–5 | Needs a calibrated baseline, versioned opponent policies, and a distinction between rated play and practice. |
-| Human-derived personalities | Phases 3 and 5 | Needs the Arkadium audit, five validated fictional profiles, then calibration and expansion to approximately 100. Reuse the one engine adapter. |
+| Difficulty levels and percentage adjustment | Implemented | Five named strength presets and six local player ranks. Practice can adjust strength independently from rated Career. |
+| Human-derived personalities | Implemented | One shared engine with 100 fitted behavioral profiles and original fictional character profiles. Preserve identity across saved matches. |
+| Career transfer and reset | Implemented | Local backup files transfer through the iOS share sheet and Files. Restore requires confirmation. Physical AirDrop verification is open. |
 | Hints and recommendations | Proposed | Needs a way to request analysis of the current position and discard stale results. |
 | Game history and replay | History planned for Phase 4. Replay proposed. | Needs durable result records. Replay also needs stored accepted actions and rolls. Keep those actions reproducible in Phase 2. |
 | Post-game analysis and player statistics | Phase 4 | Needs completed-match records, decision context, and a versioned analysis reference. |

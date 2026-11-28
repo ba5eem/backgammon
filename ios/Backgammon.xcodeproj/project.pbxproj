@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A13B6D7F4A61467EB608D441 /* MatchroomCareerTransfer.m in Sources */ = {isa = PBXBuildFile; fileRef = A13B6D7F4A61467EB608D442 /* MatchroomCareerTransfer.m */; };
+		A13B6D7F4A61467EB608D443 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A13B6D7F4A61467EB608D444 /* UniformTypeIdentifiers.framework */; };
 		18D57A4A5224432A81896035 /* ThirdPartyNotices.txt in Resources */ = {isa = PBXBuildFile; fileRef = 18D57A4A5224432A81896036 /* ThirdPartyNotices.txt */; };
 		18D57A4A5224432A81896031 /* MatchroomFeedback.m in Sources */ = {isa = PBXBuildFile; fileRef = 18D57A4A5224432A81896032 /* MatchroomFeedback.m */; };
 		18D57A4A5224432A81896033 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 18D57A4A5224432A81896034 /* AVFoundation.framework */; };
@@ -21,6 +23,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A13B6D7F4A61467EB608D442 /* MatchroomCareerTransfer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MatchroomCareerTransfer.m; path = Backgammon/MatchroomCareerTransfer.m; sourceTree = "<group>"; };
+		A13B6D7F4A61467EB608D444 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		18D57A4A5224432A81896036 /* ThirdPartyNotices.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Backgammon/ThirdPartyNotices.txt; sourceTree = "<group>"; };
 		18D57A4A5224432A81896032 /* MatchroomFeedback.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MatchroomFeedback.m; path = Backgammon/MatchroomFeedback.m; sourceTree = "<group>"; };
 		18D57A4A5224432A81896034 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
@@ -45,6 +49,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				18D57A4A5224432A81896033 /* AVFoundation.framework in Frameworks */,
+				A13B6D7F4A61467EB608D443 /* UniformTypeIdentifiers.framework in Frameworks */,
 				0C80B921A6F3F58F76C31292 /* libPods-Backgammon.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -64,6 +69,7 @@
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 				DAFF91C564063FE5E0A6C9DA /* RCTNativeBackgammonEngine.mm */,
 				18D57A4A5224432A81896032 /* MatchroomFeedback.m */,
+				A13B6D7F4A61467EB608D442 /* MatchroomCareerTransfer.m */,
 				23BA8420B08F4928A382AE6C /* RCTNativeActiveMatchStorage.mm */,
 			);
 			name = Backgammon;
@@ -73,6 +79,7 @@
 			isa = PBXGroup;
 			children = (
 				18D57A4A5224432A81896034 /* AVFoundation.framework */,
+				A13B6D7F4A61467EB608D444 /* UniformTypeIdentifiers.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				5DCACB8F33CDC322A6C60F78 /* libPods-Backgammon.a */,
 			);
@@ -270,6 +277,7 @@
 				761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */,
 				60CE67C65B2ED52C70885FCA /* RCTNativeBackgammonEngine.mm in Sources */,
 				18D57A4A5224432A81896031 /* MatchroomFeedback.m in Sources */,
+				A13B6D7F4A61467EB608D441 /* MatchroomCareerTransfer.m in Sources */,
 				4F0930922EC846E19899E391 /* RCTNativeActiveMatchStorage.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

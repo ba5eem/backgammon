@@ -10,6 +10,13 @@ import {
   type PreparedDecision,
   type ReviewDecision,
 } from '../career/decisionQuality';
+import {
+  advanceTournament,
+  attachTournamentMatch,
+  currentTournamentOpponent,
+  isTournament,
+  type Tournament,
+} from '../career/tournaments';
 import { getRosterOpponent } from '../opponents/roster';
 import { matchWinner, type MatchState } from '../game/match';
 import {
@@ -20,6 +27,7 @@ import {
   type MatchJournal,
 } from '../game/matchJournal';
 import {
+  validBoard,
   validMatch,
   InvalidMatchSave,
   type ActiveMatchStorage,
@@ -38,6 +46,7 @@ export type CareerSnapshot = {
   jobs: ReviewJob[];
   reviews: Record<string, ReviewDecision[]>;
   journals: Record<string, MatchJournal>;
+  tournaments: Tournament[];
 };
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -80,7 +89,18 @@ function validDecision(value: unknown): boolean {
   );
 }
 
-function decode(payload: string | null): CareerSnapshot {
+function validTournaments(value: unknown): value is Tournament[] {
+  return (
+    Array.isArray(value) &&
+    value.every(isTournament) &&
+    new Set(value.map(tournament => tournament.id)).size === value.length
+  );
+}
+
+function decode(
+  payload: string | Record<string, unknown> | null,
+  legacyTournaments: () => Tournament[],
+): CareerSnapshot {
   const empty: CareerSnapshot = {
     version: 3,
     active: { career: null, practice: null },
@@ -88,11 +108,12 @@ function decode(payload: string | null): CareerSnapshot {
     jobs: [],
     reviews: {},
     journals: {},
+    tournaments: [],
   };
-  if (payload === null) return empty;
+  if (payload === null) return { ...empty, tournaments: legacyTournaments() };
 
   try {
-    const parsed = JSON.parse(payload);
+    const parsed = typeof payload === 'string' ? JSON.parse(payload) : payload;
     if (parsed?.version === 1 && validMatch(parsed.match)) {
       const winner = matchWinner(parsed.match);
       const knownOpponent = getRosterOpponent(parsed.match.profileId);
@@ -124,10 +145,12 @@ function decode(payload: string | null): CareerSnapshot {
           false,
         );
       }
-      return empty;
+      return { ...empty, tournaments: legacyTournaments() };
     }
     if (
       (parsed?.version === 2 || parsed?.version === 3) &&
+      (parsed.tournaments === undefined ||
+        validTournaments(parsed.tournaments)) &&
       parsed.active &&
       (['career', 'practice'] as const).every(mode => {
         const slot = parsed.active[mode];
@@ -167,7 +190,10 @@ function decode(payload: string | null): CareerSnapshot {
       )
     ) {
       if (parsed.version === 3 && validJournals(parsed.journals)) {
-        return parsed as CareerSnapshot;
+        return {
+          ...parsed,
+          tournaments: parsed.tournaments ?? legacyTournaments(),
+        } as CareerSnapshot;
       }
       if (parsed.version === 2) {
         const active = parsed.active as CareerSnapshot['active'];
@@ -184,7 +210,12 @@ function decode(payload: string | null): CareerSnapshot {
               : [];
           }),
         );
-        return { ...parsed, version: 3, journals } as CareerSnapshot;
+        return {
+          ...parsed,
+          version: 3,
+          journals,
+          tournaments: legacyTournaments(),
+        } as CareerSnapshot;
       }
     }
   } catch {
@@ -193,7 +224,80 @@ function decode(payload: string | null): CareerSnapshot {
   throw new InvalidMatchSave('The saved career data could not be read.');
 }
 
-export function createCareerStorage(backend: MatchSnapshotBackend) {
+const backupFormat = 'matchroom.local-career';
+const backupVersion = 1;
+
+export function readCareerBackup(payload: string): CareerSnapshot {
+  try {
+    if (!payload || payload.length > 32 * 1024 * 1024) throw new Error();
+    const backup: unknown = JSON.parse(payload);
+    if (
+      !object(backup) ||
+      backup.format !== backupFormat ||
+      backup.version !== backupVersion ||
+      !object(backup.snapshot) ||
+      backup.snapshot.version !== 3 ||
+      !validTournaments(backup.snapshot.tournaments)
+    )
+      throw new Error();
+    const snapshot = decode(backup.snapshot, () => []);
+    const decisions = [
+      ...snapshot.jobs.map(job => job.decision),
+      ...Object.values(snapshot.reviews).flat(),
+    ];
+    if (
+      decisions.some(
+        ({ position }) =>
+          !validBoard(position.board) ||
+          !Number.isFinite(position.cubeValue) ||
+          (position.dice !== undefined &&
+            (!Array.isArray(position.dice) ||
+              position.dice.length !== 2 ||
+              position.dice.some(
+                die => !Number.isInteger(die) || die < 1 || die > 6,
+              ))),
+      )
+    )
+      throw new Error();
+    const ids = [
+      ...snapshot.history.map(record => record.id),
+      ...Object.keys(snapshot.journals),
+      ...Object.keys(snapshot.reviews),
+      ...snapshot.jobs.map(job => job.matchId),
+      ...Object.values(snapshot.active).flatMap(slot =>
+        slot ? [slot.match.id] : [],
+      ),
+    ];
+    if (ids.some(id => !id || Object.hasOwn(Object.prototype, id)))
+      throw new Error();
+    return snapshot;
+  } catch {
+    throw new InvalidMatchSave(
+      'This file is not a supported Matchroom backup.',
+    );
+  }
+}
+
+function updateTournamentResults(
+  tournaments: Tournament[],
+  history: MatchRecord[],
+) {
+  if (!tournaments.length || !history.length) return tournaments;
+  const pending = new Map(history.map(record => [record.id, record]));
+  const updated = tournaments.map(tournament => {
+    const result =
+      tournament.currentMatchId && pending.get(tournament.currentMatchId);
+    return result ? advanceTournament(tournament, result) : tournament;
+  });
+  return updated.some((tournament, index) => tournament !== tournaments[index])
+    ? updated
+    : tournaments;
+}
+
+export function createCareerStorage(
+  backend: MatchSnapshotBackend,
+  legacyTournaments: () => Tournament[] = () => [],
+) {
   let snapshot: CareerSnapshot | undefined;
   let reading: Promise<CareerSnapshot> | undefined;
   let writes = Promise.resolve();
@@ -203,9 +307,16 @@ export function createCareerStorage(backend: MatchSnapshotBackend) {
     if (snapshot) return Promise.resolve(snapshot);
     if (!reading) {
       const pending = (async () => {
-        const loaded = decode(await backend.read());
-        snapshot = loaded;
-        return loaded;
+        const loaded = decode(await backend.read(), legacyTournaments);
+        const tournaments = updateTournamentResults(
+          loaded.tournaments,
+          loaded.history,
+        );
+        snapshot =
+          tournaments === loaded.tournaments
+            ? loaded
+            : { ...loaded, tournaments };
+        return snapshot;
       })();
       reading = pending;
       const clearPending = () => {
@@ -216,23 +327,63 @@ export function createCareerStorage(backend: MatchSnapshotBackend) {
     return reading;
   }
 
-  function update(transform: (current: CareerSnapshot) => CareerSnapshot) {
-    const saved = writes.then(async () => {
-      const current = await read();
-      const next = transform(current);
-      if (next === current) return;
-      await backend.write(JSON.stringify(next));
-      snapshot = next;
-      for (const listener of listeners) listener(next);
-    });
+  function enqueue(operation: () => Promise<void>) {
+    const saved = writes.then(operation);
     writes = saved.catch(() => {});
     return saved;
+  }
+
+  async function persist(next: CareerSnapshot) {
+    await backend.write(JSON.stringify(next));
+    snapshot = next;
+    for (const listener of listeners) listener(next);
+  }
+
+  function update(transform: (current: CareerSnapshot) => CareerSnapshot) {
+    return enqueue(async () => {
+      const current = await read();
+      const next = transform(current);
+      if (next !== current) await persist(next);
+    });
+  }
+
+  async function exportBackup() {
+    return JSON.stringify({
+      format: backupFormat,
+      version: backupVersion,
+      snapshot: await load(),
+    });
+  }
+
+  async function restoreBackup(payload: string) {
+    const incoming = readCareerBackup(payload);
+    return enqueue(async () => {
+      // A user-confirmed restore can replace even a damaged destination save.
+      if (reading) await reading.catch(() => {});
+      await persist({
+        ...incoming,
+        tournaments: updateTournamentResults(
+          incoming.tournaments,
+          incoming.history,
+        ),
+      });
+    });
+  }
+
+  function updateTournaments(
+    transform: (current: Tournament[]) => Tournament[],
+  ) {
+    return update(current => ({
+      ...current,
+      tournaments: transform(current.tournaments),
+    }));
   }
 
   function start(
     mode: CareerMode,
     match: MatchState,
     opponent: CareerOpponent,
+    tournamentId?: string,
   ) {
     return update(current => {
       if (mode === 'career' && match.manualDice) {
@@ -241,8 +392,23 @@ export function createCareerStorage(backend: MatchSnapshotBackend) {
       const previous = current.active[mode]?.match;
       if (previous && !matchWinner(previous))
         throw new Error('Resume or resign the active match first.');
+      let tournaments = current.tournaments;
+      if (tournamentId) {
+        const bracket = tournaments.find(item => item.id === tournamentId);
+        if (
+          mode !== 'career' ||
+          !bracket ||
+          currentTournamentOpponent(bracket)?.id !== opponent.id ||
+          (bracket.currentMatchId && bracket.currentMatchId !== match.id)
+        )
+          throw new Error('The tournament round changed.');
+        tournaments = tournaments.map(item =>
+          item === bracket ? attachTournamentMatch(item, match.id) : item,
+        );
+      }
       return {
         ...current,
+        tournaments,
         active: { ...current.active, [mode]: { match, opponent } },
         journals: {
           ...current.journals,
@@ -326,6 +492,9 @@ export function createCareerStorage(backend: MatchSnapshotBackend) {
         active: { ...current.active, [mode]: { ...slot, match } },
         journals: { ...current.journals, [match.id]: recorded },
         history,
+        tournaments: winner
+          ? updateTournamentResults(current.tournaments, history)
+          : current.tournaments,
         jobs:
           decision && !current.jobs.some(job => job.decision.id === decision.id)
             ? [...current.jobs, { matchId: match.id, decision }]
@@ -355,6 +524,7 @@ export function createCareerStorage(backend: MatchSnapshotBackend) {
       return {
         ...current,
         history,
+        tournaments: updateTournamentResults(current.tournaments, history),
         active: { ...current.active, [mode]: null },
         journals: { ...current.journals, [id]: resignJournal(journal, time) },
       };
@@ -371,8 +541,7 @@ export function createCareerStorage(backend: MatchSnapshotBackend) {
     decision: ReviewDecision | undefined,
   ) {
     return update(current => {
-      if (!current.jobs.some(item => item.decision.id === job.decision.id))
-        return current;
+      if (!current.jobs.includes(job)) return current;
       const id = job.matchId;
       return {
         ...current,
@@ -399,11 +568,16 @@ export function createCareerStorage(backend: MatchSnapshotBackend) {
       for (const [id, journal] of Object.entries(current.journals)) {
         if (journal.mode === mode) removed.add(id);
       }
-      if (removed.size === 0) return current;
+      if (
+        removed.size === 0 &&
+        (mode !== 'career' || current.tournaments.length === 0)
+      )
+        return current;
       return {
         ...current,
         active: { ...current.active, [mode]: null },
         history: current.history.filter(record => !removed.has(record.id)),
+        tournaments: mode === 'career' ? [] : current.tournaments,
         jobs: current.jobs.filter(job => !removed.has(job.matchId)),
         reviews: Object.fromEntries(
           Object.entries(current.reviews).filter(([id]) => !removed.has(id)),
@@ -443,6 +617,9 @@ export function createCareerStorage(backend: MatchSnapshotBackend) {
 
   return {
     load,
+    exportBackup,
+    restoreBackup,
+    updateTournaments,
     start,
     save,
     resign,

@@ -4,6 +4,7 @@ import {
   type Completion,
 } from '../src/career/progression';
 import { applyMatch, createMatch, type MatchAction } from '../src/game/match';
+import { createTournament } from '../src/career/tournaments';
 import { createCareerStorage } from '../src/storage/careerStorage';
 
 const opponent = { id: 'flint-v1', name: 'Flint', rating: 1200, tier: 0 };
@@ -167,4 +168,69 @@ test('restores queued decisions and writes a review exactly once after completio
   expect(saved.jobs).toHaveLength(0);
   expect(saved.reviews.review).toHaveLength(1);
   expect(saved.history).toHaveLength(1);
+});
+
+test('backs up and atomically restores local progression, matches and tournaments', async () => {
+  let sourceRow: string | null = null;
+  const tournament = createTournament('club', 'old-phone-bracket', 1);
+  const source = createCareerStorage(
+    {
+      read: async () => sourceRow,
+      write: async row => {
+        sourceRow = row;
+      },
+    },
+    () => [tournament],
+  );
+  await source.start(
+    'career',
+    createMatch('source-career', 5, opponent.id),
+    opponent,
+  );
+  await source.resign('career', 'source-career', 100);
+  await source.start('practice', createMatch('source-practice'), opponent);
+  const backup = await source.exportBackup();
+
+  let destinationRow: string | null = null;
+  let failWrite = false;
+  const destinationBackend = {
+    read: async () => destinationRow,
+    write: async (row: string) => {
+      if (failWrite) throw new Error('disk');
+      destinationRow = row;
+    },
+  };
+  const destination = createCareerStorage(destinationBackend);
+  await destination.start(
+    'practice',
+    createMatch('destination-only'),
+    opponent,
+  );
+  await expect(destination.restoreBackup('{ invalid')).rejects.toThrow();
+  failWrite = true;
+  await expect(destination.restoreBackup(backup)).rejects.toThrow('disk');
+  expect((await destination.load()).active.practice?.match.id).toBe(
+    'destination-only',
+  );
+  failWrite = false;
+  await destination.restoreBackup(backup);
+  expect(await createCareerStorage(destinationBackend).load()).toEqual(
+    await source.load(),
+  );
+
+  await destination.resetMode('career');
+  expect(await destination.load()).toMatchObject({
+    active: { career: null, practice: { match: { id: 'source-practice' } } },
+    history: [],
+    tournaments: [],
+  });
+});
+
+test('rejects malformed tournaments without replacing the local career', async () => {
+  const write = jest.fn(async (_row: string) => {});
+  const storage = createCareerStorage({ read: async () => null, write });
+  const backup = JSON.parse(await storage.exportBackup());
+  backup.snapshot.tournaments = [{ id: 'not-a-bracket' }];
+  await expect(storage.restoreBackup(JSON.stringify(backup))).rejects.toThrow();
+  expect(write).not.toHaveBeenCalled();
 });

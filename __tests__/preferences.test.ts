@@ -40,6 +40,19 @@ test('board palettes remain independent of app appearance', () => {
   }
 });
 
+test('defaults to a guided roster and restores the setting to show all opponents', () => {
+  let value: unknown;
+  const store = {
+    get: () => value,
+    set: (values: Record<string, unknown>) => {
+      [value] = Object.values(values);
+    },
+  };
+  expect(readPreferences(store).showAllOpponents).toBe(false);
+  savePreferences(store, { ...defaultPreferences, showAllOpponents: true });
+  expect(readPreferences(store).showAllOpponents).toBe(true);
+});
+
 test('wood themes retain their own finishes and two contrasting checker colors', () => {
   const woods = ['classic', 'honeyOak', 'walnut', 'rosewood'] as const;
   const finishes = woods.map(boardTheme => {

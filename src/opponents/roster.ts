@@ -1,5 +1,9 @@
 import fitted from './roster-data.json';
+import personalities from './personality-data.json';
 import { type StyleWeights } from './policy';
+
+type FictionalProfile = { title: string; bio: string; quote: string };
+const profiles: Record<string, FictionalProfile> = personalities;
 
 export type RosterOpponent = {
   id: string;
@@ -7,6 +11,7 @@ export type RosterOpponent = {
   description: string;
   weights: StyleWeights;
   personality: string;
+  profile: FictionalProfile;
   avatar: string;
   strength: number;
   rating: number;
@@ -17,6 +22,7 @@ export const tierNames: readonly string[] = fitted.tierNames;
 export const roster: readonly RosterOpponent[] = fitted.opponents.map(
   opponent => ({
     ...opponent,
+    profile: profiles[opponent.id],
     weights: opponent.weights as unknown as StyleWeights,
   }),
 );

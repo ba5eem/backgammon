@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   Alert,
   Pressable,
@@ -25,6 +25,8 @@ import {
   SupportPanel,
 } from './SettingsSupportPanels';
 import { releaseSupport, type ReleaseSupport } from './supportConfig';
+
+type BackupPreview = { summary: string; restore(): Promise<void> };
 
 type DataAction = 'career' | 'practice' | 'discard-practice';
 const dataActions: readonly [DataAction, string, string][] = [
@@ -53,6 +55,8 @@ export function SettingsScreen({
   onDataAction,
   releaseConfig = releaseSupport,
   exportData,
+  onExportBackup,
+  onPickBackup,
   diagnostic,
 }: {
   onBack(): void;
@@ -62,21 +66,76 @@ export function SettingsScreen({
   onDataAction?(action: DataAction): Promise<void>;
   releaseConfig?: ReleaseSupport;
   exportData?(): string;
+  onExportBackup?(): Promise<boolean>;
+  onPickBackup?(): Promise<BackupPreview | null>;
   diagnostic(): string;
 }) {
   const { app, preferences, update, scheme } = usePreferences();
   const [page, setPage] = useState<
-    'settings' | 'about' | 'support' | 'feedback'
+    'settings' | 'career-data' | 'about' | 'support' | 'feedback'
   >('settings');
   const [shareError, setShareError] = useState(false);
   const title = {
     settings: 'Settings',
+    'career-data': 'Career data',
     about: 'About Matchroom',
     support: 'Support development',
     feedback: 'Feedback',
   }[page];
   const txt = { color: app.text };
   const [dataMessage, setDataMessage] = useState('');
+  const [pendingBackup, setPendingBackup] = useState<BackupPreview>();
+  const [dataBusy, setDataBusy] = useState(false);
+  const operating = useRef(false);
+
+  async function runDataAction(
+    operation: () => Promise<void>,
+    failure: string,
+  ) {
+    if (operating.current) return;
+    operating.current = true;
+    setDataBusy(true);
+    setDataMessage('');
+    try {
+      await operation();
+    } catch {
+      setDataMessage(failure);
+    } finally {
+      operating.current = false;
+      setDataBusy(false);
+    }
+  }
+
+  function confirmReset(kind: DataAction, label: string, explanation: string) {
+    Alert.alert(label, explanation, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: label,
+        style: 'destructive',
+        onPress: () =>
+          runDataAction(async () => {
+            await onDataAction?.(kind);
+            setDataMessage(
+              kind === 'career' ? 'Career reset.' : 'Local data updated.',
+            );
+          }, 'Could not update local data.'),
+      },
+    ]);
+  }
+
+  function restoreFromFile() {
+    return runDataAction(async () => {
+      const backup = await onPickBackup?.();
+      if (backup) setPendingBackup(backup);
+    }, 'Could not open this Matchroom backup. Your local progress was kept.');
+  }
+  function confirmRestore(backup: BackupPreview) {
+    return runDataAction(async () => {
+      await backup.restore();
+      setPendingBackup(undefined);
+      setDataMessage('Backup restored.');
+    }, 'Could not restore the backup. Your local progress was kept.');
+  }
   function action(
     label: string,
     onPress: () => void,
@@ -132,7 +191,15 @@ export function SettingsScreen({
       <View style={s.header}>
         {action(
           'Back',
-          page === 'settings' ? onBack : () => setPage('settings'),
+          page === 'settings'
+            ? onBack
+            : () => {
+                setDataMessage('');
+                setPendingBackup(undefined);
+                setPage('settings');
+              },
+          undefined,
+          dataBusy,
         )}
         <Text accessibilityRole="header" style={[s.title, txt]}>
           {title}
@@ -141,6 +208,26 @@ export function SettingsScreen({
       <ScrollView contentContainerStyle={s.content}>
         {page === 'settings' && (
           <>
+            {section('Career')}
+            {toggle(
+              'Show all opponents',
+              preferences.showAllOpponents,
+              showAllOpponents => update({ showAllOpponents }),
+            )}
+            <Text style={{ color: app.muted }}>
+              Opens the full 100-player roster by default. Every opponent is
+              available from Opponents.
+            </Text>
+            {(onExportBackup || onPickBackup || onDataAction) &&
+              action(
+                'Transfer or reset Career',
+                () => {
+                  setDataMessage('');
+                  setPage('career-data');
+                },
+                undefined,
+                dataBusy,
+              )}
             {section('Appearance')}
             <View style={s.choices}>
               {appearances.map(value =>
@@ -292,24 +379,16 @@ export function SettingsScreen({
                 send(exportData()),
               )}
             {onDataAction &&
-              dataActions.map(([kind, label, explanation]) =>
-                action(label, () =>
-                  Alert.alert(label, explanation, [
-                    { text: 'Cancel', style: 'cancel' },
-                    {
-                      text: label,
-                      style: 'destructive',
-                      onPress: () => {
-                        setDataMessage('');
-                        onDataAction(kind).then(
-                          () => setDataMessage('Local data updated.'),
-                          () => setDataMessage('Could not update local data.'),
-                        );
-                      },
-                    },
-                  ]),
-                ),
-              )}
+              dataActions
+                .filter(([kind]) => kind !== 'career')
+                .map(([kind, label, explanation]) =>
+                  action(
+                    label,
+                    () => confirmReset(kind, label, explanation),
+                    undefined,
+                    dataBusy,
+                  ),
+                )}
             {!!dataMessage && (
               <Text accessibilityRole="alert" style={txt}>
                 {dataMessage}
@@ -318,6 +397,75 @@ export function SettingsScreen({
             {action('About and privacy', () => setPage('about'))}
             {action('Feedback', () => setPage('feedback'))}
             {action('Support development', () => setPage('support'))}
+          </>
+        )}
+        {page === 'career-data' && (
+          <>
+            {pendingBackup ? (
+              <>
+                {section('Review backup')}
+                <Text style={txt}>{pendingBackup.summary}</Text>
+                <Text style={txt}>
+                  Restoring replaces Career and Practice progress on this
+                  iPhone. Your app settings stay as they are.
+                </Text>
+                {action(
+                  'Replace local progress',
+                  () => confirmRestore(pendingBackup),
+                  undefined,
+                  dataBusy,
+                )}
+                {action(
+                  'Cancel restore',
+                  () => {
+                    setPendingBackup(undefined);
+                    setDataMessage('');
+                  },
+                  undefined,
+                  dataBusy,
+                )}
+              </>
+            ) : (
+              <>
+                {section('Transfer between iPhones')}
+                <Text style={txt}>
+                  Use AirDrop or save a backup to Files on your old iPhone. On
+                  the new iPhone, open this screen and choose Restore backup
+                  file.
+                </Text>
+                {onExportBackup &&
+                  action(
+                    'Share backup file',
+                    () =>
+                      runDataAction(async () => {
+                        if (await onExportBackup())
+                          setDataMessage('Backup shared.');
+                      }, 'Could not share the backup.'),
+                    undefined,
+                    dataBusy,
+                  )}
+                {onPickBackup &&
+                  action(
+                    'Restore backup file',
+                    restoreFromFile,
+                    undefined,
+                    dataBusy,
+                  )}
+                {onDataAction && section('Start over')}
+                {onDataAction &&
+                  action(
+                    dataActions[0][1],
+                    () => confirmReset(...dataActions[0]),
+                    undefined,
+                    dataBusy,
+                  )}
+              </>
+            )}
+            {!!dataMessage && (
+              <Text accessibilityRole="alert" style={txt}>
+                {dataMessage}
+              </Text>
+            )}
           </>
         )}
         {page === 'about' && (

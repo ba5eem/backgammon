@@ -14,14 +14,23 @@ import {
   SafeAreaView,
 } from 'react-native-safe-area-context';
 import { analyzePreparedDecision } from './src/career/decisionQuality';
-import { openSage, type CareerMode } from './src/career/progression';
+import {
+  careerStats,
+  openSage,
+  type CareerMode,
+} from './src/career/progression';
 import { createMatch, matchWinner, type MatchLength } from './src/game/match';
 import { getRosterOpponent } from './src/opponents/roster';
 import {
   createCareerStorage,
+  readCareerBackup,
   type CareerSnapshot,
 } from './src/storage/careerStorage';
 import { InvalidMatchSave } from './src/storage/activeMatch';
+import {
+  pickCareerBackup,
+  shareCareerBackup,
+} from './src/storage/deviceCareerTransfer';
 import { deviceMatchBackend } from './src/storage/deviceMatch';
 import { CareerShell } from './src/ui/career/CareerShell';
 import { MatchScreen } from './src/ui/match/MatchScreen';
@@ -36,8 +45,6 @@ import { LocalPlayScreen } from './src/ui/local/LocalPlayScreen';
 import { TrainingScreen } from './src/ui/training/TrainingScreen';
 import { TournamentScreen } from './src/ui/career/TournamentScreen';
 import {
-  advanceTournament,
-  attachTournamentMatch,
   createTournament,
   currentTournamentOpponent,
   isTournament,
@@ -45,7 +52,6 @@ import {
   type TournamentKind,
 } from './src/career/tournaments';
 
-const deviceCareer = createCareerStorage(deviceMatchBackend);
 type CareerStorage = ReturnType<typeof createCareerStorage>;
 const tournamentKey = 'matchroom.tournaments.v1';
 
@@ -59,6 +65,8 @@ function readTournaments(): Tournament[] {
     return [];
   }
 }
+
+const deviceCareer = createCareerStorage(deviceMatchBackend, readTournaments);
 
 function startupDetails(cause: unknown): string {
   if (cause instanceof InvalidMatchSave) {
@@ -85,7 +93,6 @@ export function Backgammon({
   const [extra, setExtra] = useState<
     'dice' | 'local' | 'tournaments' | 'training'
   >();
-  const [tournaments, setTournaments] = useState(readTournaments);
   const [selectedTournament, setSelectedTournament] = useState<string>();
   const [replayId, setReplayId] = useState<string>();
   const [data, setData] = useState<CareerSnapshot>();
@@ -95,7 +102,9 @@ export function Backgammon({
   const [busy, setBusy] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [startupError, setStartupError] = useState('');
-  const analysis = useRef<string | undefined>(undefined);
+  const analysis = useRef<CareerSnapshot['jobs'][number] | undefined>(
+    undefined,
+  );
   const operating = useRef(false);
   const scoped = useMemo(
     () => ({
@@ -123,25 +132,12 @@ export function Backgammon({
   }, [storage, loadAttempt]);
 
   const completed = data?.history;
-  useEffect(() => {
-    if (!completed) return;
-    const next = tournaments.map(tournament => {
-      const result = completed.find(
-        record => record.id === tournament.currentMatchId,
-      );
-      return result ? advanceTournament(tournament, result) : tournament;
-    });
-    if (next.some((tournament, index) => tournament !== tournaments[index])) {
-      Settings.set({ [tournamentKey]: JSON.stringify(next) });
-      setTournaments(next);
-    }
-  }, [completed, tournaments]);
   const pending = data?.jobs.find(job =>
     completed?.some(result => result.id === job.matchId),
   );
   useEffect(() => {
-    if (mode || !pending || analysis.current === pending.decision.id) return;
-    analysis.current = pending.decision.id;
+    if (mode || !pending || analysis.current === pending) return;
+    analysis.current = pending;
     analyzePreparedDecision(pending.decision)
       .catch(() => undefined)
       .then(decision => storage.completeReview(pending, decision))
@@ -151,8 +147,7 @@ export function Backgammon({
         ),
       )
       .finally(() => {
-        if (analysis.current === pending.decision.id)
-          analysis.current = undefined;
+        if (analysis.current === pending) analysis.current = undefined;
       });
   }, [mode, pending, storage]);
 
@@ -162,6 +157,7 @@ export function Backgammon({
     opponentId: string | undefined,
     strength: number,
     matchId?: string,
+    tournamentId?: string,
   ) {
     if (!data || operating.current) return;
     const opponent = getRosterOpponent(opponentId);
@@ -191,7 +187,15 @@ export function Backgammon({
         targetMode === 'practice' && preferences.practiceManualDice
           ? { ...match, manualDice: true }
           : match,
-        opponent ?? openSage,
+        opponent
+          ? {
+              id: opponent.id,
+              name: opponent.name,
+              tier: opponent.tier,
+              rating: opponent.rating,
+            }
+          : openSage,
+        tournamentId,
       );
       setReviewId(undefined);
       setMode(targetMode);
@@ -283,6 +287,8 @@ export function Backgammon({
     );
   }
 
+  const { tournaments } = data;
+
   if (extra === 'dice') {
     return (
       <DiceStatisticsScreen
@@ -298,16 +304,23 @@ export function Backgammon({
     return <TrainingScreen onBack={() => setExtra(undefined)} />;
   }
   if (extra === 'tournaments') {
-    function storeTournaments(next: Tournament[]) {
-      Settings.set({ [tournamentKey]: JSON.stringify(next) });
-      setTournaments(next);
-    }
-    function enter(kind: TournamentKind) {
+    async function enter(kind: TournamentKind) {
+      if (operating.current) return;
       const now = Date.now();
-      storeTournaments([
-        ...tournaments,
-        createTournament(kind, `tournament-${now}-${tournaments.length}`, now),
-      ]);
+      operating.current = true;
+      setBusy(true);
+      setError('');
+      try {
+        await storage.updateTournaments(current => [
+          ...current,
+          createTournament(kind, `tournament-${now}-${current.length}`, now),
+        ]);
+      } catch {
+        setError('Could not save the tournament.');
+      } finally {
+        operating.current = false;
+        setBusy(false);
+      }
     }
     function play(id: string) {
       if (operating.current) return;
@@ -327,12 +340,7 @@ export function Backgammon({
         const pendingId =
           tournament.currentMatchId ??
           `${tournament.id}-round-${tournament.rounds.length}`;
-        const attached = attachTournamentMatch(tournament, pendingId);
-        if (attached !== tournament)
-          storeTournaments(
-            tournaments.map(item => (item === tournament ? attached : item)),
-          );
-        start('career', 5, opponent.id, opponent.strength, pendingId);
+        start('career', 5, opponent.id, opponent.strength, pendingId, id);
       }
     }
     return (
@@ -365,13 +373,40 @@ export function Backgammon({
         onLocal={() => setExtra('local')}
         onTraining={() => setExtra('training')}
         exportData={() => JSON.stringify(data, null, 2)}
+        onExportBackup={async () =>
+          shareCareerBackup(await storage.exportBackup())
+        }
+        onPickBackup={async () => {
+          const payload = await pickCareerBackup();
+          if (payload === null) return null;
+          const snapshot = readCareerBackup(payload);
+          const career = snapshot.history.filter(
+            record => record.mode === 'career',
+          );
+          const practices = snapshot.history.length - career.length;
+          return {
+            summary: `Rating ${careerStats(career).rating} · ${
+              career.length
+            } Career played · ${practices} Practice played · ${
+              snapshot.tournaments.length
+            } tournaments`,
+            restore: async () => {
+              await storage.restoreBackup(payload);
+              setReviewId(undefined);
+              setSelectedTournament(undefined);
+              if (storage === deviceCareer)
+                Settings.set({ [tournamentKey]: '[]' });
+            },
+          };
+        }}
         onDataAction={async action => {
           if (action === 'discard-practice') await storage.discardPractice();
           else {
             await storage.resetMode(action);
             if (action === 'career') {
-              Settings.set({ [tournamentKey]: '[]' });
-              setTournaments([]);
+              setSelectedTournament(undefined);
+              if (storage === deviceCareer)
+                Settings.set({ [tournamentKey]: '[]' });
             }
           }
           setReviewId(undefined);

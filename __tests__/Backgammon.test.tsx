@@ -1,5 +1,5 @@
 import React from 'react';
-import { Alert, Settings } from 'react-native';
+import { Alert } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { Backgammon } from '../App';
 import { createMatch } from '../src/game/match';
@@ -107,13 +107,6 @@ test('shows the storage failure and Retry reopens the existing match', async () 
 });
 
 test('restores a tournament result and consumes its rated Career match exactly once', async () => {
-  const settings = new Map<string, unknown>();
-  const get = jest
-    .spyOn(Settings, 'get')
-    .mockImplementation(key => settings.get(key));
-  const set = jest.spyOn(Settings, 'set').mockImplementation(values => {
-    for (const [key, value] of Object.entries(values)) settings.set(key, value);
-  });
   const confirmation = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
   let payload: string | null = null;
   const backend = {
@@ -124,8 +117,7 @@ test('restores a tournament result and consumes its rated Career match exactly o
   };
   const storage = createCareerStorage(backend);
   let view!: ReactTestRenderer;
-  const tournament = () =>
-    JSON.parse(settings.get('matchroom.tournaments.v1') as string)[0];
+  const tournament = async () => (await storage.load()).tournaments[0];
   async function tap(id: string) {
     const control = view.root.findAll(
       node =>
@@ -140,9 +132,9 @@ test('restores a tournament result and consumes its rated Career match exactly o
     });
     await tap('career-tournaments');
     await tap('tournament-create-club');
-    await tap(`tournament-open-${tournament().id}`);
+    await tap(`tournament-open-${(await tournament()).id}`);
     await tap('tournament-play');
-    const pending = tournament().currentMatchId;
+    const pending = (await tournament()).currentMatchId;
     expect((await storage.load()).active.career?.match.id).toBe(pending);
     await act(async () => view.unmount());
 
@@ -156,14 +148,14 @@ test('restores a tournament result and consumes its rated Career match exactly o
     );
     expect(confirm).toBeDefined();
     await act(async () => confirm?.onPress?.());
-    expect(tournament()).toMatchObject({ status: 'lost' });
+    expect((await restored.load()).tournaments[0]).toMatchObject({
+      status: 'lost',
+    });
     expect((await restored.load()).history.map(record => record.id)).toEqual([
       pending,
     ]);
   } finally {
     await act(async () => view?.unmount());
-    get.mockRestore();
-    set.mockRestore();
     confirmation.mockRestore();
   }
 });

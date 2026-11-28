@@ -20,8 +20,8 @@ Use the requirement ID to find all acceptance criteria in [REQUIREMENTS.md](REQU
 | MR-14 Unique Opponent Portraits | Validated | Official DiceBear style licenses evaluated. App uses original on-device vector portraits without a new dependency. |
 | MR-15 Permanent Opponent Identity | Validated | Stable IDs mapped to pinned appearance parameters. Native component tests and contact sheet cover all 100 at two sizes. |
 | MR-16 Avatar Performance | In progress | Memoized vector geometry and virtualized roster. Avatar source gzip 5,094 bytes. Release app-size comparison recorded. Simulator scroll and startup RSS not yet measured. |
-| MR-17 Opponent Profiles | Implemented | Identity, scouting, rating and head-to-head cards integrated across roster, gameplay, history, replay, rivals and tournament screens. |
-| MR-18 Career Philosophy | Validated | Expert entry works from a new saved Career. All 100 selectable, five points and calibrated strength at rated starts. |
+| MR-17 Opponent Profiles | Implemented | All 100 profiles have a unique title, biography and line of dialogue. Preserve measured scouting and rated behavior. Five configured difficulty filters and six player rank bands. |
+| MR-18 Career Philosophy | Validated | All 100 remain playable. Guided default with a one-tap full roster and a persisted Show all opponents preference. Rated matches still use five points and configured strength. |
 | MR-19 Career Dashboard | Implemented | Career dashboard uses actual rating, progress, recent results, tournaments and links to stats, rivalries and collection. |
 | MR-20 Career Rating and Ranks | Validated | Existing rating path retained. Tested historical progression and calibrated local rank thresholds. |
 | MR-21 Opponent Selection and Recommendations | Validated | Quick Match, Challenge, roster search, style and results filters, favorites and rematches unit/UI tested. |
@@ -53,3 +53,8 @@ Use the requirement ID to find all acceptance criteria in [REQUIREMENTS.md](REQU
 | MR-47 Definition of Done | Blocked | Definition of done remains open on MR-32, MR-38, MR-42–44. Review evidence and exact gaps before claiming release readiness. |
 | MR-48 Final Consolidated Handoff | Pending | Consolidated evidence and iPhone review instructions are available. Full App Store sign-off remains open. |
 | MR-49 Final Authorization | In progress | Independent development and release checks are complete where available. Physical test remains with the owner and distribution remains gated. |
+
+
+## Career portability follow-up
+
+Settings has a dedicated transfer and reset screen. A versioned backup includes Career and Practice history, active matches, journals, reviews and tournaments. Restore validates the file before showing a replacement confirmation. Tournament records migrate from the prior iOS settings store into the SQLite snapshot on write. This allows one atomic restore and keeps Career reset separate from Practice.

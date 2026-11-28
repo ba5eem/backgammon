@@ -85,3 +85,21 @@ test('recommends calibrated tiers and generates repeatable daily opponents', () 
     dailyOpponent('2026-11-27').id,
   );
 });
+
+test.each([
+  [1104, 'Novice'],
+  [1105, 'Apprentice'],
+  [1159, 'Apprentice'],
+  [1160, 'Club Player'],
+  [1214, 'Club Player'],
+  [1215, 'Contender'],
+  [1257, 'Contender'],
+  [1258, 'Advanced'],
+  [1299, 'Advanced'],
+  [1300, 'Expert'],
+] as const)(
+  'uses calibrated anchors and midpoints for rank %i',
+  (rating, name) => {
+    expect(localRank(rating).name).toBe(name);
+  },
+);

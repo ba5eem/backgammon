@@ -1,7 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import {
   type gameBreakdown,
+  careerRanks,
   localRank,
   type careerProgress,
   type HeadToHead,
@@ -30,6 +31,51 @@ export function RankBadge({ rating }: { rating: number }) {
       <Text accessibilityLabel={`${rank.name}, Matchroom rank`} style={ui.body}>
         {rank.name}
       </Text>
+    </View>
+  );
+}
+
+export function RankLadder({ rating }: { rating: number }) {
+  const ui = useUi();
+  const [expanded, setExpanded] = useState(false);
+  const rank = localRank(rating);
+  return (
+    <View style={ui.panel}>
+      <Text accessibilityRole="header" style={ui.title}>
+        Matchroom skill ladder
+      </Text>
+      <RankBadge rating={rating} />
+      <Action
+        label={expanded ? 'Hide rating bands' : 'View rating bands'}
+        onPress={() => setExpanded(!expanded)}
+        testID="toggle-rating-bands"
+        secondary
+      />
+      {expanded && (
+        <>
+          <Text style={ui.muted}>
+            Local ranks use three calibrated opponent reference ratings and the
+            scores halfway between them.
+          </Text>
+          {careerRanks.map((band, index) => {
+            const next = careerRanks[index + 1];
+            const range = !Number.isFinite(band.minimum)
+              ? `Below ${next.minimum}`
+              : next
+              ? `${band.minimum}–${next.minimum - 1}`
+              : `${band.minimum}+`;
+            return (
+              <View key={band.name} style={[ui.row, ui.between]}>
+                <Text style={band === rank ? [ui.body, ui.accent] : ui.body}>
+                  {band.name}
+                  {band === rank ? ' · Your rank' : ''}
+                </Text>
+                <Text style={ui.tag}>{range}</Text>
+              </View>
+            );
+          })}
+        </>
+      )}
     </View>
   );
 }

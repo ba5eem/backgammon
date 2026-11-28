@@ -33,7 +33,7 @@ function counts(value: unknown, max: number): value is Record<Side, number> {
   );
 }
 
-function validBoard(value: unknown): value is Board {
+export function validBoard(value: unknown): value is Board {
   if (
     !fields(value) ||
     !Array.isArray(value.points) ||

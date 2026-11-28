@@ -12,3 +12,9 @@ Use [REQUIREMENTS.md](REQUIREMENTS.md) as the full specification and [PROGRESS.m
 | Support and release | MR-35–49 | Add local support, feedback and about pages, audit release requirements, run simulator journeys and record measured outcomes. Keep payment configuration disabled. |
 
 Run simulator work on isolated test data. Persist progress and evidence after each milestone. Keep local checkpoints scoped to reviewed changes. Read the full requirements again before the consolidated handoff.
+
+## Roster and career portability follow-up
+
+- Preserve existing opponent IDs, ratings, engine settings and scouting evidence. Give every fictional opponent an original role, biography and voice. Add finer player rating milestones and guided roster discovery with immediate access to all 100 opponents.
+- Export a versioned local backup to the iOS share sheet. Import through Files, validate before confirmation and replace the destination save in a single SQLite write. Keep legacy tournament data recoverable and include it with Career, Practice and match details.
+- Keep Reset Career prominent beside transfer. Confirm destructive actions and keep Practice and app preferences when resetting Career. Verify round-trip, invalid and interrupted restores, tournament migration, reset isolation, and roster access.

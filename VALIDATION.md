@@ -43,3 +43,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - The iPhone 17e visual fixture rendered Classic Wood with light app appearance and Walnut with dark app appearance. The full board, central capture lane, pip dice and turn controls were visible in both captures. Honey Oak and Rosewood share the wood renderer and have separate persisted palettes. Physical iPhone motion and layout review remain open.
 - The full Jest suite passed 120 tests across 26 suites. TypeScript and scoped formatting checks passed. The gameplay tests cover the Normal pre-move delay and per-checker duration, plus auto-roll with the cube unavailable, with the cube available, and with physical dice enabled.
+
+## Opponent profiles and Career transfer
+
+- All 143 Jest tests across 26 suites passed against a fresh source mirror and the existing hydrated dependencies. TypeScript and scoped ESLint passed in that mirror. Tests cover all 100 story profiles, the five existing strength presets, six local Career ranks, full roster access, backup preview and cancellation, atomic restore after storage failure, and preservation of Practice during a Career reset.
+- An independent storage smoke test round-tripped legacy tournament data, a rated match result and an unfinished Practice game into a separate local backend. Malformed input and a simulated write failure preserved the destination's progress.

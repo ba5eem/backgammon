@@ -24,6 +24,7 @@ export type Preferences = {
   boardTheme: BoardTheme;
   animation: AnimationSpeed;
   favoriteIds: string[];
+  showAllOpponents: boolean;
   reducedMotion: boolean;
   autoRoll: boolean;
   autoForced: boolean;
@@ -46,6 +47,7 @@ export const defaultPreferences: Preferences = {
   boardTheme: 'obsidian',
   animation: 'normal',
   favoriteIds: [],
+  showAllOpponents: false,
   reducedMotion: false,
   autoRoll: false,
   autoForced: false,
@@ -91,6 +93,7 @@ export function readPreferences(store: PreferenceStore): Preferences {
     }
     for (const field of [
       'reducedMotion',
+      'showAllOpponents',
       'autoRoll',
       'autoForced',
       'autoConfirm',

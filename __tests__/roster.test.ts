@@ -58,3 +58,11 @@ test('tightening a difficulty preset keeps the opponent personality and removes 
   );
   expect(flint.weights).toEqual(pilotProfiles[0].weights);
 });
+
+test('gives every fictional opponent their own title, biography and spoken line', () => {
+  for (const field of ['title', 'bio', 'quote'] as const) {
+    const values = roster.map(opponent => opponent.profile?.[field]);
+    expect(values.every(value => value && value.trim() === value)).toBe(true);
+    expect(new Set(values).size).toBe(100);
+  }
+});

@@ -1,14 +1,26 @@
 import React from 'react';
-import { Alert } from 'react-native';
+import { Alert, FlatList, Settings } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { CareerShell, type CareerShellProps } from '../CareerShell';
 import { createMatch } from '../../../game/match';
 import { roster } from '../../../opponents/roster';
 import { applyCareerResult } from '../../../career/progression';
+import { PreferencesProvider } from '../../preferences/PreferencesProvider';
+import {
+  defaultPreferences,
+  savePreferences,
+} from '../../preferences/preferences';
 
 jest.mock(
   'react-native-safe-area-context',
   () => require('react-native-safe-area-context/jest/mock').default,
+);
+jest.mock(
+  'react-native/src/private/specs_DEPRECATED/modules/NativeSettingsManager',
+  () => ({
+    __esModule: true,
+    default: { getConstants: () => ({ settings: {} }), setValues: jest.fn() },
+  }),
 );
 
 let view: ReactTestRenderer;
@@ -26,9 +38,12 @@ function control(id: string) {
   return node.props;
 }
 
-async function render(props: Partial<CareerShellProps> = {}) {
+async function render(
+  props: Partial<CareerShellProps> = {},
+  withPreferences = false,
+) {
   await act(async () => {
-    view = create(
+    const shell = (
       <CareerShell
         active={{ career: null, practice: null }}
         history={[]}
@@ -37,10 +52,70 @@ async function render(props: Partial<CareerShellProps> = {}) {
         onStart={jest.fn()}
         onResign={jest.fn()}
         {...props}
-      />,
+      />
+    );
+    view = create(
+      withPreferences ? (
+        <PreferencesProvider>{shell}</PreferencesProvider>
+      ) : (
+        shell
+      ),
     );
   });
 }
+
+function displayedOpponents() {
+  const rows: ((typeof roster)[number] | null)[] =
+    view.root.findByType(FlatList).props.data;
+  return rows.filter(item => item !== null);
+}
+
+test('starts at the suggested tier and reveals the full roster immediately', async () => {
+  await render({ initialPage: 'opponents' });
+  expect(displayedOpponents()).toEqual(roster.filter(item => item.tier === 1));
+  await act(async () => control('show-all-opponents').onPress());
+  expect(displayedOpponents()).toEqual(roster);
+});
+
+test.each([0, 28, 55, 78, 100] as const)(
+  'filters the roster to the existing %i percent preset',
+  async percent => {
+    await render({ initialPage: 'opponents' });
+    await act(async () => control(`opponent-strength-${percent}`).onPress());
+    const matching = roster.filter(item => item.strength === percent / 100);
+    expect(matching).not.toHaveLength(0);
+    expect(displayedOpponents()).toEqual(matching);
+  },
+);
+
+test('explains the six Matchroom rating bands in Career Stats', async () => {
+  await render({ initialPage: 'stats' });
+  await act(async () => control('toggle-rating-bands').onPress());
+  for (const label of [
+    'Novice',
+    'Apprentice',
+    'Club Player',
+    'Contender',
+    'Advanced',
+    'Expert',
+  ]) {
+    expect(hasText(label)).toBe(true);
+  }
+});
+
+test('honors persisted full-roster preference on first opening', async () => {
+  savePreferences(Settings, { ...defaultPreferences, showAllOpponents: true });
+  try {
+    await render({ initialPage: 'opponents' }, true);
+    expect(displayedOpponents()).toEqual(roster);
+    await act(async () => control('show-guided-opponents').onPress());
+    expect(displayedOpponents()).toEqual(
+      roster.filter(item => item.tier === 1),
+    );
+  } finally {
+    savePreferences(Settings, defaultPreferences);
+  }
+});
 
 test('resumes career and practice from separate Home controls', async () => {
   const onResume = jest.fn();
@@ -73,6 +148,7 @@ test('a new rated challenge uses the opponent’s fixed five-point format', asyn
   const opponent = roster.find(item => item.tier === 0);
   if (!opponent) throw new Error('Missing unlocked opponent');
   await render({ initialPage: 'opponents', onStart });
+  await act(async () => control('show-all-opponents').onPress());
   await act(async () => control(`opponent-${opponent.id}`).onPress());
   await act(async () => control('start-selected-match').onPress());
   expect(onStart).toHaveBeenCalledWith(
@@ -92,7 +168,8 @@ test('lets a new player pick an Expert opponent in Career or Practice', async ()
       node.props.testID === 'search-opponents' &&
       typeof node.props.onChangeText === 'function',
   )[0];
-  await act(async () => search.props.onChangeText(expert.name));
+  await act(async () => search.props.onChangeText(expert.profile.title));
+  expect(displayedOpponents()).toEqual([expert]);
   await act(async () => control(`opponent-${expert.id}`).onPress());
   await act(async () => control('start-selected-match').onPress());
   expect(onStart).toHaveBeenLastCalledWith(
@@ -168,6 +245,7 @@ test('touching a fictional practice slider chooses an exact percentage', async (
   const opponent = roster.find(item => item.tier === 0);
   if (!opponent) throw new Error('Missing unlocked opponent');
   await render({ initialPage: 'opponents', onStart });
+  await act(async () => control('show-all-opponents').onPress());
   await act(async () => control(`opponent-${opponent.id}`).onPress());
   await act(async () => control('mode-practice').onPress());
   const track = view.root.findAll(
