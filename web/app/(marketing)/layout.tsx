@@ -43,6 +43,15 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
             <Link prefetch={false} href="/accessibility">Accessibility</Link>
           </nav>
         </div>
+        <nav className="mk-wrap mk-social" aria-label="Find Baseem online">
+          <h2>Find me online</h2>
+          <ul>
+            <li><a href="https://github.com/ba5eem">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/bmissaghi/">LinkedIn</a></li>
+            <li><a href="https://cyclebyte.dev">Cyclebyte</a></li>
+            <li><a href="https://baseem.dev">Portfolio and résumé <small>Coming soon</small></a></li>
+          </ul>
+        </nav>
       </footer>
     </div>
   );

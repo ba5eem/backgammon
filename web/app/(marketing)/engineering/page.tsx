@@ -1,3 +1,4 @@
+import { BuildRetrospective } from '../../../components/marketing/BuildRetrospective';
 import { ModelEvidence } from '../../../components/marketing/ModelEvidence';
 import type { Metadata } from 'next';
 import { siteUrl } from '@/lib/site';
@@ -40,6 +41,8 @@ export default function EngineeringPage() {
           </p>
         </div>
       </section>
+
+      <BuildRetrospective />
 
       <section className="mk-section mk-paper">
         <div className="mk-wrap">

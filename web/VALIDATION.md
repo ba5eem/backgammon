@@ -80,3 +80,11 @@ The homepage gives the Arkadium human match data and Hugging Face attribution fi
 The accessibility route explains keyboard play, Safari’s Option-Tab behavior, reduced motion, and labeled board controls. Browser scans exercise the homepage, technology, engineering, opponents, accessibility and game setup routes. Keyboard tests verify that the marketing and game skip links transfer focus. These checks are automated and do not establish full screen-reader coverage.
 
 The refreshed production build passed 19 Chromium checks across desktop, phone and tablet profiles and seven targeted WebKit checks. Production compilation, linting, strict TypeScript and seven web unit and integration tests also passed.
+
+### Build retrospective and perspective hero
+
+The retrospective reports the main Codex project thread from the first brief on November 25 to homepage refresh commit `2eb050c` on November 29, 2026. The count of 49 includes human prompts, approvals, and attachment or voice feedback. It excludes 14 generated environment messages and one automated transcript tail. Recorded time is the union of 45 main-thread turn windows, with the last window clipped at the commit. It totaled 20,783 seconds, displayed as 5h 46m. This excludes between-turn downtime and avoids double-counting overlapping work. The records cannot separate waiting within a turn or measure independent device testing.
+
+The homepage hero reuses the browser board with a legal 3–1 opening position. The last checker plays a short CSS move under the normal motion preference. Reduced motion presents the finished position. Footer links use the four public destinations supplied by Baseem.
+
+The refreshed production build passed 12 Chromium site checks across desktop, phone and tablet profiles. The new story and motion tests also passed in WebKit. Visual checks captured both ends of the opening checker move and the reduced-motion position.

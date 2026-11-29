@@ -1,3 +1,5 @@
+import { BuildCredits } from '../../components/marketing/BuildCredits';
+import { HeroBoard } from '../../components/marketing/HeroBoard';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { appStoreUrl, arkadiumDatasetUrl, siteUrl } from '@/lib/site';
@@ -53,16 +55,7 @@ export default function LandingPage() {
             </div>
             <a className="mk-lab-jump" href="#engine-lab">Try the Engine Lab <span aria-hidden="true">↓</span></a>
           </div>
-          <div className="mk-hero-stage">
-            <div className="mk-hero-device">
-              <NativeCapture
-                name="matchroom-ivory"
-                alt="Matchroom on iPhone with the Ivory board and its match controls"
-                priority
-              />
-            </div>
-            <p className="mk-hero-caption">iPhone simulator capture</p>
-          </div>
+          <HeroBoard />
         </div>
       </section>
 
@@ -174,6 +167,17 @@ export default function LandingPage() {
           <TextLink href="/opponents" inverse>
             Browse all 100 opponents
           </TextLink>
+        </div>
+      </section>
+
+      <section className="mk-section mk-paper" aria-labelledby="home-built-with">
+        <div className="mk-wrap">
+          <div className="mk-section-head">
+            <h2 id="home-built-with">Built with Codex and Superpowers</h2>
+            <p>I chose the direction and tested the game on iPhone. Codex helped build and verify it with the Superpowers workflow.</p>
+          </div>
+          <BuildCredits />
+          <TextLink href="/engineering#built-with">Read the build retrospective</TextLink>
         </div>
       </section>
 

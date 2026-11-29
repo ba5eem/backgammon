@@ -94,3 +94,32 @@ test('skip links move keyboard focus to content', async ({ page, browserName }, 
     await expect(page.locator(target)).toBeFocused();
   }
 });
+
+test('the build story credits the collaboration and links to Baseem’s profiles', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'One collaboration check per browser.');
+  await page.goto('/');
+  const credits = page.getByRole('region', { name: 'Built with Codex and Superpowers' });
+  await expect(credits.getByRole('link', { name: 'OpenAI Codex' })).toHaveAttribute('href', 'https://openai.com/codex/');
+  await expect(credits.getByRole('link', { name: 'Superpowers' })).toHaveAttribute('href', 'https://github.com/obra/superpowers');
+  const profiles = page.getByRole('navigation', { name: 'Find Baseem online' });
+  await expect(profiles.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/ba5eem');
+  await expect(profiles.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/bmissaghi/');
+  await expect(profiles.getByRole('link', { name: 'Cyclebyte' })).toHaveAttribute('href', 'https://cyclebyte.dev');
+  await expect(profiles.getByRole('link', { name: /Portfolio and résumé/ })).toHaveAttribute('href', 'https://baseem.dev');
+  await credits.getByRole('link', { name: 'Read the build retrospective' }).click();
+  await expect(page.getByRole('heading', { name: 'How I worked with Codex' })).toBeVisible();
+  await expect(page.getByText('49', { exact: true })).toBeVisible();
+  await expect(page.getByText('5h 46m', { exact: true })).toBeVisible();
+});
+
+test('the perspective hero moves one checker and respects reduced motion', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'One motion preference check per browser.');
+  await page.goto('/');
+  const board = page.getByRole('img', { name: /opening 3–1/i });
+  await expect(board).toBeVisible();
+  const checker = board.locator('[data-location="5"] [data-checker="player"]:last-child');
+  const animation = await checker.evaluate(element => getComputedStyle(element).animationName);
+  expect(animation).not.toBe('none');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(checker).toHaveCSS('animation-name', 'none');
+});
