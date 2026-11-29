@@ -445,6 +445,7 @@ export function PlayRoom() {
 
   return (
     <main className={styles.room} data-active={!!match || undefined}>
+      <a className={styles.skip} href={match && !room.winner ? '#backgammon-table' : '#game-setup'}>Skip to game</a>
       <div className={styles.stage}>
         <header className={styles.top}>
           <Link href="/" className={styles.brand} aria-label="Matchroom home"><span aria-hidden="true">◆</span> Matchroom</Link>
@@ -468,7 +469,7 @@ export function PlayRoom() {
           <span>{room.error}</span>
           <button className={styles.secondary} type="button" onClick={room.retry}>Retry</button>
         </div>}
-        <section className={styles.table} aria-label="Backgammon table">
+        <section className={styles.table} id="backgammon-table" tabIndex={-1} aria-label="Backgammon table">
           <div className={styles.scoreboard}>
             <RoundScore name="You" score={match?.score.player ?? 0} side="player" />
             <div className={styles.matchMeta}>
@@ -493,7 +494,7 @@ export function PlayRoom() {
           {match && <MatchControls room={room} rival={rival} />}
         </section>
       </div>
-      <aside className={styles.sidebar}>
+      <aside className={styles.sidebar} id="game-setup" aria-label="Match setup and options" tabIndex={-1}>
         {match && <SessionCard key={match.id} room={room} match={match} rival={rival} />}
         {(!match || room.winner) && <MatchSetup key={`${room.mode}:${setupOpponent}`} room={room} initialOpponent={setupOpponent} />}
       </aside>

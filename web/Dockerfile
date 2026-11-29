@@ -6,6 +6,8 @@ COPY src /workspace/src
 COPY specs/NativeBackgammonEngine.ts /workspace/specs/NativeBackgammonEngine.ts
 COPY web ./
 ARG NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_APP_STORE_URL
+ENV NEXT_PUBLIC_APP_STORE_URL=$NEXT_PUBLIC_APP_STORE_URL
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 

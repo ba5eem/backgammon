@@ -72,3 +72,11 @@ Lighthouse 13.6.0 used its default mobile simulation against the production loop
 | `/engineering` | 100 | 100 | 100 | 100 | 0.91 s | 0 | 28 ms |
 
 The homepage was above the 2.5 s lab LCP target. Total blocking time is a lab metric. Field INP and real-user Core Web Vitals require production traffic.
+
+### Homepage and accessibility follow-up
+
+The homepage gives the Arkadium human match data and Hugging Face attribution first-screen placement. The iPhone download control links to listing status until a real App Store URL is configured. A disclosure opens the actual Engine Lab on the homepage. The held-out checker-choice chart uses the phase 3 measurements. The lab timing bars use the visitor’s measured run values.
+
+The accessibility route explains keyboard play, Safari’s Option-Tab behavior, reduced motion, and labeled board controls. Browser scans exercise the homepage, technology, engineering, opponents, accessibility and game setup routes. Keyboard tests verify that the marketing and game skip links transfer focus. These checks are automated and do not establish full screen-reader coverage.
+
+The refreshed production build passed 19 Chromium checks across desktop, phone and tablet profiles and seven targeted WebKit checks. Production compilation, linting, strict TypeScript and seven web unit and integration tests also passed.

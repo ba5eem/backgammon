@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import { siteUrl } from '@/lib/site';
-import { roster } from '@core/opponents/roster';
-import { strengthBands } from '@core/opponents/strengthBands';
+import { arkadiumDatasetUrl, siteUrl } from '@/lib/site';
+import { labProfiles } from '@/lib/engine-lab-profiles';
 import { EngineLab } from '../../../components/EngineLab';
 import { EndSection, Tag } from '../../../components/marketing/Marketing';
 
@@ -34,12 +33,6 @@ const pipeline = [
 ] as const;
 
 export default function TechnologyPage() {
-  const samples = strengthBands.flatMap(band => {
-    const opponent = roster.find(item => item.strength === band.strength);
-    if (!opponent) return [];
-    const { id, name, strength, weights, description } = opponent;
-    return [{ id, name, strength, weights, description }];
-  });
   return (
     <>
       <section className="mk-interior mk-tech-hero">
@@ -64,7 +57,7 @@ export default function TechnologyPage() {
           <div className="mk-section-head">
             <div>
               <Tag>FROM LOG TO MOVE</Tag>
-              <h2>Inside the decision.</h2>
+              <h2>From match logs to opponent styles</h2>
             </div>
             <p>
               Every turn starts with the legal moves. The engine and profile
@@ -97,7 +90,7 @@ export default function TechnologyPage() {
               </a>
             </article>
             <article>
-              <h3>Two independent knobs</h3>
+              <h3>Strength and style</h3>
               <p>
                 Strength determines how far from the top evaluation an opponent
                 will consider playing. Its style weights choices such as
@@ -115,9 +108,7 @@ export default function TechnologyPage() {
             <div>
               <Tag>INTERACTIVE LAB</Tag>
               <h2>
-                Look at both sides
-                <br />
-                of a decision.
+                Compare the next move
               </h2>
             </div>
             <p>
@@ -126,7 +117,7 @@ export default function TechnologyPage() {
               you run an evaluation.
             </p>
           </div>
-          <EngineLab opponents={samples} />
+          <EngineLab opponents={labProfiles} />
         </div>
       </section>
 
@@ -135,9 +126,7 @@ export default function TechnologyPage() {
           <div>
             <Tag>TRAINING DATA</Tag>
             <h2>
-              A record
-              <br />
-              of real play.
+              The Arkadium dataset
             </h2>
           </div>
           <div>
@@ -153,14 +142,14 @@ export default function TechnologyPage() {
             </p>
             <a
               className="mk-text-link mk-inverse-link"
-              href="https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon"
+              href={arkadiumDatasetUrl}
             >
               View the dataset card <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
       </section>
-      <EndSection title="Put a style to the test." />
+      <EndSection title="Play against an opponent" />
     </>
   );
 }

@@ -28,12 +28,11 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
           <PlayLink compact />
         </div>
       </header>
-      <main id="main-content">{children}</main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
       <footer className="mk-footer">
         <div className="mk-wrap mk-foot-inner">
           <div>
             <Brand />
-            <p>Backgammon for the curious player.</p>
           </div>
           <nav aria-label="Matchroom resources">
             {navigation.map(([label, href]) => (
@@ -41,9 +40,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
                 {label}
               </Link>
             ))}
-            <Link prefetch={false} href="/play">
-              Play
-            </Link>
+            <Link prefetch={false} href="/accessibility">Accessibility</Link>
           </nav>
         </div>
       </footer>

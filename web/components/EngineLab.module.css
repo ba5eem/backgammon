@@ -92,3 +92,16 @@
 
 .preview { width: min(100%, 440px); margin-block: 1rem; }
 .table td:last-child { font-weight: 650; }
+
+.status:empty { display: none; }
+.status { font-size: .875rem; margin: 12px 0; }
+.runChart { border: 1px solid #d5dfeb; background: #f4f8fd; border-radius: 12px; padding: clamp(12px, 3vw, 20px); margin: 16px 0; }
+.runChart h4 { margin: 0; font-size: 1rem; }
+.runChart p { font-size: .88rem; color: #46566b; margin: .25rem 0 0; }
+.runChart ol { display: grid; gap: 8px; padding: 0; margin: 14px 0 0; list-style: none; }
+.runChart li { display: grid; grid-template-columns: auto minmax(30px, 1fr) 6ch; gap: 10px; align-items: center; font-size: .83rem; font-variant-numeric: tabular-nums; }
+.runChart li span:last-child { text-align: right; white-space: nowrap; }
+.runChart meter { display: block; width: 100%; min-width: 0; }
+.runChart meter::-webkit-meter-bar { background: #dce8f6; border: 0; }
+.runChart meter::-webkit-meter-optimum-value { background: #2459ad; }
+.runChart meter::-moz-meter-bar { background: #2459ad; }

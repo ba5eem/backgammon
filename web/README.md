@@ -65,3 +65,7 @@ MATCHROOM_BROWSER=webkit npm run test:e2e
 ```
 
 Playwright starts the production build on port 3100. The native platform installation prompts require physical-device checks. [Next.js deployment documentation](https://nextjs.org/docs/app/getting-started/deploying)
+
+## App Store listing
+
+The iPhone download button shows an App Store placeholder until the listing is available. Set `NEXT_PUBLIC_APP_STORE_URL` to the confirmed App Store listing at build time to turn it into a direct download link. When building with Docker, pass it as a second `--build-arg`.

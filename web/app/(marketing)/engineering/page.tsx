@@ -1,3 +1,4 @@
+import { ModelEvidence } from '../../../components/marketing/ModelEvidence';
 import type { Metadata } from 'next';
 import { siteUrl } from '@/lib/site';
 import {
@@ -30,9 +31,7 @@ export default function EngineeringPage() {
           <div>
             <Tag>ENGINEERING CASE STUDY</Tag>
             <h1>
-              Built for the
-              <br />
-              <em>long game.</em>
+              Building Matchroom
             </h1>
           </div>
           <p>
@@ -47,7 +46,7 @@ export default function EngineeringPage() {
           <div className="mk-section-head">
             <div>
               <Tag>ARCHITECTURE</Tag>
-              <h2>The board is the interface.</h2>
+              <h2>One game engine, two platforms</h2>
             </div>
             <p>
               Rules and match state sit below the UI. Animation helps the player
@@ -107,7 +106,7 @@ export default function EngineeringPage() {
           <div className="mk-section-head">
             <div>
               <Tag>DESKTOP CALIBRATION</Tag>
-              <h2>A ladder with evidence.</h2>
+              <h2>How the opponents were ranked</h2>
             </div>
             <p>
               We ran 3,000 seeded five-point matches. The roster calibration
@@ -153,14 +152,7 @@ export default function EngineeringPage() {
                 a precise order for every fictional opponent.
               </p>
             </article>
-            <article>
-              <h3>Did the styles explain decisions?</h3>
-              <p>
-                On the match-grouped holdout of 3,022 decisions, checker-choice
-                log loss improved from 1.503 for equity alone to 1.362 for the
-                fitted mixture. Human recognition testing remains open.
-              </p>
-            </article>
+            <ModelEvidence />
           </div>
         </div>
       </section>
@@ -170,7 +162,7 @@ export default function EngineeringPage() {
           <div className="mk-section-head">
             <div>
               <Tag>VALIDATION</Tag>
-              <h2>What was measured.</h2>
+              <h2>Performance and testing</h2>
             </div>
             <p>
               Keep engine timings, simulator workflow tests and device release
@@ -233,7 +225,7 @@ export default function EngineeringPage() {
           </TextLink>
         </div>
       </section>
-      <EndSection title="See it from the board." />
+      <EndSection title="Start a match" />
     </>
   );
 }

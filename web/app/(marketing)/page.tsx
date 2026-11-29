@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { siteUrl } from '@/lib/site';
+import { appStoreUrl, arkadiumDatasetUrl, siteUrl } from '@/lib/site';
+import { labProfiles } from '@/lib/engine-lab-profiles';
+import { HomeLab } from '../../components/marketing/HomeLab';
+import { ModelEvidence } from '../../components/marketing/ModelEvidence';
 import {
   EndSection,
   NativeCapture,
@@ -38,66 +41,57 @@ const preview = [
 export default function LandingPage() {
   return (
     <>
-      <section className="mk-hero">
+      <section className="mk-hero" aria-labelledby="home-title">
         <div className="mk-wrap mk-hero-grid">
           <div className="mk-hero-copy">
-            <Tag>BACKGAMMON · WEB &amp; IPHONE</Tag>
-            <h1>
-              Every roll.
-              <br />A <em>better move.</em>
-            </h1>
-            <p>
-              Matchroom is backgammon against opponents with distinct ways to
-              play. Start a match, find your style, and watch your game improve.
-            </p>
+            <p className="mk-platform">An iPhone app you can also play in your browser</p>
+            <h1 id="home-title">Backgammon with AI that plays like people</h1>
+            <p>Some opponents hit early. Others play it safe. I built 100 fictional opponents and fitted their playing styles using real Arkadium matches from <a href={arkadiumDatasetUrl}>Hugging Face</a>.</p>
             <div className="mk-actions">
-              <PlayLink />
-              <TextLink href="/technology" inverse>
-                Explore the AI
-              </TextLink>
+              <PlayLink label="Play in browser" />
+              <a className="mk-button mk-store" href={appStoreUrl ?? '#iphone'}>Download on the App Store{!appStoreUrl && <small>Coming soon</small>}</a>
             </div>
+            <a className="mk-lab-jump" href="#engine-lab">Try the Engine Lab <span aria-hidden="true">↓</span></a>
           </div>
           <div className="mk-hero-stage">
-            <div className="mk-board-glow" aria-hidden="true" />
             <div className="mk-hero-device">
               <NativeCapture
-                name="matchroom-board"
-                alt="Matchroom on iPhone with the walnut board, a roll of three and one, and the turn controls visible"
+                name="matchroom-ivory"
+                alt="Matchroom on iPhone with the Ivory board and its match controls"
                 priority
               />
             </div>
-            <div className="mk-hero-caption">
-              <span aria-hidden="true" />
-              Actual iPhone simulator capture
-            </div>
-          </div>
-        </div>
-        <div className="mk-wrap mk-hero-facts" aria-label="Matchroom facts">
-          <div>
-            <strong>100</strong>
-            <span>Fictional opponents</span>
-          </div>
-          <div>
-            <strong>5</strong>
-            <span>Strength bands</span>
-          </div>
-          <div>
-            <strong>1</strong>
-            <span>Engine shared by iOS and web</span>
+            <p className="mk-hero-caption">iPhone simulator capture</p>
           </div>
         </div>
       </section>
 
-      <section className="mk-section mk-paper">
+      <section className="mk-section mk-build" id="engine-lab" aria-labelledby="home-lab-heading">
+        <div className="mk-wrap">
+          <div className="mk-build-grid">
+            <div className="mk-build-story">
+              <h2 id="home-lab-heading">How I built the opponents</h2>
+              <p>I replayed the match logs to reconstruct each position, then fitted preferences for moves such as hitting an exposed checker or keeping checkers covered. Open Sage scores the legal moves and each profile weighs them differently.</p>
+              <p>Pick a position, run the engine in your browser, and see how its top move compares with a fictional opponent’s pick.</p>
+              <TextLink href="/engineering">Read the case study</TextLink>
+            </div>
+            <ModelEvidence />
+          </div>
+          <HomeLab opponents={labProfiles} />
+        </div>
+      </section>
+
+      <section className="mk-section mk-paper" id="iphone" aria-labelledby="iphone-title">
         <div className="mk-wrap">
           <div className="mk-section-head">
             <div>
-              <Tag>THE GAME</Tag>
-              <h2>Play with intention.</h2>
+              <h2 id="iphone-title">Matchroom for iPhone</h2>
+              {appStoreUrl
+                ? <a className="mk-text-link" href={appStoreUrl}>Download on the App Store</a>
+                : <p className="mk-store-status">App Store listing coming soon.</p>}
             </div>
             <p>
-              Go from a quick practice game to a rated match, then revisit the
-              choices that shaped it.
+              Play a rated match, practice a position, or review your moves after a game.
             </p>
           </div>
           <div className="mk-editorial-grid">
@@ -106,7 +100,7 @@ export default function LandingPage() {
                 <h3>Build a career</h3>
                 <p>
                   Take on the opponent ladder in five-point matches. Follow your
-                  local career rating, first wins and tier unlocks.
+                  local career rating and first wins against each opponent.
                 </p>
               </div>
               <NativeCapture
@@ -117,7 +111,7 @@ export default function LandingPage() {
             </article>
             <article className="mk-proof">
               <div className="mk-proof-content">
-                <h3>Practice your way</h3>
+                <h3>Practice matches</h3>
                 <p>
                   Pick a match length and adjust a fictional opponent’s strength
                   while keeping their playing style.
@@ -131,7 +125,7 @@ export default function LandingPage() {
             </article>
             <article className="mk-proof">
               <div className="mk-proof-content">
-                <h3>Go back to the board</h3>
+                <h3>Review your moves</h3>
                 <p>
                   Browse your match history and review checker play and
                   doubling-cube decisions independently.
@@ -152,15 +146,10 @@ export default function LandingPage() {
           <div className="mk-section-head">
             <div>
               <Tag>THE OPPONENTS</Tag>
-              <h2>
-                Different minds.
-                <br />
-                Same board.
-              </h2>
+              <h2>Meet the opponents</h2>
             </div>
             <p>
-              Meet three of the original five fictional profiles. The full field
-              spans Beginner, Intermediate and Expert.
+              Start with a hitter, a careful defender, or an opponent who likes to run.
             </p>
           </div>
           <div className="mk-preview-grid">
@@ -188,28 +177,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="mk-section mk-paper mk-section-model">
-        <div className="mk-wrap mk-model-grid">
-          <div>
-            <Tag>BEHIND THE BOARD</Tag>
-            <h2>
-              Human moves.
-              <br />
-              Fictional players.
-            </h2>
-          </div>
-          <div>
-            <p>
-              We replayed publicly documented Arkadium backgammon logs on
-              Hugging Face, validated the legal moves and fitted checker-play
-              tendencies. On iPhone, Open Sage evaluates the options, and each
-              fictional profile weighs those options differently.
-            </p>
-            <TextLink href="/technology">How the profiles work</TextLink>
-          </div>
-        </div>
-      </section>
-      <EndSection />
+      <EndSection title="Start a match" />
     </>
   );
 }

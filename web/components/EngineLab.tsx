@@ -84,7 +84,8 @@ export function EngineLab({ opponents }: { opponents: LabOpponent[] }) {
         <button type="submit" disabled={running}>{running ? 'Running benchmark…' : 'Run benchmark'}</button>
       </form>
       {fixture.kind === 'checker' && opponent && <p className={styles.context}>{opponent.description}</p>}
-      <div aria-live="polite" aria-atomic="true">
+      <p className={styles.status} role="status">{running ? 'Running the benchmark.' : run && run.request.id === fixture.id && run.request.ply === depth ? 'Benchmark complete. Results follow.' : ''}</p>
+      <div>
         {error && <p role="alert" className={styles.error}>{error}</p>}
         {run && run.request.id === fixture.id && run.request.ply === depth && (
           <>
@@ -97,6 +98,7 @@ export function EngineLab({ opponents }: { opponents: LabOpponent[] }) {
               <div><dt>Analysis p95</dt><dd>{percentile(run.localMs, 0.95).toFixed(2)} ms</dd></div>
               <div><dt>Round-trip median</dt><dd>{percentile(run.roundTripMs, 0.5).toFixed(2)} ms</dd></div>
             </dl>
+            <RunChart samples={run.localMs} />
             {run.request.kind === 'checker' && run.analysis.kind === 'checker' && (
               <table className={styles.table}>
                 <caption>{opponent ? `${opponent.name} uses the same fixed sample draw as the other profiles in this lab. ` : ''}Candidate moves from {run.analysis.analysis.moves.length} engine outcomes.</caption>
@@ -115,5 +117,26 @@ export function EngineLab({ opponents }: { opponents: LabOpponent[] }) {
         )}
       </div>
     </section>
+  );
+}
+
+function RunChart({ samples }: { samples: number[] }) {
+  const maximum = Math.max(0.01, ...samples);
+  return (
+    <figure className={styles.runChart}>
+      <figcaption>
+        <h4>Time per run</h4>
+        <p>Engine time for each repeat. The first run can fill the engine cache.</p>
+      </figcaption>
+      <ol>
+        {samples.map((value, index) => (
+          <li key={index}>
+            <span>Run {index + 1}</span>
+            <meter min={0} max={maximum} value={value} aria-hidden="true" />
+            <span>{value.toFixed(2)} ms</span>
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
