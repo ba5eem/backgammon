@@ -1,0 +1,20 @@
+Open Sage WebAssembly
+Copyright (C) 2026 Mark Higgins
+
+Open Sage 2.1.20261122 is distributed under the Mozilla Public License 2.0.
+A copy of the license is available at ./MPL-2.0.txt.
+
+The original Open Sage source is available from its signed PyPI release:
+https://pypi.org/project/bgsage/2.1.20261122/#files
+
+Source distribution SHA-256:
+40bccc002b41e55715962dd2e8396a9ad29d64ab9f2f63c5c82da6506553405e
+
+This browser build changes one integer type in the doubling-cube cache
+hash to retain a 64-bit rotate under wasm32. The modified source is
+available under MPL-2.0 at ./source/cube.cpp. The C ABI adapter source is at
+./source/bridge.cpp.
+
+The browser runtime includes components generated or linked by Emscripten
+4.0.22. Their license notices are in ./Emscripten.txt, ./LLVM-libcxx.txt,
+./LLVM-libcxxabi.txt, ./LLVM-compiler-rt.txt, and ./LLVM-libunwind.txt.

@@ -58,3 +58,7 @@ Use the requirement ID to find all acceptance criteria in [REQUIREMENTS.md](REQU
 ## Career portability follow-up
 
 Settings has a dedicated transfer and reset screen. A versioned backup includes Career and Practice history, active matches, journals, reviews and tournaments. Restore validates the file before showing a replacement confirmation. Tournament records migrate from the prior iOS settings store into the SQLite snapshot on write. This allows one atomic restore and keeps Career reset separate from Practice.
+
+## Matchroom web product
+
+The separate Next.js application covers the marketing site, a searchable 100-opponent directory, the technology lab, the engineering case study, and the local browser game. It reuses the native rules, fitted roster, career calculations, replay format and backup validation. Open Sage runs in a browser worker with the pinned desktop and mobile engine assets. The web project and production deployment instructions are in [web/README.md](web/README.md). The [web validation report](web/VALIDATION.md) records evidence and native parity limits.

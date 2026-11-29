@@ -170,6 +170,7 @@ function reviewed(
 
 export async function analyzePreparedDecision(
   decision: PreparedDecision,
+  options?: { retryEngineErrors?: boolean },
 ): Promise<ReviewDecision | undefined> {
   try {
     if (decision.kind === 'checker') {
@@ -237,7 +238,8 @@ export async function analyzePreparedDecision(
         ? 'Double'
         : 'No double';
     return reviewed(decision, alternative, best - played);
-  } catch {
+  } catch (error) {
+    if (options?.retryEngineErrors) throw error;
     // Missing or failed evaluations are excluded from quality statistics.
     return undefined;
   }

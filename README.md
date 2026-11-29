@@ -54,3 +54,7 @@ The macOS smoke script also needs CMake and Apple Command Line Tools. If CMake i
 ## Open Sage notices
 
 Open Sage by Mark Higgins is used under the Mozilla Public License 2.0. The exact corresponding upstream source, model weights, and bearoff data are available in the [Open Sage 2.1.20261122 source distribution](https://pypi.org/project/bgsage/2.1.20261122/#files). The preparation script bundles the license with the model assets.
+
+## Website and browser game
+
+The Next.js product site, playable web app, PWA, and Linux deployment instructions are in [web/README.md](web/README.md).

@@ -238,3 +238,19 @@ test('skips ineligible cube actions, engine failures and malformed scores', asyn
     analyzeDecision(before, roll, applyMatch(before, roll)),
   ).resolves.toBeUndefined();
 });
+
+test('lets a caller retry transport errors without treating them as missing equity', async () => {
+  const before = preRoll('player');
+  const prepared = prepareDecision(before, roll, applyMatch(before, roll));
+  if (!prepared) throw new Error('Expected a cube decision');
+
+  native.mockRejectedValueOnce(new Error('engine temporarily unavailable'));
+  await expect(
+    analyzePreparedDecision(prepared, { retryEngineErrors: true }),
+  ).rejects.toThrow('engine temporarily unavailable');
+
+  reply({ equity_nd: 0.3, equity_dt: null, equity_dp: 1.0 });
+  await expect(
+    analyzePreparedDecision(prepared, { retryEngineErrors: true }),
+  ).resolves.toBeUndefined();
+});

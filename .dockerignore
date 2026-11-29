@@ -1,0 +1,15 @@
+**
+!src/
+!src/**
+!specs/
+!specs/NativeBackgammonEngine.ts
+!web/
+!web/**
+!*Dockerfile*
+web/node_modules
+web/.next
+web/.env*
+web/test-results
+web/playwright-report
+web/public/sw.js
+web/public/offline-manifest.json

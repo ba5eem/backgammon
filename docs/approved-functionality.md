@@ -21,3 +21,10 @@ Review this record and the relevant tests before changing shared components. Pre
 If a requested change would conflict with an entry, describe the conflict and obtain approval before changing it. Use targeted regression tests and update this record after approved changes.
 
 [Phase 3 pilot evidence](evidence/phase-3.md) records the offline profile fit and the remaining phone and blinded style checks.
+
+## Web product
+
+- The browser game imports the existing rules, match records, fictional opponent policies, replay format and career logic. Engine, user interface and storage transport are platform-specific. Preserve the React Native build and the existing save format.
+- Keep engine evaluation on-device and off the browser UI thread. Loading the homepage must leave the model pack and gameplay routes unloaded. Players choose when to cache the offline package.
+- Keep active gameplay controls within the viewport in supported orientations. Keep dice readable, complete sequential AI steps, and avoid moving the board as turns change. Preserve independent Career and Practice slots and require confirmation before replacing or resetting local data.
+- Public engineering and product claims use real implementation and observed test evidence. Deployment, gated dataset release review, and physical PWA installation remain distinct checkpoints.
