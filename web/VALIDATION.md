@@ -94,3 +94,13 @@ The refreshed production build passed 12 Chromium site checks across desktop, ph
 The homepage presents the iPhone app’s free, offline design and its lack of ads, in-app purchases, subscriptions, accounts and tracking. A full-width graphite stage uses a genuine iPhone simulator capture. The fair-play section explains the shared dice source, Dice Statistics, match replay, Practice controls, local saves, export and reset. The opening animation runs when its figure enters view and shows the final position under reduced motion.
 
 The production build, lint, strict TypeScript and seven unit and integration tests passed. Chromium passed 12 site checks across desktop, phone and tablet, including the accessibility scan and the updated homepage journey. Two targeted WebKit checks passed for the homepage and reduced-motion preview.
+
+### Player Insights
+
+The shared Insights model reads existing match results, journals and decision reviews. It analyzes up to ten recent eligible completed matches per mode, uses one evaluator version per sample and excludes manual dice and automated play. It compares equal match windows only when both have enough decisions. Style observations count optional legal choices in up to 18 reviewed contact positions. A recurring focus needs mistakes in more than one match. The on-device rating history remains distinct from estimated decision quality.
+
+iPhone Insights opens from Home and Stats. Background reviews populate the analysis after matches finish, and recommended lessons open existing offline Training drills. Browser Insights refreshes as review data is saved and can analyze the next completed match on demand. Browser guidance includes lesson prompts and an example board when a recurring mistake has enough evidence.
+
+The production build, strict TypeScript, lint and all seven web unit and integration tests passed. Chromium passed eight applicable gameplay checks, including the completed Practice match becoming visible in Insights after a saved review, offline play, and desktop, phone and tablet layout checks. Ten desktop-only scenarios were skipped on narrower profiles as configured.
+
+The completed-match Insights flow also passed in desktop WebKit.

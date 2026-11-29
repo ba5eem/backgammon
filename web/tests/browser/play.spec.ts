@@ -60,10 +60,16 @@ test('a live browser match restores from IndexedDB and finishes under the shared
   await expect(page.getByTestId('match-result')).toContainText(/won the match/);
   await page.screenshot({ path: testInfo.outputPath('match-result.png'), animations: 'disabled' });
   await page.getByTestId('start-match').click();
+  await page.getByRole('link', { name: 'Insights' }).click();
+  const insights = page.getByRole('region', { name: 'Insights' });
+  await insights.getByRole('button', { name: 'Practice' }).click();
+  await expect(insights.getByText('1 completed match awaits analysis.')).toBeVisible();
   const history = page.getByRole('region', { name: 'Practice history' });
   await history.getByRole('button', { name: 'Review match against Flint' }).click();
   await history.getByRole('button', { name: 'Review my decisions' }).click();
   await expect(history.getByRole('heading', { name: 'Review', exact: true })).toBeVisible();
+  await expect(insights.getByText(/1 of 1 eligible matches reviewed/)).toBeVisible();
+  await expect(insights.getByText('Checker loss per move')).toBeVisible();
   expect(errors).toEqual([]);
 });
 

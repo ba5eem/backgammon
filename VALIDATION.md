@@ -69,3 +69,7 @@ Record commands, environment, result and relevant artifacts here before marking 
 ## Matchroom web integration
 
 - The native Jest suite passed 152 tests, native TypeScript passed, and the unsigned iOS Simulator Release build passed after the browser integration. The browser production, offline and performance evidence is in [web/VALIDATION.md](web/VALIDATION.md).
+
+## Player Insights
+
+- All 157 Jest tests across 27 suites and native TypeScript passed. Targeted coverage includes mode separation, incomplete reviews, comparisons across compatible engine versions, minimum evidence for recurring patterns and measured tendencies, and the Home-to-Insights training journey. On-device layout and VoiceOver remain for hands-on review.

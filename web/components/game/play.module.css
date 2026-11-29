@@ -335,3 +335,28 @@
   color: #171410;
 }
 .skip:focus { transform: none; }
+
+.insightGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.insightCard {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+}
+.insightCard h3, .insightCard p { margin: 0; }
+.insightCard h3 { font-size: 1rem; font-weight: 700; }
+.insightCard meter { width: 100%; min-width: 0; }
+.insightTrend { font-variant-numeric: tabular-nums; font-size: .87rem; display: grid; gap: 3px; }
+.insightTrend meter::-webkit-meter-optimum-value { background: var(--accent); }
+.insightTrend meter::-moz-meter-bar { background: var(--accent); }
+.insightMetrics { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0; }
+.insightMetrics dt { color: var(--muted); font-size: .8rem; }
+.insightMetrics dd { margin: 0; font-weight: 750; }
+@media (max-width: 600px) { .insightGrid { grid-template-columns: 1fr; } }

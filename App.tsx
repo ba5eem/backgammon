@@ -43,6 +43,8 @@ import { DiceStatisticsScreen } from './src/ui/journal/DiceStatisticsScreen';
 import { ReplayScreen } from './src/ui/journal/ReplayScreen';
 import { LocalPlayScreen } from './src/ui/local/LocalPlayScreen';
 import { TrainingScreen } from './src/ui/training/TrainingScreen';
+import { PlayerInsightsScreen } from './src/ui/career/PlayerInsightsScreen';
+import type { Lesson } from './src/game/trainingLessons';
 import { TournamentScreen } from './src/ui/career/TournamentScreen';
 import {
   createTournament,
@@ -91,8 +93,9 @@ export function Backgammon({
   const { app, scheme, preferences, update } = usePreferences();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [extra, setExtra] = useState<
-    'dice' | 'local' | 'tournaments' | 'training'
+    'dice' | 'local' | 'tournaments' | 'training' | 'insights'
   >();
+  const [insightLesson, setInsightLesson] = useState<Lesson['id']>();
   const [selectedTournament, setSelectedTournament] = useState<string>();
   const [replayId, setReplayId] = useState<string>();
   const [data, setData] = useState<CareerSnapshot>();
@@ -300,8 +303,25 @@ export function Backgammon({
   if (extra === 'local') {
     return <LocalPlayScreen onBack={() => setExtra(undefined)} />;
   }
+  if (extra === 'insights') {
+    return <PlayerInsightsScreen
+      snapshot={data}
+      onBack={() => setExtra(undefined)}
+      onReview={id => {
+        setReviewId(id);
+        setExtra(undefined);
+      }}
+      onPractice={id => {
+        setInsightLesson(id);
+        setExtra('training');
+      }}
+    />;
+  }
   if (extra === 'training') {
-    return <TrainingScreen onBack={() => setExtra(undefined)} />;
+    return <TrainingScreen initialLessonId={insightLesson} onBack={() => {
+      setExtra(insightLesson ? 'insights' : undefined);
+      setInsightLesson(undefined);
+    }} />;
   }
   if (extra === 'tournaments') {
     async function enter(kind: TournamentKind) {
@@ -445,6 +465,7 @@ export function Backgammon({
       onOpenSettings={() => setSettingsOpen(true)}
       onOpenTournaments={() => setExtra('tournaments')}
       onOpenDice={() => setExtra('dice')}
+      onOpenInsights={() => setExtra('insights')}
       onOpenReplay={id => {
         setReviewId(id);
         setReplayId(id);

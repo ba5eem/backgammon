@@ -159,3 +159,20 @@ test('restores a tournament result and consumes its rated Career match exactly o
     confirmation.mockRestore();
   }
 });
+
+
+test('opens Insights from Home and returns after starting the suggested drill', async () => {
+  const storage = createCareerStorage({ read: async () => null, write: async () => {} });
+  let view!: ReactTestRenderer;
+  await act(async () => { view = create(<Backgammon storage={storage} />); });
+  const open = view.root.findAllByProps({ testID: 'open-insights' }).find(node => typeof node.props.onPress === 'function');
+  await act(async () => open!.props.onPress());
+  expect(JSON.stringify(view.toJSON())).toContain('Decision quality');
+  const lesson = view.root.findAllByProps({ label: 'Start with 3–1' }).find(node => typeof node.props.onPress === 'function');
+  await act(async () => lesson!.props.onPress());
+  expect(JSON.stringify(view.toJSON())).toContain('Move toward point 1');
+  const back = view.root.findAllByProps({ label: 'Back' }).find(node => typeof node.props.onPress === 'function');
+  await act(async () => back!.props.onPress());
+  expect(JSON.stringify(view.toJSON())).toContain('Decision quality');
+  await act(async () => view.unmount());
+});

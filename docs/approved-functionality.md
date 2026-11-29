@@ -32,3 +32,5 @@ If a requested change would conflict with an entry, describe the conflict and ob
 - The web homepage leads with the iPhone app and the Arkadium human match data used to fit opponent styles. Keep the App Store placeholder clearly labeled until a real listing URL is configured. The homepage includes an on-demand Engine Lab and uses measured data for its charts.
 
 - The iPhone homepage states the free and private product commitments up front. Explain dice, replay and local data controls with the behavior provided by the app.
+
+- Insights uses local completed-match reviews and keeps Career and Practice separate. Show decision sample sizes, evaluator provenance and the limits of tentative playing tendencies. Exclude manual-dice and automated matches from the analysis. Keep coaching and drills separate from rated results.

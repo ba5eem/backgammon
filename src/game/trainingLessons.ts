@@ -4,7 +4,7 @@ import { type Board } from './rules';
 
 export type Lesson =
   | {
-      id: 'opening' | 'bar' | 'bear-off' | 'custom';
+      id: 'opening' | 'contact' | 'bar' | 'race' | 'bear-off' | 'custom';
       title: string;
       prompt: string;
       kind: 'checker';
@@ -21,6 +21,22 @@ export const trainingLessons: readonly Lesson[] = [
       'Move toward point 1. Tap one of your checkers, then a legal destination. Use both dice when you can and confirm your turn.',
     kind: 'checker',
     dice: [3, 1],
+  },
+  {
+    id: 'contact',
+    title: 'Hit or build?',
+    prompt: 'With 4–2, compare hitting the exposed checker on point 4 with building a safer home board. Consider the reply your move allows.',
+    kind: 'checker',
+    dice: [4, 2],
+    board: position([[24, 2], [13, 4], [8, 3], [6, 4], [5, 2], [12, -5], [17, -3], [19, -5], [1, -1], [4, -1]], { player: 0, opponent: 0 }),
+  },
+  {
+    id: 'race',
+    title: 'Keep the race efficient',
+    prompt: 'The checkers have passed each other. Use 5–3 to move toward home and compare the distribution you leave for the next roll.',
+    kind: 'checker',
+    dice: [5, 3],
+    board: position([[12, 2], [9, 3], [7, 3], [4, 3], [2, 2], [16, -4], [19, -4], [21, -3], [24, -2]], { player: 2, opponent: 2 }),
   },
   {
     id: 'bar',

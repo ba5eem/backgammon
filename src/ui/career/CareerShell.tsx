@@ -89,6 +89,7 @@ export type CareerShellProps = {
   onOpenReplay?: (id: string) => void;
   replayMatchIds?: readonly string[];
   onOpenDice?: () => void;
+  onOpenInsights?: () => void;
   journals?: Readonly<Record<string, MatchJournal>>;
   tournaments?: readonly Tournament[];
 };
@@ -118,6 +119,7 @@ function Home({
   onRivalries,
   onStats,
   onHistory,
+  onOpenInsights,
   onOpenTournaments,
 }: Pick<CareerShellProps, 'active' | 'busy' | 'onResume' | 'onResign'> & {
   progress: CareerProgressData;
@@ -131,6 +133,7 @@ function Home({
   onCareerRecord: () => void;
   onRivalries: () => void;
   onStats: () => void;
+  onOpenInsights?: () => void;
   onHistory: () => void;
   onOpenTournaments?: () => void;
 }) {
@@ -332,6 +335,7 @@ function Home({
             />
           )}
           <Action label="Statistics" onPress={onStats} secondary />
+          {onOpenInsights && <Action label="Insights" testID="open-insights" onPress={onOpenInsights} secondary />}
           <Action label="Match history" onPress={onHistory} secondary />
         </View>
       </View>
@@ -450,6 +454,7 @@ export function CareerShell({
   onOpenReplay,
   replayMatchIds = [],
   onOpenDice,
+  onOpenInsights,
   journals = noJournals,
   tournaments = noTournaments,
 }: CareerShellProps) {
@@ -604,6 +609,7 @@ export function CareerShell({
                 onCareerRecord={() => go('career-record')}
                 onRivalries={() => go('rivalries')}
                 onStats={() => go('stats')}
+                onOpenInsights={onOpenInsights}
                 onHistory={() => go('history')}
                 onOpenTournaments={onOpenTournaments}
               />
@@ -653,6 +659,7 @@ export function CareerShell({
                 <Text accessibilityRole="header" style={ui.heading}>
                   Your stats
                 </Text>
+                {onOpenInsights && <Action label="Insights" testID="stats-insights" onPress={onOpenInsights} secondary />}
                 <RatingSummary
                   rating={progress.rating}
                   peak={progress.peak}

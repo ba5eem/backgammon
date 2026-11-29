@@ -15,6 +15,7 @@ import { strengthBand } from '@core/opponents/strengthBands';
 import { OfflineControls } from '@/components/OfflineControls';
 import type { WebSettings } from '@/lib/storage';
 import { LocalData } from './LocalData';
+import { PlayerInsights } from './PlayerInsights';
 import { Board } from './Board';
 import { usePlayRoom } from './usePlayRoom';
 import styles from './play.module.css';
@@ -433,6 +434,7 @@ export function PlayRoom() {
     ? picked
     : getRosterOpponent(picked ?? undefined)?.id ?? defaultOpponent.id;
   const room = usePlayRoom(mode);
+  const [insightsOpen, setInsightsOpen] = useState(false);
   const match = room.match;
   const rival = room.rival?.name ?? getRosterOpponent(initialOpponent)?.name ?? 'Open Sage';
   const cube = match?.cube;
@@ -450,6 +452,7 @@ export function PlayRoom() {
         <header className={styles.top}>
           <Link href="/" className={styles.brand} aria-label="Matchroom home"><span aria-hidden="true">◆</span> Matchroom</Link>
           <nav className={styles.navigation} aria-label="Matchroom">
+            <a href="#player-insights" onClick={() => setInsightsOpen(true)}>Insights</a>
             <a href="#match-history">History</a>
             <a href="#play-settings">Settings</a>
           </nav>
@@ -498,6 +501,7 @@ export function PlayRoom() {
         {match && <SessionCard key={match.id} room={room} match={match} rival={rival} />}
         {(!match || room.winner) && <MatchSetup key={`${room.mode}:${setupOpponent}`} room={room} initialOpponent={setupOpponent} />}
       </aside>
+      <PlayerInsights room={room} open={insightsOpen} onOpen={() => setInsightsOpen(true)} />
       <History key={room.mode} room={room} />
       <PlaySettings room={room} />
     </main>

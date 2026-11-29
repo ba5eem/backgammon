@@ -32,8 +32,8 @@ import { PositionEditor } from './PositionEditor';
 
 const confirm: MatchAction = { type: 'game', action: { type: 'confirm' } };
 
-export function TrainingScreen({ onBack }: { onBack: () => void }) {
-  const [lesson, setLesson] = useState<Lesson>();
+export function TrainingScreen({ onBack, initialLessonId }: { onBack: () => void; initialLessonId?: Lesson['id'] }) {
+  const [lesson, setLesson] = useState(() => trainingLessons.find(item => item.id === initialLessonId));
   const [editing, setEditing] = useState(false);
   const { app } = usePreferences();
   if (lesson)
@@ -41,7 +41,7 @@ export function TrainingScreen({ onBack }: { onBack: () => void }) {
       <Drill
         key={lesson.id}
         lesson={lesson}
-        onBack={() => setLesson(undefined)}
+        onBack={initialLessonId ? onBack : () => setLesson(undefined)}
       />
     );
   if (editing)
