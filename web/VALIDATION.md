@@ -88,3 +88,9 @@ The retrospective reports the main Codex project thread from the first brief on 
 The homepage hero reuses the browser board with a legal 3–1 opening position. The last checker plays a short CSS move under the normal motion preference. Reduced motion presents the finished position. Footer links use the four public destinations supplied by Baseem.
 
 The refreshed production build passed 12 Chromium site checks across desktop, phone and tablet profiles. The new story and motion tests also passed in WebKit. Visual checks captured both ends of the opening checker move and the reduced-motion position.
+
+### iPhone homepage and fair play
+
+The homepage presents the iPhone app’s free, offline design and its lack of ads, in-app purchases, subscriptions, accounts and tracking. A full-width graphite stage uses a genuine iPhone simulator capture. The fair-play section explains the shared dice source, Dice Statistics, match replay, Practice controls, local saves, export and reset. The opening animation runs when its figure enters view and shows the final position under reduced motion.
+
+The production build, lint, strict TypeScript and seven unit and integration tests passed. Chromium passed 12 site checks across desktop, phone and tablet, including the accessibility scan and the updated homepage journey. Two targeted WebKit checks passed for the homepage and reduced-motion preview.

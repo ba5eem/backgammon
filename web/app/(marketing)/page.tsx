@@ -1,5 +1,5 @@
 import { BuildCredits } from '../../components/marketing/BuildCredits';
-import { HeroBoard } from '../../components/marketing/HeroBoard';
+import { OpeningPreview } from '../../components/marketing/OpeningPreview';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { appStoreUrl, arkadiumDatasetUrl, siteUrl } from '@/lib/site';
@@ -9,7 +9,6 @@ import { ModelEvidence } from '../../components/marketing/ModelEvidence';
 import {
   EndSection,
   NativeCapture,
-  PlayLink,
   Portrait,
   Tag,
   TextLink,
@@ -44,18 +43,50 @@ export default function LandingPage() {
   return (
     <>
       <section className="mk-hero" aria-labelledby="home-title">
-        <div className="mk-wrap mk-hero-grid">
-          <div className="mk-hero-copy">
-            <p className="mk-platform">An iPhone app you can also play in your browser</p>
-            <h1 id="home-title">Backgammon with AI that plays like people</h1>
-            <p>Some opponents hit early. Others play it safe. I built 100 fictional opponents and fitted their playing styles using real Arkadium matches from <a href={arkadiumDatasetUrl}>Hugging Face</a>.</p>
-            <div className="mk-actions">
-              <PlayLink label="Play in browser" />
-              <a className="mk-button mk-store" href={appStoreUrl ?? '#iphone'}>Download on the App Store{!appStoreUrl && <small>Coming soon</small>}</a>
-            </div>
-            <a className="mk-lab-jump" href="#engine-lab">Try the Engine Lab <span aria-hidden="true">↓</span></a>
+        <div className="mk-wrap mk-hero-copy">
+          <h1 id="home-title">Backgammon for iPhone</h1>
+          <p className="mk-hero-promise"><strong>Completely free.</strong> No ads, in-app purchases, subscriptions, accounts, or tracking.</p>
+          <p>Play offline against 100 fictional opponents with styles fitted from real matches on <a href={arkadiumDatasetUrl}>Hugging Face</a>.</p>
+          <div className="mk-actions">
+            <a className="mk-button mk-primary" href={appStoreUrl ?? '#iphone'}>Download on the App Store{!appStoreUrl && <small>Coming soon</small>}</a>
+            <Link className="mk-button mk-play-secondary" href="/play" prefetch={false}>Play in browser</Link>
           </div>
-          <HeroBoard />
+          <div className="mk-hero-links">
+            <a href="#fair-play">Fair play and privacy <span aria-hidden="true">↓</span></a>
+            <a href="#engine-lab">Try the Engine Lab <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div className="mk-product-stage">
+          <div className="mk-product-device">
+            <NativeCapture
+              name="matchroom-ivory"
+              alt="Matchroom on iPhone showing a match, two dice, and the move controls"
+              priority
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="mk-section mk-fair-play" id="fair-play" aria-labelledby="fair-play-title">
+        <div className="mk-wrap mk-fair-play-grid">
+          <div>
+            <h2 id="fair-play-title">Fair play and privacy</h2>
+            <div className="mk-fair-play-details">
+              <article>
+                <h3>Same dice for both players</h3>
+                <p>You and the AI use the same random dice source. Difficulty changes how the opponent plays its roll. Open Dice Statistics to see how often each face came up, or bring your own physical dice in Practice.</p>
+              </article>
+              <article>
+                <h3>Replay your matches</h3>
+                <p>Step through the rolls, checker moves, and doubling decisions in your saved match history. Pick your opponent and pace, and set the difficulty in Practice.</p>
+              </article>
+              <article>
+                <h3>Your game stays on your device</h3>
+                <p>Saves, ratings, and reviews are stored on your iPhone. You can export or reset your game data in Settings.</p>
+              </article>
+            </div>
+          </div>
+          <OpeningPreview />
         </div>
       </section>
 

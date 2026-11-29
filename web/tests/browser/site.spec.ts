@@ -67,7 +67,15 @@ test('homepage exposes the human data, iPhone availability and a working lab', a
     if (pathname.endsWith('/open-sage.data')) engineAssets.push(pathname);
   });
   await page.goto('/');
-  const hero = page.getByRole('region', { name: 'Backgammon with AI that plays like people' });
+  const hero = page.getByRole('region', { name: 'Backgammon for iPhone' });
+  await expect(hero.getByText(/Completely free/)).toBeVisible();
+  await expect(hero.getByText(/No ads, in-app purchases, subscriptions, accounts, or tracking/)).toBeVisible();
+  await expect(hero.getByRole('img', { name: /Matchroom on iPhone/ })).toBeVisible();
+  await hero.getByRole('link', { name: 'Fair play and privacy' }).click();
+  const fairPlay = page.getByRole('region', { name: 'Fair play and privacy' });
+  await expect(fairPlay.getByText(/same random dice source/)).toBeVisible();
+  await expect(fairPlay.getByRole('heading', { name: 'Replay your matches' })).toBeVisible();
+  await expect(fairPlay.getByText(/export or reset/)).toBeVisible();
   await expect(hero.getByRole('link', { name: 'Hugging Face' })).toBeVisible();
   await hero.getByRole('link', { name: 'Download on the App Store' }).click();
   await expect(page.getByText('App Store listing coming soon.')).toBeVisible();
@@ -112,14 +120,14 @@ test('the build story credits the collaboration and links to Baseem’s profiles
   await expect(page.getByText('5h 46m', { exact: true })).toBeVisible();
 });
 
-test('the perspective hero moves one checker and respects reduced motion', async ({ page }, testInfo) => {
+test('the opening preview moves one checker and respects reduced motion', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'One motion preference check per browser.');
   await page.goto('/');
   const board = page.getByRole('img', { name: /opening 3–1/i });
   await expect(board).toBeVisible();
+  await board.scrollIntoViewIfNeeded();
   const checker = board.locator('[data-location="5"] [data-checker="player"]:last-child');
-  const animation = await checker.evaluate(element => getComputedStyle(element).animationName);
-  expect(animation).not.toBe('none');
+  await expect(checker).toHaveCSS('animation-name', 'mk-make-five');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(checker).toHaveCSS('animation-name', 'none');
 });

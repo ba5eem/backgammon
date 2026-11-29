@@ -4,7 +4,7 @@ export const siteUrl = siteOrigin && /^https?:\/\//.test(siteOrigin)
   ? new URL(siteOrigin).origin
   : undefined;
 
-export const description = 'Play backgammon against 100 fictional opponents. Explore the engine, build your career, and take your game offline.';
+export const description = 'Free, offline backgammon for iPhone with 100 fictional AI opponents. No ads, purchases, accounts, or tracking.';
 
 export const arkadiumDatasetUrl = 'https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon';
 

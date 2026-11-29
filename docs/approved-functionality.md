@@ -30,3 +30,5 @@ If a requested change would conflict with an entry, describe the conflict and ob
 - Public engineering and product claims use real implementation and observed test evidence. Deployment, gated dataset release review, and physical PWA installation remain distinct checkpoints.
 
 - The web homepage leads with the iPhone app and the Arkadium human match data used to fit opponent styles. Keep the App Store placeholder clearly labeled until a real listing URL is configured. The homepage includes an on-demand Engine Lab and uses measured data for its charts.
+
+- The iPhone homepage states the free and private product commitments up front. Explain dice, replay and local data controls with the behavior provided by the app.
