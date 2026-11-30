@@ -78,3 +78,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - Automated coverage exercises Settings scroll restoration, partially playable doubles and Undo, cube offer/accept/pass feedback, fixed action space, sequential AI playback, and the 50/50 roster with balance across difficulty tiers. Native type checking and scoped ESLint passed. All 161 native tests and seven web unit and integration tests passed, along with web type checking.
 - The App Store draft includes replay, decision review, Player Insights, training, customization, and local transfer. The updated native motion and dock geometry still need visual confirmation on the physical iPhone.
+
+## Creature portraits
+
+- All 162 native tests passed, including a check for 16 creatures across four portrait types and all three tiers. Native type checking and scoped ESLint passed. Reviewed a contact sheet of the 16 creature portraits and checked the 100 portraits remain distinct.
+- Web lint, seven unit and integration tests, and the production build passed. The refreshed web thumbnails include the 16 creatures and current human portraits. Physical iPhone rendering remains unverified.

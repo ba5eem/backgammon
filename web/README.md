@@ -25,6 +25,9 @@ npm run test:e2e
 
 Use `npx playwright install chromium` to provision the browser when it is unavailable. An installed Chromium can be used by setting `CHROMIUM_PATH`.
 
+Regenerate the web opponent portraits from the shared illustration data with
+`npx tsx scripts/render-portraits.ts`. Pass opponent IDs to regenerate only those portraits.
+
 ## Production
 
 Set `NEXT_PUBLIC_SITE_URL` **at build time** to the actual HTTPS origin. It supplies production canonical, sitemap and social metadata. The optional variable can also be set in `web/.env.local` for local checks. There are no secrets. Node listens on port 3000. `GET /api/health` serves readiness.
