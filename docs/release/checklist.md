@@ -6,9 +6,11 @@ Version 1.0 · iPhone · Portrait · iOS 15.1 minimum
 
 - [x] Configure the native target for iPhone in Debug and Release. Preserve existing signing settings.
 - [x] Add native About links for the policy, help and third-party credits. Exercise link failures and verify the default Support screen has no contribution controls.
-- [ ] Verify production privacy and support links, static export, mobile layout and offline regression tests. Record the deployment run below.
+- [x] Verify production privacy and support links, static export, mobile layout and offline regression tests.
 - [ ] Record the support email once the developer designates a mailbox for public support and privacy requests.
 - [x] Prepare the attribution, metadata, screenshot capture and compliance materials linked below.
+
+Azure published offline release `fa4258498bd38030` through the existing GitHub Actions pipeline. The public pages returned HTTPS 200 without sign-in and their canonical URLs and sitemap used the existing `.dev` production domain. [Privacy Policy](https://matchroom.cyclebyte.dev/privacy) · [Support](https://matchroom.cyclebyte.dev/support) · [Deployment run](https://github.com/ba5eem/backgammon/actions/runs/46402607389)
 
 ## Before App Review
 
