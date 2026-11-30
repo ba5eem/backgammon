@@ -110,3 +110,7 @@ The completed-match Insights flow also passed in desktop WebKit.
 The homepage opens with the shared board rendering a legal 3–1 opening, an angled view, pip dice, and one checker animation. Reduced motion shows the final position. Browser play and the Engine Lab are the hero actions. The App Store announcement stays in the iPhone section, and fair play and privacy remain on the homepage. Built with credits the actual web, iPhone, game, and testing stack beside Codex and Superpowers.
 
 The production build, lint, and seven web unit and integration tests passed. The built homepage was checked from disk in Chromium at desktop, phone, and tablet widths, including reduced motion and an automated desktop accessibility scan. No web server was started.
+
+### Production copy
+
+The portfolio link opens its destination directly. The iPhone section shows the App Store action only when a valid listing URL is configured. An isolated standalone production build passed lint and all seven web tests. Checked the rendered homepage, canonical URL, sitemap, and absence of placeholders with a test production origin. The existing local server was left running.

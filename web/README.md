@@ -71,4 +71,4 @@ Playwright starts the production build on port 3100. The native platform install
 
 ## App Store listing
 
-The iPhone download button shows an App Store placeholder until the listing is available. Set `NEXT_PUBLIC_APP_STORE_URL` to the confirmed App Store listing at build time to turn it into a direct download link. When building with Docker, pass it as a second `--build-arg`.
+The iPhone section can ship without an App Store listing. Set `NEXT_PUBLIC_APP_STORE_URL` to the confirmed Apple listing at build time to show the download link. For Docker, pass it as a second `--build-arg`. The Portfolio and résumé link points directly to `https://baseem.dev`.

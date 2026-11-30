@@ -1016,7 +1016,6 @@
 .mk-model-evidence li + li meter::-webkit-meter-optimum-value { background: #244b88; }
 .mk-model-evidence li + li meter::-moz-meter-bar { background: #244b88; }
 .mk-evidence-scale { color: #405673; margin-top: 5px; }
-.mk-store-status { margin-top: 9px !important; color: #405673; font-size: .9rem; }
 .mk-accessibility { display: grid; gap: 25px; max-width: 790px; }
 .mk-accessibility h1 { font: 450 clamp(3rem, 7vw, 5rem)/1 var(--mk-serif); letter-spacing: -.055em; }
 .mk-accessibility h2 { font: 650 clamp(1.25rem, 3vw, 1.65rem)/1.2 var(--mk-sans); letter-spacing: -.035em; margin: 0 0 7px; }
@@ -1095,7 +1094,6 @@
 .mk-social h2 { font: 720 .95rem/1.3 var(--mk-sans); letter-spacing: 0; }
 .mk-social ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 21px; }
 .mk-footer .mk-social a { display: inline-flex; gap: 7px; align-items: center; }
-.mk-social a small { color: #b4d1ff; font-size: .72rem; }
 @media (max-width: 660px) {
   .mk-tool-credits, .mk-prompt-review { grid-template-columns: 1fr; }
 }

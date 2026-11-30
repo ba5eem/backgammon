@@ -52,7 +52,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
             <li><a href="https://github.com/ba5eem">GitHub</a></li>
             <li><a href={developerProfile.linkedin}>LinkedIn</a></li>
             <li><a href={developerProfile.cyclebyte}>Cyclebyte</a></li>
-            <li><a href="https://baseem.dev">Portfolio and résumé <small>Coming soon</small></a></li>
+            <li><a href="https://baseem.dev">Portfolio and résumé</a></li>
           </ul>
         </nav>
       </footer>

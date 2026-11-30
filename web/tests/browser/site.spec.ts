@@ -80,8 +80,13 @@ test('homepage exposes the human data, iPhone availability and a working lab', a
   await expect(fairPlay.getByRole('heading', { name: 'Replay your matches' })).toBeVisible();
   await expect(fairPlay.getByText(/export or reset/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Hugging Face', exact: true }).first()).toBeVisible();
-  await page.getByRole('region', { name: 'Matchroom for iPhone' }).getByRole('link', { name: 'Download on the App Store' }).click();
-  await expect(page.getByText('App Store listing coming soon.')).toBeVisible();
+  const iphone = page.getByRole('region', { name: 'Matchroom for iPhone' });
+  await expect(iphone).toBeVisible();
+  const listing = iphone.getByRole('link', { name: 'Download on the App Store' });
+  for (const link of await listing.all()) {
+    await expect(link).toHaveAttribute('href', /^https:\/\/apps\.apple\.com\//);
+  }
+  await expect(page.getByText(/coming soon/i)).toHaveCount(0);
   await expect(page.getByRole('group', { name: 'How well do the profiles predict human moves?' })).toBeVisible();
   expect(engineAssets).toEqual([]);
   await page.getByRole('button', { name: 'Open the interactive lab' }).click();
@@ -118,7 +123,7 @@ test('the build story credits the collaboration and links to Baseem’s profiles
   await expect(profiles.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/ba5eem');
   await expect(profiles.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/bmissaghi/');
   await expect(profiles.getByRole('link', { name: 'Cyclebyte' })).toHaveAttribute('href', 'https://cyclebyte.dev');
-  await expect(profiles.getByRole('link', { name: /Portfolio and résumé/ })).toHaveAttribute('href', 'https://baseem.dev');
+  await expect(profiles.getByRole('link', { name: 'Portfolio and résumé', exact: true })).toHaveAttribute('href', 'https://baseem.dev');
   await credits.getByRole('link', { name: 'Read the build retrospective' }).click();
   await expect(page.getByRole('heading', { name: 'How I worked with Codex' })).toBeVisible();
   await expect(page.getByText('49', { exact: true })).toBeVisible();

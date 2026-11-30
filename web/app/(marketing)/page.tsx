@@ -96,8 +96,9 @@ export default function LandingPage() {
           <div className="mk-section-head">
             <div>
               <h2 id="iphone-title">Matchroom for iPhone</h2>
-              <a className="mk-text-link" href={appStoreUrl ?? '#app-store-status'}>Download on the App Store</a>
-              {!appStoreUrl && <p className="mk-store-status" id="app-store-status">App Store listing coming soon.</p>}
+              {appStoreUrl && (
+                <a className="mk-text-link" href={appStoreUrl}>Download on the App Store</a>
+              )}
             </div>
             <p>
               Play a rated match, practice a position, or review your moves after a game.
