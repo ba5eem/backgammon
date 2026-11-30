@@ -41,3 +41,8 @@ If a requested change would conflict with an entry, describe the conflict and ob
 - Each fictional opponent has an original portrait. Species follows the opponent’s rated difficulty band: First Steps humans, Developing amphibians, Club insectoids, Advanced avians, and Expert stone beings. A Practice strength adjustment does not change species. Portraits and saved progress retain the original opponent IDs.
 
 - Each of the 100 opponents has an individually written scouting title, a plain-language move tendency based on the existing calibration, and a practical response. Style filters use stored traits independent of the report’s wording. Reports describe tendencies in positions where the engine has plausible choices.
+
+## Initial App Store release
+
+- Release the native app for iPhone in portrait. Keep the 15.1 deployment floor, existing display name, on-device saves and offline AI. Do not claim a dedicated iPad experience.
+- Settings → About and privacy keeps local privacy and credit text and offers links to the public privacy policy, support and third-party licenses. Native Bitcoin contribution controls are disabled.
