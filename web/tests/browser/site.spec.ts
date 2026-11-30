@@ -132,8 +132,8 @@ test('the build story credits the collaboration and links to Baseem’s profiles
   await expect(profiles.getByRole('link', { name: 'Portfolio and résumé', exact: true })).toHaveAttribute('href', 'https://baseem.dev');
   await credits.getByRole('link', { name: 'Read the build retrospective' }).click();
   await expect(page.getByRole('heading', { name: 'How I worked with Codex' })).toBeVisible();
-  await expect(page.getByText('49', { exact: true })).toBeVisible();
-  await expect(page.getByText('5h 46m', { exact: true })).toBeVisible();
+  await expect(page.getByText('72', { exact: true })).toBeVisible();
+  await expect(page.getByText('6h 57m', { exact: true })).toBeVisible();
 });
 
 test('the opening preview moves one checker and respects reduced motion', async ({ page }, testInfo) => {

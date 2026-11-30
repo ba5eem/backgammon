@@ -12,12 +12,12 @@ export function BuildRetrospective() {
         </div>
         <BuildCredits />
         <dl className="mk-build-metrics">
-          <div><dt>Prompts and replies</dt><dd>49</dd></div>
-          <div><dt>Recorded Codex turn time</dt><dd>5h 46m</dd></div>
+          <div><dt>Prompts and replies</dt><dd>72</dd></div>
+          <div><dt>Recorded Codex turn time</dt><dd>6h 57m</dd></div>
         </dl>
         <details className="mk-metric-notes">
           <summary>How I counted</summary>
-          <p>From the first brief on November 25 to the homepage refresh checkpoint on November 29, 2026. The prompt count includes my messages, approvals, and attachment or voice feedback. The clock adds up the project’s recorded Codex turn windows once each, through the checkpoint. Gaps between turns, including any quota-reset waits in those gaps, are excluded. Waits inside an open turn could not be separated. The figure measures recorded Codex time and omits my independent testing.</p>
+          <p>From the first brief on November 25 through the opponent directory fix on November 30, 2026. The prompt count includes my messages, approvals, and attachment or voice feedback. The clock covers 66 recorded turns in the main project chat. It excludes gaps between turns, including quota-reset waits that happened in those gaps. The log can’t separate waits within a turn or time I spent testing on my own.</p>
         </details>
         <div className="mk-prompt-review">
           <article>

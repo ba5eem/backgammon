@@ -118,3 +118,9 @@ The portfolio link opens its destination directly. The iPhone section shows the 
 ### Opponent scouting dialog and local preview
 
 Port 3100 was serving an older standalone build with the former descriptions and no individual counterplay tips. The rebuilt directory uses a native browser modal so opening a report does not reflow the cards. Chromium checked the three reported profiles and a fourth at phone and desktop widths, including card geometry, scroll position, keyboard dismissal, focus return, and automated accessibility. Production build, lint, and seven web tests passed. Installed the verified output in the main web folder after port 3100 became idle.
+
+### November 30 retrospective and size snapshot
+
+Through the completed opponent-directory fix (`9f9a196`), the main project chat recorded 72 human prompts and replies after excluding 18 generated environment messages and one automated transcript tail. The union of 66 recorded turns was 25,027 seconds, rounded to 6h 57m. The updated values passed lint, seven web tests, and an isolated production build. Verified the rendered values on the restarted local server.
+
+The existing November 28 device Release bundle from Xcode was 35,658,984 bytes uncompressed and 15,151,186 bytes when zipped locally. This is a local estimate, separate from the device-specific App Store download. The prepared standalone web folder was 64,630,631 bytes. A fresh loopback Chromium load at both 390px and 1440px transferred 182,452 bytes including the HTML and headers, with zero engine requests. The opt-in offline web cache contained 14,750,372 bytes of files, including 13,441,990 bytes of engine assets. Sizes use decimal MB when shown to users.
