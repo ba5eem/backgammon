@@ -1074,6 +1074,29 @@
 .mk-accessibility p + p { margin-top: 8px; }
 .mk-accessibility p a { text-decoration: underline; text-underline-offset: 3px; }
 
+.mk-resource {
+  max-width: 790px;
+  display: grid;
+  gap: 26px;
+}
+.mk-resource h1 { font: 450 clamp(2.75rem, 7vw, 5rem)/1.05 var(--mk-serif); letter-spacing: -.055em; }
+.mk-resource h2 { font: 650 clamp(1.3rem, 3vw, 1.75rem)/1.2 var(--mk-sans); letter-spacing: -.032em; }
+.mk-resource h3 { font: 680 1.07rem/1.3 var(--mk-sans); margin-top: 16px; }
+.mk-resource section { border-top: 1px solid var(--mk-line); padding-top: 22px; }
+.mk-resource p, .mk-resource ul {
+  max-width: 68ch;
+  color: var(--mk-subtext);
+  line-height: 1.65;
+  margin-top: 8px;
+}
+.mk-resource ul { padding-inline-start: 1.3em; list-style: disc; }
+.mk-resource li + li { margin-top: 6px; }
+.mk-resource :is(p, li) a, .mk-site .mk-dataset-credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mk-site .mk-dataset-credit { margin-top: 12px; }
+
 .mk-tech-stack {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));

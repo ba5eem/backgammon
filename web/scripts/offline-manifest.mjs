@@ -20,7 +20,18 @@ const engine = engineFiles.map(entry => `/engine/${entry.name}`);
 const engineBytes = (await Promise.all(engine.map(url => stat(`${output}${url}`))))
   .reduce((total, entry) => total + entry.size, 0);
 const refreshable = ['/sw.js', '/offline-manifest.json'];
-const assets = ['/play', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch.png', '/icons/maskable-512.png', ...files.sort(), ...engine.sort()];
+const assets = [
+  '/play',
+  '/manifest.webmanifest',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  '/icons/apple-touch.png',
+  '/icons/maskable-512.png',
+  '/third-party-notices.txt',
+  '/engine/NOTICE.txt',
+  ...files.sort(),
+  ...engine.sort(),
+];
 const worker = await readFile('scripts/service-worker.js', 'utf8');
 const release = createHash('sha256').update(build).update(worker).update(assets.join('\n')).digest('hex').slice(0, 16);
 

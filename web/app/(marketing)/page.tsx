@@ -6,6 +6,7 @@ import { getRosterOpponent } from '@core/opponents/roster';
 import { developerProfile } from '@core/ui/preferences/developerProfile';
 import { appStoreUrl, arkadiumDatasetUrl, siteUrl } from '@/lib/site';
 import { labProfiles } from '@/lib/engine-lab-profiles';
+import { ArkadiumCredit } from '@/components/ArkadiumCredit';
 import { HomeLab } from '../../components/marketing/HomeLab';
 import { ModelEvidence } from '../../components/marketing/ModelEvidence';
 import {
@@ -69,6 +70,7 @@ export default function LandingPage() {
             <article>
               <h3>Your game stays on your device</h3>
               <p>Saves, ratings, and reviews are stored locally. You can export or reset your game data in Settings.</p>
+              <Link className="mk-source-link" prefetch={false} href="/privacy">Read the privacy policy</Link>
             </article>
           </div>
         </div>
@@ -81,6 +83,7 @@ export default function LandingPage() {
               <h2 id="home-lab-heading">How I built the opponents</h2>
               <p>I replayed Arkadium’s match logs from <a className="mk-source-link" href={arkadiumDatasetUrl}>Hugging Face</a> to reconstruct each position, then fitted preferences for moves such as hitting an exposed checker or keeping checkers covered. Open Sage scores the legal moves and each profile weighs them differently.</p>
               <p>Pick a position, run the engine in your browser, and see how its top move compares with a fictional opponent’s pick.</p>
+              <ArkadiumCredit className="mk-dataset-credit" />
               <TextLink href="/engineering">Read the case study</TextLink>
             </div>
             <ModelEvidence />

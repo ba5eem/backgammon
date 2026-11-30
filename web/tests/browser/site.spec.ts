@@ -10,7 +10,7 @@ test('marketing routes are readable and link to the product', async ({ page }, t
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.locator('a[href="/play"]').first()).toBeVisible();
   expect(downloads.some(path => path.startsWith('/engine/'))).toBe(false);
-  for (const path of ['/', '/technology', '/engineering', '/opponents', '/accessibility']) {
+  for (const path of ['/', '/technology', '/engineering', '/opponents', '/accessibility', '/privacy', '/support']) {
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
@@ -23,12 +23,70 @@ test('marketing routes are readable and link to the product', async ({ page }, t
 
 test('public pages and game setup pass automated WCAG A and AA checks', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'One accessibility scan per browser.');
-  for (const path of ['/', '/technology', '/engineering', '/opponents', '/accessibility', '/play']) {
+  for (const path of ['/', '/technology', '/engineering', '/opponents', '/accessibility', '/privacy', '/support', '/play']) {
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(result.violations.map(item => [item.id, item.nodes.map(node => node.target)]), path).toEqual([]);
   }
+});
+
+test('public support and privacy are reachable from the site and game', async ({ page }) => {
+  await page.goto('/');
+  const resources = page.getByRole('navigation', { name: 'Matchroom resources' });
+  const support = resources.getByRole('link', { name: 'Support', exact: true });
+  await expect(support).toBeVisible();
+  await support.click();
+  await expect(page.getByRole('heading', { name: 'Matchroom support' })).toBeVisible();
+  await page.getByRole('link', { name: 'Contact the developer' }).click();
+  await expect(page).toHaveURL(/\/support#contact$/);
+  await expect(page.getByRole('link', { name: 'Open GitHub Issues' })).toHaveAttribute(
+    'href', 'https://github.com/ba5eem/backgammon/issues',
+  );
+  await page.getByRole('main').getByRole('link', { name: 'Privacy policy' }).click();
+  await expect(page.getByRole('heading', { name: 'Privacy policy' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Native iPhone app' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Playable web app and PWA' })).toBeVisible();
+  await page.goto('/play');
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  const settings = page.getByRole('region', { name: 'Play settings' });
+  await settings.getByText('About and support', { exact: true }).click();
+  await expect(settings.getByRole('link', { name: 'Support', exact: true })).toHaveAttribute('href', '/support');
+  await expect(settings.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '/privacy');
+  await expect(settings.getByRole('link', { name: 'Website dependency notices' })).toHaveAttribute('href', '/third-party-notices.txt');
+  await expect(settings.getByRole('link', { name: 'Open Sage and browser runtime notices' })).toHaveAttribute('href', '/engine/NOTICE.txt');
+});
+
+test('the website and offline game credit the dataset creator and license', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'One attribution journey per browser.');
+  const dataset = 'https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon';
+  const license = 'https://creativecommons.org/licenses/by/4.0/';
+  for (const [path, heading] of [['/', 'How I built the opponents'], ['/technology', 'The Arkadium dataset']]) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+    await expect(page.getByRole('main').locator(`a[href="${dataset}"]`).first()).toBeVisible();
+    await expect(page.getByRole('main').locator(`a[href="${license}"]`).first()).toBeVisible();
+    await expect(page.getByRole('main').getByText(/Arkadium Inc\./).first()).toBeVisible();
+  }
+  await page.goto('/play');
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  await page.getByText('Offline & installation', { exact: true }).click();
+  await page.getByRole('button', { name: /Download for offline play/ }).click();
+  await expect(page.getByText('Ready to play offline.')).toBeVisible({ timeout: 60_000 });
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.context().setOffline(true);
+  await page.reload();
+  const settings = page.getByRole('region', { name: 'Play settings' });
+  await settings.getByText('About and support', { exact: true }).click();
+  await expect(settings.getByRole('link', { name: 'Arkadium Backgammon Dataset' })).toHaveAttribute('href', dataset);
+  await expect(settings.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute('href', license);
+  await expect(settings.getByText(/Arkadium Inc\./).first()).toBeVisible();
+  const notices = await page.evaluate(async () => {
+    const response = await fetch('/third-party-notices.txt');
+    return { status: response.status, body: await response.text() };
+  });
+  expect(notices.status).toBe(200);
+  expect(notices.body).toContain('Arkadium Inc.');
 });
 
 test('manifest and security headers describe a standalone app', async ({ request }) => {

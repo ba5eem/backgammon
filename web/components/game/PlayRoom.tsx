@@ -12,6 +12,7 @@ import { diceStatistics, replayMatch, type MatchJournal } from '@core/game/match
 import { startingBoard, type Move } from '@core/game/rules';
 import { getRosterOpponent, roster } from '@core/opponents/roster';
 import { strengthBand } from '@core/opponents/strengthBands';
+import { ArkadiumCredit } from '@/components/ArkadiumCredit';
 import { OfflineControls } from '@/components/OfflineControls';
 import type { WebSettings } from '@/lib/storage';
 import { LocalData } from './LocalData';
@@ -422,6 +423,16 @@ function PlaySettings({ room }: { room: Room }) {
       </div>
       <OfflineControls />
       <LocalData storage={room.storage} unavailable={room.busy || room.opponentThinking || !!room.finish} />
+      <details className={styles.details}>
+        <summary>About and support</summary>
+        <ArkadiumCredit className={`${styles.note} ${styles.resourceLinks}`} />
+        <nav className={styles.resourceLinks} aria-label="Game resources">
+          <Link href="/support" prefetch={false}>Support</Link>
+          <Link href="/privacy" prefetch={false}>Privacy policy</Link>
+          <a href="/third-party-notices.txt">Website dependency notices</a>
+          <a href="/engine/NOTICE.txt">Open Sage and browser runtime notices</a>
+        </nav>
+      </details>
     </section>
   );
 }

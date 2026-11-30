@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { arkadiumDatasetUrl, siteUrl } from '@/lib/site';
+import { siteUrl } from '@/lib/site';
 import { labProfiles } from '@/lib/engine-lab-profiles';
+import { ArkadiumCredit } from '@/components/ArkadiumCredit';
 import { EngineLab } from '../../../components/EngineLab';
 import { EndSection, Tag } from '../../../components/marketing/Marketing';
 
@@ -24,7 +25,7 @@ const pipeline = [
   ],
   [
     'Fit playing styles',
-    'Fit five regularized checker policies from anonymized choice patterns. Build additional profiles from mixes of those fitted weights.',
+    'Fit five regularized checker policies from aggregate move choices. Build additional profiles from blends of those fitted weights.',
   ],
   [
     'Choose a legal move',
@@ -131,21 +132,21 @@ export default function TechnologyPage() {
           </div>
           <div>
             <p>
-              Arkadium describes its backgammon dataset as human gameplay and
-              marks it CC BY 4.0. Our replay verified 2,634 complete matches and
-              retained 142,317 nonforced checker decisions.
+              Our replay verified 2,634 complete matches and retained 142,317
+              nonforced checker decisions. The roster includes fitted coefficients
+              and fictional characters. The original gameplay archives and screenshots
+              stay out of the app and web package.
             </p>
             <p>
-              Only aggregate fitted coefficients and fictional profile metadata
-              go into the roster. The archive has an access gate whose separate
-              terms require a signed-in review.
+              The source archive uses Hugging Face’s account access gate. The
+              public dataset card shows CC BY 4.0 and provides the citation below.
             </p>
-            <a
-              className="mk-text-link mk-inverse-link"
-              href={arkadiumDatasetUrl}
-            >
-              View the dataset card <span aria-hidden="true">↗</span>
-            </a>
+            <ArkadiumCredit className="mk-dataset-credit" />
+            <p className="mk-dataset-credit">
+              <a href="/third-party-notices.txt">Website dependency notices</a>
+              {' · '}
+              <a href="/engine/NOTICE.txt">Open Sage and browser runtime notices</a>
+            </p>
           </div>
         </div>
       </section>

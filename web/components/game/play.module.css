@@ -146,6 +146,8 @@
 .check { display: flex; align-items: center; gap: 9px; color: var(--muted, #c4b29b); font-size: .83rem; }
 .check input { min-width: 17px; min-height: 17px; }
 .note { margin: 0; color: var(--muted, #c4b29b); font-size: .86rem; line-height: 1.47; }
+.resourceLinks a { text-decoration: underline; text-underline-offset: 3px; }
+nav.resourceLinks { display: flex; flex-wrap: wrap; gap: 7px 16px; font-size: .86rem; }
 .stat {
   display: flex;
   justify-content: space-between;

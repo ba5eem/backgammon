@@ -39,7 +39,7 @@ In GitHub, open **Actions → Backgammon website**. The workflow runs lint and t
 
 ## 5. Verify the public deployment
 
-Open the Azure URL and test the homepage, `/opponents`, and `/play` directly. Challenge an opponent from the directory, play through an AI turn, then use the game’s offline setup and confirm that a reload can resume the match offline. The static export includes the engine, both service-worker resources, and the hosting headers. The public URL is a different browser origin from localhost, so local careers appear there only if you restore a backup.
+Open the Azure URL and test the homepage, `/opponents`, `/play`, `/privacy` and `/support` directly. Confirm that privacy and support return HTTP 200 in a signed-out browser and appear in the sitemap. Challenge an opponent from the directory, play through an AI turn, then use the game’s offline setup and confirm that a reload can resume the match offline and open Settings → About and support. The static export includes the engine, both service-worker resources, and the hosting headers. The public URL is a different browser origin from localhost, so local careers appear there only if you restore a backup.
 
 To use a custom domain, add it under **Custom domains** on the Azure resource and follow its DNS instructions. After the domain shows as verified, update `NEXT_PUBLIC_SITE_URL` in GitHub and rerun the workflow on `main`. [Azure custom domain guide](https://learn.microsoft.com/en-us/azure/static-web-apps/custom-domain-external)
 

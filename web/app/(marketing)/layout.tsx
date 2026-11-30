@@ -8,6 +8,7 @@ const navigation = [
   ['Opponents', '/opponents'],
   ['Technology', '/technology'],
   ['Engineering', '/engineering'],
+  ['Support', '/support'],
 ] as const;
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
@@ -42,6 +43,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <Link prefetch={false} href="/accessibility">Accessibility</Link>
+            <Link prefetch={false} href="/privacy">Privacy policy</Link>
             <Link prefetch={false} href="/donate">Support development</Link>
             <Link prefetch={false} href="/#developer">About the developer</Link>
           </nav>
