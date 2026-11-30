@@ -114,3 +114,7 @@ The production build, lint, and seven web unit and integration tests passed. The
 ### Production copy
 
 The portfolio link opens its destination directly. The iPhone section shows the App Store action only when a valid listing URL is configured. An isolated standalone production build passed lint and all seven web tests. Checked the rendered homepage, canonical URL, sitemap, and absence of placeholders with a test production origin. The existing local server was left running.
+
+### Opponent scouting dialog and local preview
+
+Port 3100 was serving an older standalone build with the former descriptions and no individual counterplay tips. The rebuilt directory uses a native browser modal so opening a report does not reflow the cards. Chromium checked the three reported profiles and a fourth at phone and desktop widths, including card geometry, scroll position, keyboard dismissal, focus return, and automated accessibility. Production build, lint, and seven web tests passed. Installed the verified output in the main web folder after port 3100 became idle.

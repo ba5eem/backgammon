@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The service worker intentionally needs a production build.
+Open http://localhost:3000. The service worker intentionally needs a production build. For a production preview after source changes, stop the preview, run `npm run build`, and start it again with `npm start`. A browser refresh only reloads the build being served.
 
 ```sh
 npm run build

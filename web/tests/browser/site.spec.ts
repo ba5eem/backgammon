@@ -52,10 +52,14 @@ test('finds a fictional opponent and opens the right match setup', async ({ page
   await page.getByLabel('Find an opponent').fill('Alder Vale');
   await expect(page.getByText('1 opponent found')).toBeVisible();
   const opponent = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Alder Vale' }) });
-  await opponent.getByText('Scouting profile', { exact: true }).click();
-  await expect(opponent.locator('blockquote')).toBeVisible();
-  await expect(opponent.getByRole('heading', { name: 'Close the harbor' })).toBeVisible();
-  await expect(opponent.getByText(/Bring your farthest checkers out/)).toBeVisible();
+  const trigger = opponent.getByRole('button', { name: 'Scouting profile for Alder Vale' });
+  await trigger.click();
+  const report = page.getByRole('dialog', { name: 'Alder Vale' });
+  await expect(report.locator('blockquote')).toBeVisible();
+  await expect(report.getByRole('heading', { name: 'Close the harbor' })).toBeVisible();
+  await expect(report.getByText(/Bring your farthest checkers out/)).toBeVisible();
+  await report.getByRole('button', { name: 'Close scouting profile' }).click();
+  await expect(trigger).toBeFocused();
   await opponent.getByRole('link', { name: 'Challenge Alder Vale' }).click();
   await expect(page).toHaveURL(/\/play\?opponent=alder-vale-v1$/);
   await expect(page.getByTestId('opponent-select')).toHaveValue('alder-vale-v1');
@@ -173,4 +177,27 @@ test('the homepage introduces Baseem and offers separate links for hiring and pr
   await expect(about.getByText(/open to software engineering roles/)).toBeVisible();
   await expect(about.getByRole('link', { name: 'Connect with Baseem on LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/bmissaghi/');
   await expect(about.getByRole('link', { name: 'Discuss a project with Cyclebyte' })).toHaveAttribute('href', 'https://cyclebyte.dev');
+});
+
+
+test('opens scouting without changing card geometry or showing the retired scouting copy', async ({ page }) => {
+  await page.goto('/opponents');
+  await expect(page.getByText(/leaves fewer blots in contact/)).toHaveCount(0);
+  const cards = page.locator('.mk-directory-card');
+  const geometry = () => cards.evaluateAll(elements => elements.map(el => ({
+    top: el.getBoundingClientRect().top + window.scrollY,
+    left: el.getBoundingClientRect().left + window.scrollX,
+    height: el.getBoundingClientRect().height,
+  })));
+  const trigger = page.getByRole('button', { name: 'Scouting profile for Clove Tarn' });
+  await trigger.scrollIntoViewIfNeeded();
+  const before = await geometry();
+  await trigger.click();
+  const report = page.getByRole('dialog', { name: 'Clove Tarn' });
+  await expect(report).toBeVisible();
+  expect(await geometry()).toEqual(before);
+  await page.keyboard.press('Escape');
+  await expect(report).toBeHidden();
+  await expect(trigger).toBeFocused();
+  expect(await geometry()).toEqual(before);
 });

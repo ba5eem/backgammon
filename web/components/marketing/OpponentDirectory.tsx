@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Portrait } from './Marketing';
 
 type Entry = {
@@ -31,6 +31,16 @@ export function OpponentDirectory({
   const [query, setQuery] = useState('');
   const [tier, setTier] = useState<number>();
   const [limit, setLimit] = useState(pageSize);
+  const [selected, setSelected] = useState<Entry>();
+  const profileDialog = useRef<HTMLDialogElement>(null);
+  const profileTrigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (selected && profileDialog.current && !profileDialog.current.open) {
+      profileDialog.current.showModal();
+    }
+  }, [selected]);
+
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = entries.filter(entry => {
     if (tier !== undefined && entry.tier !== tier) return false;
@@ -101,13 +111,18 @@ export function OpponentDirectory({
               <span>{Math.round(entry.strength * 100)}% strength</span>
             </div>
             <p>{entry.description}</p>
-            <details className="mk-scouting">
-              <summary>Scouting profile</summary>
-              <h3>{entry.scoutingTitle}</h3>
-              <p><strong>How to respond</strong> {entry.counterplay}</p>
-              <p>{entry.bio}</p>
-              <blockquote>{entry.quote}</blockquote>
-            </details>
+            <button
+              type="button"
+              className="mk-scouting-trigger"
+              aria-haspopup="dialog"
+              aria-label={`Scouting profile for ${entry.name}`}
+              onClick={event => {
+                profileTrigger.current = event.currentTarget;
+                setSelected(entry);
+              }}
+            >
+              Scouting profile <span aria-hidden="true">↗</span>
+            </button>
             <Link
               className="mk-text-link"
               href={`/play?opponent=${encodeURIComponent(entry.id)}`}
@@ -119,6 +134,44 @@ export function OpponentDirectory({
           </article>
         ))}
       </div>
+      <dialog
+        className="mk-scouting-dialog"
+        ref={profileDialog}
+        aria-labelledby="scouting-dialog-title"
+        onClose={() => {
+          setSelected(undefined);
+          profileTrigger.current?.focus({ preventScroll: true });
+        }}
+      >
+        {selected && (
+          <>
+            <div className="mk-scouting-header">
+              <Portrait id={selected.id} size={64} />
+              <div>
+                <p>{selected.title}</p>
+                <h2 id="scouting-dialog-title">{selected.name}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => profileDialog.current?.close()}
+                aria-label="Close scouting profile"
+              >
+                Close
+              </button>
+            </div>
+            <div className="mk-scouting-body">
+              <h3>{selected.scoutingTitle}</h3>
+              <p>{selected.description}</p>
+              <h3>How to respond</h3>
+              <p>{selected.counterplay}</p>
+              <div className="mk-scouting-story">
+                <p>{selected.bio}</p>
+                <blockquote>{selected.quote}</blockquote>
+              </div>
+            </div>
+          </>
+        )}
+      </dialog>
       {matches.length === 0 && (
         <p className="mk-no-results">
           Try another name, style or difficulty tier.
