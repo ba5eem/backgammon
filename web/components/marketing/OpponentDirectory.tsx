@@ -12,6 +12,8 @@ type Entry = {
   strength: number;
   species?: string;
   description: string;
+  scoutingTitle: string;
+  counterplay: string;
   title: string;
   bio: string;
   quote: string;
@@ -32,7 +34,7 @@ export function OpponentDirectory({
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = entries.filter(entry => {
     if (tier !== undefined && entry.tier !== tier) return false;
-    const searchable = `${entry.name} ${entry.description} ${entry.title} ${entry.species ?? ''} ${
+    const searchable = `${entry.name} ${entry.description} ${entry.scoutingTitle} ${entry.title} ${entry.species ?? ''} ${
       tiers[entry.tier]
     }`.toLowerCase();
     return terms.every(term => searchable.includes(term));
@@ -101,6 +103,8 @@ export function OpponentDirectory({
             <p>{entry.description}</p>
             <details className="mk-scouting">
               <summary>Scouting profile</summary>
+              <h3>{entry.scoutingTitle}</h3>
+              <p><strong>How to respond</strong> {entry.counterplay}</p>
               <p>{entry.bio}</p>
               <blockquote>{entry.quote}</blockquote>
             </details>

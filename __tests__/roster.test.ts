@@ -66,3 +66,28 @@ test('gives every fictional opponent their own title, biography and spoken line'
     expect(new Set(values).size).toBe(100);
   }
 });
+
+test('gives each opponent a plain-language scouting title, tendency and counterplay tip', () => {
+  expect(new Set(roster.map(({ description }) => description)).size).toBe(100);
+  for (const field of ['title', 'counterplay'] as const) {
+    const texts = roster.map(opponent => opponent.scouting?.[field]);
+    expect(texts.every(text => Boolean(text?.trim()))).toBe(true);
+    expect(new Set(texts).size).toBe(100);
+  }
+
+  const anchors = getRosterOpponent('sedge-shore-v1')!.scouting;
+  expect(anchors.traits).toContain('anchors');
+  expect(getRosterOpponent('amber-wick-v1')!.scouting.traits).toContain('home');
+  expect(getRosterOpponent('ridge-cormorant-v1')!.scouting.traits).toContain(
+    'escape',
+  );
+  expect(getRosterOpponent('flint-v1')!.scouting.traits).toContain('hitting');
+  expect(
+    roster.every(
+      ({ description }) =>
+        !/fewer blots in contact|preserves more deep anchors/i.test(
+          description,
+        ),
+    ),
+  ).toBe(true);
+});

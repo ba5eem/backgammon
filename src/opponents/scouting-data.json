@@ -1,0 +1,883 @@
+{
+  "alder-vale-v1": {
+    "title": "Close the harbor",
+    "summary": "Look for Alder to use a quiet roll to close another landing spot on their side.",
+    "counterplay": "Bring your farthest checkers out before the route back narrows.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "atlas-wren-v1": {
+    "title": "Keep a way back",
+    "summary": "Atlas likes a safe pair far across the board while the rest of the checkers come up.",
+    "counterplay": "Build pressure in front of that pair instead of assuming Atlas will move it early.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "bronze-quill-v1": {
+    "title": "Finish the pair",
+    "summary": "Bronze likes using a spare die to complete a pair near the finish line.",
+    "counterplay": "Notice the lone checkers on that side while they can still be hit.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "clove-tarn-v1": {
+    "title": "Hold a backup landing",
+    "summary": "Clove tends to keep a paired landing spot deep on your side as insurance.",
+    "counterplay": "Keep a second route available for your own back checkers before building elsewhere.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "cove-reed-v1": {
+    "title": "Leave a landing open",
+    "summary": "A settled pair on your side gives Cove a place to work from while the forward checkers stay covered.",
+    "counterplay": "Try closing one of Cove’s exit points before spending a turn on a far-away builder.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "dune-sorrel-v1": {
+    "title": "Skip the messy hit",
+    "summary": "Dune often passes on a hit if the quieter turn leaves fewer exposed pieces.",
+    "counterplay": "Look for a chance to bring a back checker out while Dune is still choosing the low-risk route.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "ferro-beck-v1": {
+    "title": "Plug the right gap",
+    "summary": "Ferro tends to improve the inner board by pairing checkers where a returning checker could land.",
+    "counterplay": "Before offering a loose checker, count whether you could get back in after a hit.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "floe-crest-v1": {
+    "title": "Pass on the risky hit",
+    "summary": "Floe often skips a hit when they can protect their own pieces with the same roll.",
+    "counterplay": "If you have a checker to spare, use a safe die to cover your exposed one before taking a second risk.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "glass-orris-v1": {
+    "title": "Preserve the safe ledge",
+    "summary": "Glass tends to keep a paired spot in your half while avoiding loose pieces that would invite retaliation.",
+    "counterplay": "Cover open landing spots in front of Glass rather than trying to hit checkers that are already paired.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "grove-lark-v1": {
+    "title": "Choose safety over a chase",
+    "summary": "Grove frequently values fewer exposed pieces over another hit exchange.",
+    "counterplay": "Finish moving an isolated checker before asking Grove to deal with a second target.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "ibis-grain-v1": {
+    "title": "Keep a landing on the return trip",
+    "summary": "Ibis tends to move the forward checkers without giving up a protected spot on your side.",
+    "counterplay": "Check that your builders can move together before sending the last one past Ibis’s foothold.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "jade-way-v1": {
+    "title": "Leave the chase unfinished",
+    "summary": "Jade often favours a settled position over taking a shot that would leave their own pieces loose.",
+    "counterplay": "Turn a spared loose checker into a pair when you can instead of spending the roll on a distant stack.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "ledge-starling-v1": {
+    "title": "Keep a place to perch",
+    "summary": "Ledge tends to maintain a protected landing spot far from the finish line.",
+    "counterplay": "Keep at least one blocking point in front of Ledge if your own rear checkers can still move safely.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "marsh-morrow-v1": {
+    "title": "File the early departure",
+    "summary": "Marsh likes to move rear checkers forward when the turn doesn’t leave an easy return hit.",
+    "counterplay": "Check whether a small blocking move can close Marsh’s preferred landing point this turn.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "nettle-span-v1": {
+    "title": "Trust the secured side",
+    "summary": "Nettle likes to hang on to a secure position behind your front line.",
+    "counterplay": "When you get a spare die, see if putting it on a blocking point limits Nettle’s next useful roll.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "onyx-gale-v1": {
+    "title": "Cross at the first safe moment",
+    "summary": "Onyx looks for a protected way to bring a rear checker forward.",
+    "counterplay": "Block the obvious landing on your front side if Onyx could reach it with either die.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "pine-kepler-v1": {
+    "title": "Don’t uproot the pair",
+    "summary": "Pine usually has time for a quieter move elsewhere if it keeps a safe pair on your side.",
+    "counterplay": "Create a better exit for your own rear checkers before spending rolls breaking up a useful point.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "ridge-cormorant-v1": {
+    "title": "Run while the lane is clear",
+    "summary": "Ridge looks for a clean route out for far-back checkers instead of leaving them trapped.",
+    "counterplay": "Close a safe landing spot in Ridge’s path before the dice offer a clean escape.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "sedge-shore-v1": {
+    "title": "Keep a fallback point",
+    "summary": "Sedge likes having two checkers paired deep on your side while the front checkers move home safely.",
+    "counterplay": "As you pass that pair, keep your nearby checkers together until they’re beyond its reach.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "amber-wick-v1": {
+    "title": "Seal the small gaps",
+    "summary": "Amber's quiet turns can finish a pair near their finish line, making it harder for you to return after a hit.",
+    "counterplay": "Avoid trading hits after Amber has closed several of those landing spots.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "bay-oriel-v1": {
+    "title": "Stay under cover",
+    "summary": "Bay gives you few easy targets: look for turns that clear exposed singles while keeping a safe foothold on your side.",
+    "counterplay": "Build a point in front of Bay’s foothold instead of waiting for an easy hit.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "canvas-pike-v1": {
+    "title": "Fill the missing point",
+    "summary": "Canvas tends to close another space in the inner board when a roll offers a clean pairing move.",
+    "counterplay": "Give yourself a second safe landing spot before committing to a run through the middle.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "cobalt-linn-v1": {
+    "title": "Protect the far pair",
+    "summary": "Cobalt gives a deep pair room to sit while moving the rest of the checkers in relative safety.",
+    "counterplay": "Use a high roll to build a blocking point rather than sending both dice to the same stack.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "crag-flintwood-v1": {
+    "title": "Stack where it matters",
+    "summary": "Crag favors making two checkers work together near the finish line.",
+    "counterplay": "Keep the scattered rear checkers moving before Crag turns those pairs into a more restrictive board.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "echo-strand-v1": {
+    "title": "Stay on your side a little longer",
+    "summary": "Echo likes keeping a safe landing on your half even while the rest of the checkers advance.",
+    "counterplay": "Try to avoid putting a lone checker where Echo can hit it without moving off that pair.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "field-roan-v1": {
+    "title": "Bring the finish into view",
+    "summary": "Field’s safer turns often add a new closed spot near the finish instead of leaving a loose checker there.",
+    "counterplay": "If Field has only one or two closed points, use the breathing room to move a trapped checker.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "forge-pipit-v1": {
+    "title": "Keep a place behind you",
+    "summary": "Forge tends to leave a secure pair deep on your side rather than emptying that part of the board early.",
+    "counterplay": "If Forge is still behind you, clear the nearby single checkers before stacking another point at home.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "glen-teal-v1": {
+    "title": "Keep the far bank",
+    "summary": "Glen can make a sound turn up front without giving up the pair sitting far behind.",
+    "counterplay": "If you control a point just ahead of Glen’s pair, check whether you can keep it for one more roll.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "hearth-bunting-v1": {
+    "title": "Keep a back room",
+    "summary": "Hearth likes having a place two of their checkers can share far from home.",
+    "counterplay": "Keep an extra checker available to cover loose pieces as you move around that safe pair.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "indigo-loom-v1": {
+    "title": "Hold a thread at the back",
+    "summary": "Indigo likes a secure rear position while bringing other pieces together.",
+    "counterplay": "If you can block Indigo’s next comfortable landing point, compare it with making another safe pair at home.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "kite-ripple-v1": {
+    "title": "Keep the line tethered",
+    "summary": "Kite tends to keep a secure pair on your side while looking for safer turns elsewhere.",
+    "counterplay": "If you can pass that pair without leaving a single behind, take another look at the long move.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "linen-bell-v1": {
+    "title": "Fold the front, keep the back",
+    "summary": "Linen likes to cover loose pieces while keeping a secure pair on your side.",
+    "counterplay": "If Linen’s pair blocks your best route, try a different safe route before clearing the points around it.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "mirth-low-v1": {
+    "title": "Keep a place out of traffic",
+    "summary": "Mirth tends to hold a safe place in your half while keeping other checkers out of trouble.",
+    "counterplay": "Resist pushing every spare forward if one could still cover a loose checker near Mirth.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "nimbus-lake-v1": {
+    "title": "Keep a dry landing",
+    "summary": "Nimbus tends to protect a foothold in your half while using other moves to avoid exposure.",
+    "counterplay": "Before you open a point, check whether the next roll would let Nimbus step onto it and move again.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "opal-scout-v1": {
+    "title": "Keep the return route marked",
+    "summary": "Opal tends to hold a secure point on your side when other moves can preserve it.",
+    "counterplay": "Use small rolls to put pressure just beyond that point while keeping a safe route for your own rear checkers.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "plume-flintwood-v1": {
+    "title": "Keep a second perch",
+    "summary": "Plume tends to keep one paired landing far back while covering pieces that have already moved ahead.",
+    "counterplay": "Look for the point Plume will need next and decide whether making it now slows down both rear checkers.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "rime-nook-v1": {
+    "title": "Bank a safe position",
+    "summary": "Rime likes to keep a pair deep in your half rather than spend it for a small gain forward.",
+    "counterplay": "If you roll small, see whether building just ahead of Rime is worth more than moving a checker already in the clear.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "shell-ash-v1": {
+    "title": "Stay tucked into your half",
+    "summary": "Shell often keeps a defended rear spot while tucking away loose checkers elsewhere.",
+    "counterplay": "Bring a spare checker down to cover your own weak spot before opening a route that Shell can use.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "anvil-finch-v1": {
+    "title": "Two to a point",
+    "summary": "Anvil likes turns that turn loose checkers into a pair on a useful landing spot.",
+    "counterplay": "Try to establish a safe landing spot in Anvil's half before those pairs build up.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "birch-sol-v1": {
+    "title": "Keep the far post",
+    "summary": "Birch can move the front checkers without giving up a pair deep in your half.",
+    "counterplay": "If you’re ahead in the race, bring your checkers around without leaving a target behind Birch.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "cedar-glint-v1": {
+    "title": "Use the spare die to build",
+    "summary": "Cedar can improve the home board while taking exposed checkers out of danger.",
+    "counterplay": "Before making a speculative hit, see how many of Cedar’s entry points your checker could use if hit back.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "comet-ford-v1": {
+    "title": "Keep a seat across the table",
+    "summary": "Comet often has a safe place in your half even when the rest of the board looks ready for a race.",
+    "counterplay": "Count the checkers still behind that spot before starting to play as if nobody can be hit.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "dart-foxglove-v1": {
+    "title": "Make a point of it",
+    "summary": "Dart tends to turn loose checkers near the finish into landing spots you can’t use.",
+    "counterplay": "If an early roll lets you secure a point on Dart’s side, compare it with a short-term race gain.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "elm-junco-v1": {
+    "title": "Hold the back door",
+    "summary": "Elm tends to keep a safe rear pair rather than clearing their last secure spot in your half.",
+    "counterplay": "When moving a point, check whether the new layout gives Elm an easier escape roll.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "firth-nacre-v1": {
+    "title": "Layer the inner board",
+    "summary": "Firth tends to add pairs near home while keeping the rest of the position less exposed.",
+    "counterplay": "Build a safe pair in Firth’s home area before the spaces between those pairs start to disappear.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "flint-v1": {
+    "title": "Leave a target at your peril",
+    "summary": "Flint looks for a single opposing checker to hit and send to the bar.",
+    "counterplay": "Before confirming, count how many rolls let Flint reach each checker you left alone.",
+    "traits": [
+      "hitting"
+    ]
+  },
+  "frost-gorse-v1": {
+    "title": "Hold through the traffic",
+    "summary": "Frost often keeps a safe far-side position until a better way forward opens.",
+    "counterplay": "Look for a way to block the next safe landing without breaking your own important pair.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "glow-rind-v1": {
+    "title": "Get clear while it’s safe",
+    "summary": "Glow looks for a way to bring rear checkers out without leaving a good hit behind.",
+    "counterplay": "Choose which exit to block before you spend both dice moving your own checkers out of reach.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "helix-wold-v1": {
+    "title": "Solve the far end first",
+    "summary": "If there’s a safe way out for a rear checker, Helix tends to notice it.",
+    "counterplay": "Protect the exit just in front of Helix’s back checkers rather than adding another point far away.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "iris-flintwood-v1": {
+    "title": "Move through the first clear gap",
+    "summary": "Iris tends to push a rear checker forward when the turn can end without an easy shot.",
+    "counterplay": "Fill the gap your opponent can reach with one die, even if a flashier move is available.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "keel-v1": {
+    "title": "Set an anchor on your side",
+    "summary": "Keel likes keeping two checkers on the same spot deep in your home board. You can’t hit that pair.",
+    "counterplay": "Plan how your last checkers will pass Keel before you start clearing the points beside it.",
+    "traits": [
+      "anchors"
+    ]
+  },
+  "knoll-brass-v1": {
+    "title": "Hold the other side of the hill",
+    "summary": "Knoll often keeps a safe position deep in your half after the front of the board has opened.",
+    "counterplay": "Move loose checkers beyond Knoll’s reach before pulling checkers down to build your finish.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "lumen-crick-v1": {
+    "title": "Send the farthest checker first",
+    "summary": "Lumen tends to start freeing rear checkers when a clean forward move presents itself.",
+    "counterplay": "Watch which rear checker can jump to the middle on a high roll and block that landing if you can.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "mica-v1": {
+    "title": "Put loose checkers under cover",
+    "summary": "Mica looks for moves that end with fewer single checkers where you could hit them.",
+    "counterplay": "Improve your own blocking points instead of spending every roll hunting for a shot.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "mist-robin-v1": {
+    "title": "Find the clear flight path",
+    "summary": "Mist tends to take the safe forward route for a stranded checker when the board offers one.",
+    "counterplay": "Follow the possible destinations for both dice before deciding which point to block.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "mortar-v1": {
+    "title": "Make the inner board hard to enter",
+    "summary": "Mortar favors making pairs near the finish, closing spaces you could use to return after being hit.",
+    "counterplay": "Avoid an exchange of hits when Mortar has several landing spots closed and you have few.",
+    "traits": [
+      "home"
+    ]
+  },
+  "north-vellum-v1": {
+    "title": "Move the rear line forward",
+    "summary": "North often uses a clean roll to bring back pieces nearer the middle.",
+    "counterplay": "Check whether your low die can close an exit before spending your high die on a checker that is already safe.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "orchard-plume-v1": {
+    "title": "Catch the open lane",
+    "summary": "Orchard often makes progress with a back checker instead of leaving it to run later.",
+    "counterplay": "Try closing a point on the most direct route rather than building where the escape roll can simply jump over you.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "quartz-furze-v1": {
+    "title": "Escape in one clean turn",
+    "summary": "Quartz looks for safe chances to bring distant checkers forward instead of carrying them into the race.",
+    "counterplay": "With doubles, check whether you can build two points along the route Quartz still needs.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "river-yarrow-v1": {
+    "title": "Follow the unobstructed channel",
+    "summary": "River tends to move a rear checker toward home when it can clear the traffic safely.",
+    "counterplay": "A two-checker stop at the right distance may be worth more than a short move by a checker already home.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "slate-bloom-v1": {
+    "title": "Free the distant checker",
+    "summary": "Slate tends to promote a far-back checker when the route avoids an immediate hit.",
+    "counterplay": "Try making a point in the middle of Slate’s route, where it can stop both a short hop and a longer sequence.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "swift-v1": {
+    "title": "Get out of the back first",
+    "summary": "Swift likes to bring rear checkers forward while there is still a clear way out.",
+    "counterplay": "Build a block while Swift still has checkers behind it.",
+    "traits": [
+      "escape"
+    ]
+  },
+  "ash-brindle-v1": {
+    "title": "Build before the chase",
+    "summary": "Ash favors securing space near the finish line even when there is action elsewhere.",
+    "counterplay": "Watch the number of open entry spots before choosing a risky hit exchange.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "bramble-firth-v1": {
+    "title": "Set a place to return",
+    "summary": "Bramble tends to keep a far-side safe spot while covering loose checkers elsewhere.",
+    "counterplay": "Try to hold a useful point in front of Bramble so the next escape needs a bigger roll.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "chalk-rue-v1": {
+    "title": "Keep the finish tidy",
+    "summary": "Chalk favors adding closed spots near the finish, with fewer single checkers for you to chase.",
+    "counterplay": "Bring your rear pair forward while you can still move it together.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "copper-thorne-v1": {
+    "title": "Hold the far corner",
+    "summary": "Copper tends to preserve a pair deep in your half while avoiding unnecessary targets elsewhere.",
+    "counterplay": "Use safe moves to clear the checkers Copper’s pair could threaten later.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "dew-kestrel-v1": {
+    "title": "Keep the foothold dry",
+    "summary": "Dew can keep a protected position behind your front line while sending the other checkers home.",
+    "counterplay": "Use a spare die to move a lone checker beyond Dew’s range before making a bigger play.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "ember-rook-v1": {
+    "title": "Leave a guard behind",
+    "summary": "Ember often keeps two checkers deep on your side while moving the others toward the finish.",
+    "counterplay": "Look for a way to shift your vulnerable checker and make a blocking pair in the same turn.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "flare-dell-v1": {
+    "title": "Leave a guard at the far end",
+    "summary": "Flare likes a deep pair that can stay put while the front checkers move under cover.",
+    "counterplay": "Don’t give that pair a lone checker to chase as you start clearing your own side.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "garnet-kite-v1": {
+    "title": "Keep the line attached",
+    "summary": "Garnet values a secure point on your side even while the forward checkers take safer routes.",
+    "counterplay": "Use a gap to move your own rear checkers while Garnet’s pair is still busy holding its ground.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "grain-arbor-v1": {
+    "title": "Keep the roots down",
+    "summary": "Grain tends to preserve a settled rear pair even while the checkers closer to home improve.",
+    "counterplay": "Use a spare checker to build a new stop in front of that pair, where it can constrain two checkers at once.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "hemlock-spring-v1": {
+    "title": "Let the far pair wait",
+    "summary": "Hemlock can stay rooted in your half while moving other checkers into safer positions.",
+    "counterplay": "As you move the front checkers home, avoid opening both lanes through your outer board at once.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "islet-tern-v1": {
+    "title": "Keep an island in your half",
+    "summary": "Islet’s rear pair tends to stay together even as the rest of the checkers come home.",
+    "counterplay": "Advance your own rear checkers before giving Islet a reason to break that pair and chase.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "lace-fernwood-v1": {
+    "title": "Keep the rear pattern intact",
+    "summary": "Lace can preserve a deep pair while settling nearby loose checkers.",
+    "counterplay": "Make your route home in steps, with two checkers sharing the stopping places that matter.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "lunar-clay-v1": {
+    "title": "Keep the pair in its mold",
+    "summary": "Lunar likes building around a set rear pair, leaving it intact while other checkers move.",
+    "counterplay": "Set up your own safe landing in front of Lunar’s pair so you can bring pieces through without leaving a shot.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "moth-pumice-v1": {
+    "title": "Keep the far lantern lit",
+    "summary": "Moth tends to keep a protected pair on the far side even when the safer play up front is available.",
+    "counterplay": "Before racing, see which of your loose checkers is still in reach of Moth’s far pair.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "oak-pebble-v1": {
+    "title": "Keep a solid backstop",
+    "summary": "Oak tends to leave a two-checker safe spot in your half when an alternative would break it up.",
+    "counterplay": "Let Oak spend a roll moving around the foothold while you advance a checker that can clear it without a shot.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "parch-moss-v1": {
+    "title": "Protect the far shelter",
+    "summary": "Parch tends to keep a pair far back until there’s a reason to move it.",
+    "counterplay": "Once you are ahead, look for safe ways to clear nearby singles without exposing a checker behind Parch.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "quill-shale-v1": {
+    "title": "Leave the far claim in place",
+    "summary": "Quill tends to protect a foothold behind your front checkers while making safer progress elsewhere.",
+    "counterplay": "Before breaking a point near Quill’s pair, check whether it leaves a checker open to a hit.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "rose-cinder-v1": {
+    "title": "Keep a safe place behind the line",
+    "summary": "Rose often preserves a deep pair while reducing the number of targets you can hit elsewhere.",
+    "counterplay": "Look for a move that gives your remaining rear checker a second route around Rose’s position.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "spruce-dapple-v1": {
+    "title": "Keep a pair in reserve",
+    "summary": "Spruce tends to hold a safe rear pair while bringing the rest of the position under control.",
+    "counterplay": "Before bearing in your last stragglers, count the rolls that would let Spruce reach any checker you leave alone.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "aster-moss-v1": {
+    "title": "Take the quiet turn",
+    "summary": "Aster often passes up an exposed checker to tuck their own checkers away.",
+    "counterplay": "Use the turns Aster spends tidying up to bring an isolated rear checker forward.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "briar-knot-v1": {
+    "title": "Untie the back checkers",
+    "summary": "Briar looks for safe forward moves before the rear checkers get stranded.",
+    "counterplay": "Decide whether blocking the route is worth more than advancing a checker that is already clear.",
+    "traits": [
+      "safer",
+      "escape"
+    ]
+  },
+  "cinder-fell-v1": {
+    "title": "Don’t take the bait",
+    "summary": "Cinder may leave your single checker alone when taking it would disrupt a safer turn.",
+    "counterplay": "Take that chance to repair your weakest point rather than relying on another pass.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "coral-aven-v1": {
+    "title": "Guard the loose ends",
+    "summary": "Coral tends to cover their own loose checkers instead of taking every chance to hit.",
+    "counterplay": "When a safe leap appears, decide whether moving past Coral is better than making another small point.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "drift-loam-v1": {
+    "title": "Keep the pieces together",
+    "summary": "Drift often chooses a covered finish to the turn over the chance to send you to the bar.",
+    "counterplay": "Use a safe roll to improve your own board so Drift has less room on later turns.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "fern-plover-v1": {
+    "title": "Fly past the easy hit",
+    "summary": "Fern often bypasses a target when the rest of the turn looks safer another way.",
+    "counterplay": "If Fern passes up the hit, use your next roll to regain a useful point rather than leaving the same checker exposed.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "flax-fen-v1": {
+    "title": "Choose the tidy route",
+    "summary": "Flax can leave a hit on the table in exchange for a less exposed position.",
+    "counterplay": "Watch for the turn Flax spends pairing checkers and use it to secure a landing point of your own.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "gilt-run-v1": {
+    "title": "Decline the small invitation",
+    "summary": "Gilt doesn’t need to hit every exposed checker to make progress on a turn.",
+    "counterplay": "Keep playing for board position even when Gilt lets a target go unhit.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "granite-skiff-v1": {
+    "title": "Keep the deck clear",
+    "summary": "Granite often plays a safer turn even when there is a checker available to hit.",
+    "counterplay": "Take a free chance to clear a single checker beside Granite’s home board rather than assuming the next roll will be as forgiving.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "hollow-peak-v1": {
+    "title": "Leave the deep pair intact",
+    "summary": "Hollow often preserves a pair deep in your half where you cannot hit either checker.",
+    "counterplay": "When ahead, keep your lead by clearing your own loose checkers past that pair.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "ivory-dusk-v1": {
+    "title": "Let a hit go by",
+    "summary": "Ivory can leave an available target on the board to keep their own pieces covered.",
+    "counterplay": "If an exposed checker goes untouched, move one of your spares into a position that can cover it next time.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "lake-hush-v1": {
+    "title": "Wait in a protected corner",
+    "summary": "Lake is comfortable leaving a rear pair in your half while playing more quietly elsewhere.",
+    "counterplay": "Compare a move that forces Lake to split that pair with one that merely adds to your pip lead.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "maple-dent-v1": {
+    "title": "File off the risk",
+    "summary": "Maple can pass on a hit rather than finish with a new loose checker.",
+    "counterplay": "Use the extra turn to position one checker where it can cover a second one on your next roll.",
+    "traits": [
+      "safer"
+    ]
+  },
+  "myrtle-wharf-v1": {
+    "title": "Keep one berth far from home",
+    "summary": "Myrtle often has a settled pair in your half while bringing the rest of the checkers inward.",
+    "counterplay": "Keep your front checkers in pairs as you pass, particularly if you still have a checker behind Myrtle.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "ocher-jet-v1": {
+    "title": "Close the last landing spots",
+    "summary": "Ocher often improves the board near home a pair at a time.",
+    "counterplay": "If you haven't escaped yet, prioritize a landing spot in the outer board before still more of Ocher’s home board closes.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "pewter-drift-v1": {
+    "title": "Keep the boat tied up",
+    "summary": "Pewter often leaves a secure pair deep in your half while steering other checkers clear of hits.",
+    "counterplay": "Protect the first point beyond Pewter’s pair rather than concentrating all your blocking pieces nearer home.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "reef-linden-v1": {
+    "title": "Build the inner reef",
+    "summary": "Reef favors a stronger home board, pairing checkers on spots you might need after a hit.",
+    "counterplay": "If Reef gains another closed point, reconsider risky plays that rely on getting back on the board quickly.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  },
+  "sable-kite-v1": {
+    "title": "Keep the rear line secure",
+    "summary": "Sable likes a protected position in your half even when it slows the last checkers down.",
+    "counterplay": "If the race favors you, steer your remaining singles out of range so Sable has fewer chances to catch up through a hit.",
+    "traits": [
+      "safer",
+      "anchors"
+    ]
+  },
+  "willow-rail-v1": {
+    "title": "Set the home points in order",
+    "summary": "Willow tends to close more landing spots near home while keeping fewer checkers exposed.",
+    "counterplay": "Check which of your remaining rear checkers would be hardest to recover if Willow hits it, and move that one first.",
+    "traits": [
+      "safer",
+      "home"
+    ]
+  }
+}

@@ -54,6 +54,8 @@ test('finds a fictional opponent and opens the right match setup', async ({ page
   const opponent = page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Alder Vale' }) });
   await opponent.getByText('Scouting profile', { exact: true }).click();
   await expect(opponent.locator('blockquote')).toBeVisible();
+  await expect(opponent.getByRole('heading', { name: 'Close the harbor' })).toBeVisible();
+  await expect(opponent.getByText(/Bring your farthest checkers out/)).toBeVisible();
   await opponent.getByRole('link', { name: 'Challenge Alder Vale' }).click();
   await expect(page).toHaveURL(/\/play\?opponent=alder-vale-v1$/);
   await expect(page.getByTestId('opponent-select')).toHaveValue('alder-vale-v1');

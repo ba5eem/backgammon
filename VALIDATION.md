@@ -103,3 +103,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - Settings → About and privacy introduces Baseem and opens his LinkedIn and Cyclebyte links. All 165 native tests, native type checking, and scoped lint passed.
 - The homepage developer section and footer shortcut passed browser checks at phone and desktop widths, including both link destinations and an automated accessibility scan. The web production build, lint, and seven web unit and integration tests passed.
+
+## Individual opponent scouting
+
+- Verified 100 unique scouting titles, tendency descriptions, and counterplay tips. Tags preserve the existing measured scouting categories. These editorial reports leave policy coefficients, ratings, and saved opponent IDs intact. Some opponents share tendencies, and their copy makes no claim that every policy is recognizably different in live play.
+- All 166 native tests, native type checking, and scoped lint passed. The isolated web production build, lint, and seven web tests passed. From the built directory, headless Chromium found and opened Amber Wick, Sedge Shore, Bay Oriel, and Ridge Cormorant at mobile width and verified their separate reports and tips.

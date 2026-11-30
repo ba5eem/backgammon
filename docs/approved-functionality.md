@@ -39,3 +39,5 @@ If a requested change would conflict with an entry, describe the conflict and ob
 - The fictional roster includes 50 women and 50 men, balanced across skill tiers. Each keeps the existing opponent ID, rating, playing style, and story.
 
 - Each fictional opponent has an original portrait. Species follows the opponent’s rated difficulty band: First Steps humans, Developing amphibians, Club insectoids, Advanced avians, and Expert stone beings. A Practice strength adjustment does not change species. Portraits and saved progress retain the original opponent IDs.
+
+- Each of the 100 opponents has an individually written scouting title, a plain-language move tendency based on the existing calibration, and a practical response. Style filters use stored traits independent of the report’s wording. Reports describe tendencies in positions where the engine has plausible choices.

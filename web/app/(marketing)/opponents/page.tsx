@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function OpponentsPage() {
   const entries = roster.map(
-    ({ id, name, rating, strength, description, profile }) => ({
+    ({ id, name, rating, strength, description, profile, scouting }) => ({
       id,
       name,
       rating,
@@ -24,6 +24,8 @@ export default function OpponentsPage() {
       strength,
       species: strengthBand(strength)?.speciesLabel,
       description,
+      scoutingTitle: scouting.title,
+      counterplay: scouting.counterplay,
       title: profile.title,
       bio: profile.bio,
       quote: profile.quote,

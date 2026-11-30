@@ -2,6 +2,7 @@ import { BuildCredits } from '../../components/marketing/BuildCredits';
 import { OpeningPreview } from '../../components/marketing/OpeningPreview';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { getRosterOpponent } from '@core/opponents/roster';
 import { developerProfile } from '@core/ui/preferences/developerProfile';
 import { appStoreUrl, arkadiumDatasetUrl, siteUrl } from '@/lib/site';
 import { labProfiles } from '@/lib/engine-lab-profiles';
@@ -24,19 +25,16 @@ const preview = [
     id: 'flint-v1',
     name: 'Flint',
     style: 'Takes the shot',
-    description: 'Looks for chances to hit an exposed checker.',
   },
   {
     id: 'mica-v1',
     name: 'Mica',
     style: 'Keeps it covered',
-    description: 'Favors moves that leave fewer blots in contact.',
   },
   {
     id: 'swift-v1',
     name: 'Swift',
     style: 'Makes a run for it',
-    description: 'Looks for chances to bring back checkers forward.',
   },
 ];
 
@@ -169,7 +167,7 @@ export default function LandingPage() {
                 <div>
                   <p className="mk-profile-style">{profile.style}</p>
                   <h3>{profile.name}</h3>
-                  <p>{profile.description}</p>
+                  <p>{getRosterOpponent(profile.id)?.description}</p>
                   <Link
                     href={`/play?opponent=${profile.id}`}
                     prefetch={false}

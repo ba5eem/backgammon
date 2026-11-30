@@ -16,7 +16,11 @@ import {
   type MatchLength,
   type MatchState,
 } from '../../game/match';
-import { type RosterOpponent, roster } from '../../opponents/roster';
+import {
+  type RosterOpponent,
+  type ScoutingTrait,
+  roster,
+} from '../../opponents/roster';
 import {
   strengthBand,
   strengthBands,
@@ -31,12 +35,12 @@ const source = 'https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon';
 const engineSource = 'https://pypi.org/project/bgsage/2.1.20261122/#files';
 
 const stylesOfPlay = [
-  ['Hitting', /hit an exposed/],
-  ['Safer play', /fewer blots/],
-  ['Home board', /points (in the home board|at home)/],
-  ['Escaping', /bring(s)? back checkers forward/],
-  ['Anchors', /anchors/],
-] as const;
+  ['Hitting', 'hitting'],
+  ['Safer play', 'safer'],
+  ['Home board', 'home'],
+  ['Escaping', 'escape'],
+  ['Anchors', 'anchors'],
+] as const satisfies readonly (readonly [string, ScoutingTrait])[];
 
 const results = [
   'All results',
@@ -90,13 +94,13 @@ export function OpponentLibrary({
         (filters.strength === undefined ||
           item.strength === filters.strength) &&
         (!filters.favorites || favorites.has(item.id)) &&
-        (!style || style.test(item.description.toLowerCase())) &&
+        (!style || item.scouting.traits.includes(style)) &&
         (filters.result === undefined ||
           filters.result === 0 ||
           (filters.result === 1 && !record) ||
           (filters.result === 2 && record && !record.wins) ||
           (filters.result === 3 && record && record.wins > 0)) &&
-        `${item.name} ${item.profile.title} ${item.personality} ${item.description}`
+        `${item.name} ${item.profile.title} ${item.personality} ${item.scouting.title} ${item.description}`
           .concat(' ', strengthBand(item.strength)?.speciesLabel ?? '')
           .toLowerCase()
           .includes(query)
@@ -494,7 +498,10 @@ export function OpponentSetup({
           <Text accessibilityRole="header" style={ui.title}>
             Scouting report
           </Text>
+          <Text style={ui.body}>{opponent.scouting.title}</Text>
           <Text style={ui.body}>{opponent.description}</Text>
+          <Text style={ui.tag}>How to respond</Text>
+          <Text style={ui.body}>{opponent.scouting.counterplay}</Text>
         </View>
       )}
       {opponent && (

@@ -150,6 +150,9 @@ test('a new rated challenge uses the opponent’s fixed five-point format', asyn
   await render({ initialPage: 'opponents', onStart });
   await act(async () => control('show-all-opponents').onPress());
   await act(async () => control(`opponent-${opponent.id}`).onPress());
+  const profile = JSON.stringify(view.toJSON());
+  expect(profile).toContain(opponent.scouting.title);
+  expect(profile).toContain(opponent.scouting.counterplay);
   await act(async () => control('start-selected-match').onPress());
   expect(onStart).toHaveBeenCalledWith(
     'career',
