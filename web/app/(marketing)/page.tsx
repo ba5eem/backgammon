@@ -44,49 +44,34 @@ export default function LandingPage() {
     <>
       <section className="mk-hero" aria-labelledby="home-title">
         <div className="mk-wrap mk-hero-copy">
-          <h1 id="home-title">Backgammon for iPhone</h1>
-          <p className="mk-hero-promise"><strong>Completely free.</strong> No ads, in-app purchases, subscriptions, accounts, or tracking.</p>
-          <p>Play offline against 100 fictional opponents with styles fitted from real matches on <a href={arkadiumDatasetUrl}>Hugging Face</a>.</p>
+          <h1 id="home-title">Backgammon</h1>
+          <p className="mk-hero-lead">Play against 100 AI opponents with styles drawn from real matches.</p>
           <div className="mk-actions">
-            <a className="mk-button mk-primary" href={appStoreUrl ?? '#iphone'}>Download on the App Store{!appStoreUrl && <small>Coming soon</small>}</a>
-            <Link className="mk-button mk-play-secondary" href="/play" prefetch={false}>Play in browser</Link>
-          </div>
-          <div className="mk-hero-links">
-            <a href="#fair-play">Fair play and privacy <span aria-hidden="true">↓</span></a>
-            <a href="#engine-lab">Try the Engine Lab <span aria-hidden="true">↓</span></a>
+            <Link className="mk-button mk-primary" href="/play" prefetch={false}>Play in browser</Link>
+            <a className="mk-button mk-play-secondary" href="#engine-lab">Try the Engine Lab</a>
           </div>
         </div>
-        <div className="mk-product-stage">
-          <div className="mk-product-device">
-            <NativeCapture
-              name="matchroom-ivory"
-              alt="Matchroom on iPhone showing a match, two dice, and the move controls"
-              priority
-            />
-          </div>
-        </div>
+        <OpeningPreview />
       </section>
 
       <section className="mk-section mk-fair-play" id="fair-play" aria-labelledby="fair-play-title">
-        <div className="mk-wrap mk-fair-play-grid">
-          <div>
-            <h2 id="fair-play-title">Fair play and privacy</h2>
-            <div className="mk-fair-play-details">
-              <article>
-                <h3>Same dice for both players</h3>
-                <p>You and the AI use the same random dice source. Difficulty changes how the opponent plays its roll. Open Dice Statistics to see how often each face came up, or bring your own physical dice in Practice.</p>
-              </article>
-              <article>
-                <h3>Replay your matches</h3>
-                <p>Step through the rolls, checker moves, and doubling decisions in your saved match history. Pick your opponent and pace, and set the difficulty in Practice.</p>
-              </article>
-              <article>
-                <h3>Your game stays on your device</h3>
-                <p>Saves, ratings, and reviews are stored on your iPhone. You can export or reset your game data in Settings.</p>
-              </article>
-            </div>
+        <div className="mk-wrap">
+          <h2 id="fair-play-title">Fair play and privacy</h2>
+          <p className="mk-fair-play-promise"><strong>Completely free.</strong> No ads, in-app purchases, subscriptions, accounts, or tracking.</p>
+          <div className="mk-fair-play-details">
+            <article>
+              <h3>Same dice for both players</h3>
+              <p>You and the AI use the same random dice source. Difficulty changes how the opponent plays its roll. Open Dice Statistics to see how often each face came up, or bring your own physical dice in Practice.</p>
+            </article>
+            <article>
+              <h3>Replay your matches</h3>
+              <p>Step through the rolls, checker moves, and doubling decisions in your saved match history. Pick your opponent and pace, and set the difficulty in Practice.</p>
+            </article>
+            <article>
+              <h3>Your game stays on your device</h3>
+              <p>Saves, ratings, and reviews are stored locally. You can export or reset your game data in Settings.</p>
+            </article>
           </div>
-          <OpeningPreview />
         </div>
       </section>
 
@@ -95,7 +80,7 @@ export default function LandingPage() {
           <div className="mk-build-grid">
             <div className="mk-build-story">
               <h2 id="home-lab-heading">How I built the opponents</h2>
-              <p>I replayed the match logs to reconstruct each position, then fitted preferences for moves such as hitting an exposed checker or keeping checkers covered. Open Sage scores the legal moves and each profile weighs them differently.</p>
+              <p>I replayed Arkadium’s match logs from <a className="mk-source-link" href={arkadiumDatasetUrl}>Hugging Face</a> to reconstruct each position, then fitted preferences for moves such as hitting an exposed checker or keeping checkers covered. Open Sage scores the legal moves and each profile weighs them differently.</p>
               <p>Pick a position, run the engine in your browser, and see how its top move compares with a fictional opponent’s pick.</p>
               <TextLink href="/engineering">Read the case study</TextLink>
             </div>
@@ -110,9 +95,8 @@ export default function LandingPage() {
           <div className="mk-section-head">
             <div>
               <h2 id="iphone-title">Matchroom for iPhone</h2>
-              {appStoreUrl
-                ? <a className="mk-text-link" href={appStoreUrl}>Download on the App Store</a>
-                : <p className="mk-store-status">App Store listing coming soon.</p>}
+              <a className="mk-text-link" href={appStoreUrl ?? '#app-store-status'}>Download on the App Store</a>
+              {!appStoreUrl && <p className="mk-store-status" id="app-store-status">App Store listing coming soon.</p>}
             </div>
             <p>
               Play a rated match, practice a position, or review your moves after a game.

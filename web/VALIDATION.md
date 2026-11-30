@@ -104,3 +104,9 @@ iPhone Insights opens from Home and Stats. Background reviews populate the analy
 The production build, strict TypeScript, lint and all seven web unit and integration tests passed. Chromium passed eight applicable gameplay checks, including the completed Practice match becoming visible in Insights after a saved review, offline play, and desktop, phone and tablet layout checks. Ten desktop-only scenarios were skipped on narrower profiles as configured.
 
 The completed-match Insights flow also passed in desktop WebKit.
+
+### Board-first homepage and technology credits
+
+The homepage opens with the shared board rendering a legal 3–1 opening, an angled view, pip dice, and one checker animation. Reduced motion shows the final position. Browser play and the Engine Lab are the hero actions. The App Store announcement stays in the iPhone section, and fair play and privacy remain on the homepage. Built with credits the actual web, iPhone, game, and testing stack beside Codex and Superpowers.
+
+The production build, lint, and seven web unit and integration tests passed. The built homepage was checked from disk in Chromium at desktop, phone, and tablet widths, including reduced motion and an automated desktop accessibility scan. No web server was started.

@@ -67,17 +67,20 @@ test('homepage exposes the human data, iPhone availability and a working lab', a
     if (pathname.endsWith('/open-sage.data')) engineAssets.push(pathname);
   });
   await page.goto('/');
-  const hero = page.getByRole('region', { name: 'Backgammon for iPhone' });
-  await expect(hero.getByText(/Completely free/)).toBeVisible();
-  await expect(hero.getByText(/No ads, in-app purchases, subscriptions, accounts, or tracking/)).toBeVisible();
-  await expect(hero.getByRole('img', { name: /Matchroom on iPhone/ })).toBeVisible();
-  await hero.getByRole('link', { name: 'Fair play and privacy' }).click();
+  const hero = page.getByRole('region', { name: 'Backgammon', exact: true });
+  await expect(hero.getByRole('img', { name: /opening 3–1/i })).toBeVisible();
+  await expect(hero.getByRole('link', { name: 'Play in browser' })).toHaveAttribute('href', '/play');
+  await expect(hero.getByRole('link', { name: 'Download on the App Store' })).toHaveCount(0);
+  await hero.getByRole('link', { name: 'Try the Engine Lab' }).click();
+  await expect(page).toHaveURL(/#engine-lab$/);
   const fairPlay = page.getByRole('region', { name: 'Fair play and privacy' });
+  await expect(fairPlay.getByText(/Completely free/)).toBeVisible();
+  await expect(fairPlay.getByText(/No ads, in-app purchases, subscriptions, accounts, or tracking/)).toBeVisible();
   await expect(fairPlay.getByText(/same random dice source/)).toBeVisible();
   await expect(fairPlay.getByRole('heading', { name: 'Replay your matches' })).toBeVisible();
   await expect(fairPlay.getByText(/export or reset/)).toBeVisible();
-  await expect(hero.getByRole('link', { name: 'Hugging Face' })).toBeVisible();
-  await hero.getByRole('link', { name: 'Download on the App Store' }).click();
+  await expect(page.getByRole('link', { name: 'Hugging Face', exact: true }).first()).toBeVisible();
+  await page.getByRole('region', { name: 'Matchroom for iPhone' }).getByRole('link', { name: 'Download on the App Store' }).click();
   await expect(page.getByText('App Store listing coming soon.')).toBeVisible();
   await expect(page.getByRole('group', { name: 'How well do the profiles predict human moves?' })).toBeVisible();
   expect(engineAssets).toEqual([]);
@@ -109,6 +112,8 @@ test('the build story credits the collaboration and links to Baseem’s profiles
   const credits = page.getByRole('region', { name: 'Built with Codex and Superpowers' });
   await expect(credits.getByRole('link', { name: 'OpenAI Codex' })).toHaveAttribute('href', 'https://openai.com/codex/');
   await expect(credits.getByRole('link', { name: 'Superpowers' })).toHaveAttribute('href', 'https://github.com/obra/superpowers');
+  await expect(credits.getByText(/Next.js, React, Tailwind CSS/)).toBeVisible();
+  await expect(credits.getByText(/React Native, Objective-C\+\+ and SQLite/)).toBeVisible();
   const profiles = page.getByRole('navigation', { name: 'Find Baseem online' });
   await expect(profiles.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/ba5eem');
   await expect(profiles.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/bmissaghi/');
@@ -123,7 +128,8 @@ test('the build story credits the collaboration and links to Baseem’s profiles
 test('the opening preview moves one checker and respects reduced motion', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'One motion preference check per browser.');
   await page.goto('/');
-  const board = page.getByRole('img', { name: /opening 3–1/i });
+  const board = page.getByRole('region', { name: 'Backgammon', exact: true })
+    .getByRole('img', { name: /opening 3–1/i });
   await expect(board).toBeVisible();
   await board.scrollIntoViewIfNeeded();
   const checker = board.locator('[data-location="5"] [data-checker="player"]:last-child');

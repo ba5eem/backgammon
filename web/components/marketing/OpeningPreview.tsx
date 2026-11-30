@@ -29,7 +29,11 @@ export function OpeningPreview() {
       <div className="mk-opening-perspective">
         <div className="mk-opening-board" role="img" aria-label="Backgammon board after the opening 3–1 makes the 5-point">
           <div aria-hidden="true">
-            <Board position={makeFive?.board ?? opening} theme="ivory" />
+            <Board position={makeFive?.board ?? opening} theme="ivory" showNumbers={false} />
+            <div className="mk-opening-dice">
+              <span className="mk-opening-die"><i /><i /><i /></span>
+              <span className="mk-opening-die"><i /></span>
+            </div>
           </div>
         </div>
       </div>
