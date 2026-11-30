@@ -83,3 +83,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - All 162 native tests passed, including a check for 16 creatures across four portrait types and all three tiers. Native type checking and scoped ESLint passed. Reviewed a contact sheet of the 16 creature portraits and checked the 100 portraits remain distinct.
 - Web lint, seven unit and integration tests, and the production build passed. The refreshed web thumbnails include the 16 creatures and current human portraits. Physical iPhone rendering remains unverified.
+
+## Full creature roster
+
+- All 100 roster profiles now have original creature illustrations with distinct head and crest combinations. Tested that the drawings have unique geometry without color, checked distinct rendered thumbnails at 32 pixels, and visually inspected a contact sheet of the full roster.
+- All 162 native tests and seven web tests passed, along with both type checks and scoped lint. Regenerated all directory thumbnails from the same art used on iPhone. Physical iPhone rendering remains unverified.

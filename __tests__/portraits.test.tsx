@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { roster } from '../src/opponents/roster';
-import { creatureKind } from '../src/ui/portraits/creaturePortrait';
+import { creatureDesign } from '../src/ui/portraits/creaturePortrait';
 import { OpponentAvatar } from '../src/ui/portraits/OpponentAvatar';
 import { portraitFor, portraitIdentity } from '../src/ui/portraits/portrait';
 
@@ -33,7 +33,7 @@ test('gives each calibrated opponent a distinct portrait without consuming gamep
 test('pins portrait identity by ID and covers the Open Sage fallback', () => {
   // Appearance tuple positions are a versioned format. Reordering the roster
   // or updating opponent ratings must never alter them. The rendered art
-  // includes the balanced roster and original creature variants.
+  // includes the original creature designs for the full roster.
   const ids = ['open-sage', ...roster.map(opponent => opponent.id)].sort();
   const pinned = JSON.stringify(
     ids.map(id => [id, portraitIdentity(id), portraitFor(id)]),
@@ -42,7 +42,7 @@ test('pins portrait identity by ID and covers the Open Sage fallback', () => {
   for (const character of pinned) {
     checksum = (checksum * 31 + character.charCodeAt(0)) % 2147483647;
   }
-  expect(checksum).toBe(383527323);
+  expect(checksum).toBe(1943676804);
   expect(portraitFor(undefined)).toEqual(portraitFor('open-sage'));
   expect(portraitFor('retired-profile')).toEqual(portraitFor('open-sage'));
 });
@@ -84,16 +84,26 @@ test('represents 50 women and 50 men across the fictional roster', () => {
   }
 });
 
-test('uses original alien and creature portraits across the roster and tiers', () => {
-  const creatures = roster.filter(({ id }) => creatureKind(id));
-  expect(creatures).toHaveLength(16);
-  expect(new Set(creatures.map(({ id }) => creatureKind(id)))).toEqual(
-    new Set(['aquatic', 'avian', 'insectoid', 'stone']),
-  );
-  expect(new Set(creatures.map(({ tier }) => tier)).size).toBe(3);
+test('gives all 100 opponents different creature anatomy independently of color', () => {
+  const designs = roster.map(({ id }) => creatureDesign(id));
+  expect(designs.filter(Boolean)).toHaveLength(100);
   expect(
-    creatures.filter(({ profile }) => profile.gender === 'woman'),
-  ).toHaveLength(8);
-  expect(creatureKind('open-sage')).toBeUndefined();
-  expect(creatureKind('constructor')).toBeUndefined();
+    new Set(designs.map(design => design?.slice(0, 2).join('/'))).size,
+  ).toBe(100);
+
+  const visibleShapes = roster.map(({ id }) =>
+    portraitFor(id).shapes.map(({ x, y, width, height, radius, angle }) => [
+      x,
+      y,
+      width,
+      height,
+      radius,
+      angle,
+    ]),
+  );
+  expect(
+    new Set(visibleShapes.map(shapes => JSON.stringify(shapes))).size,
+  ).toBe(100);
+  expect(creatureDesign('open-sage')).toBeUndefined();
+  expect(creatureDesign('constructor')).toBeUndefined();
 });

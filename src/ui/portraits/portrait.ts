@@ -1,5 +1,5 @@
 import personalities from '../../opponents/personality-data.json';
-import { creatureFace, creatureKind } from './creaturePortrait';
+import { creatureDesign, renderCreature } from './creaturePortrait';
 import identitiesV1 from './portrait-identities-v1.json';
 
 type ColourPair = readonly [string, string];
@@ -93,6 +93,9 @@ export type Portrait = {
 };
 
 export function portraitFor(id?: string): Portrait {
+  const creature = creatureDesign(id);
+  if (creature) return renderCreature(creature, portraitIdentity(id));
+
   const [
     backdrop,
     complexion,
@@ -154,12 +157,6 @@ export function portraitFor(id?: string): Portrait {
     layer(33, 88, 34, 21, jacket, 6);
   }
   layer(41, 63, 18, 19, shade, 7);
-
-  const creature = creatureKind(id);
-  if (creature) {
-    shapes.push(...creatureFace(creature, (complexion + backdrop + dye) % 5));
-    return { background, shapes };
-  }
 
   // The back of the cut sits behind ears and face. The fringe is drawn last.
   if (cut === 2 || cut === 7) {

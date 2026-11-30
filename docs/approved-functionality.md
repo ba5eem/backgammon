@@ -38,4 +38,4 @@ If a requested change would conflict with an entry, describe the conflict and ob
 - Returning from a Settings detail page restores the main list’s scroll position. During a player turn, dice show separate available, used, and blocked states using the legal turn, including repeated dice. The match dock reserves fixed space for cube offers and their outcomes. Native AI checker playback shows a visible lift, an individual glide, and a landing for each move.
 - The fictional roster includes 50 women and 50 men, balanced across skill tiers. Each keeps the existing opponent ID, rating, playing style, and story.
 
-- Sixteen existing opponents have original aquatic, avian, insectoid, or stone portraits, spread across all three roster tiers. The shared portrait renderer pins the art to the original opponent IDs so career saves and match history keep the same identities.
+- Each of the 100 fictional opponents has an original creature portrait with a distinct combination of head shape and silhouette details. The shared renderer pins artwork to the original opponent IDs so career saves and match history keep the same identities.
