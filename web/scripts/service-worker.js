@@ -28,7 +28,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (event.request.mode === 'navigate' && url.pathname === '/play') {
+  if (event.request.mode === 'navigate' && (url.pathname === '/play' || url.pathname === '/play/')) {
     event.respondWith((async () => {
       // Keep the shell and its assets on the same release until the next activation.
       const cached = await (await caches.open(cacheName)).match('/play');

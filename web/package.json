@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
     "build": "next build --webpack && node scripts/offline-manifest.mjs",
+    "build:azure": "MATCHROOM_STATIC_EXPORT=1 next build --webpack && node scripts/offline-manifest.mjs --azure",
     "start": "node scripts/start-standalone.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
