@@ -2,6 +2,16 @@
 
 Matchroom is an offline iOS backgammon app. Play standard matches against 100 fictional opponents or the original Open Sage engine. Career, adjustable Practice, tournaments, local multiplayer, history, replay, and estimated match analysis use on-device storage and the bundled engine.
 
+## Screenshots
+
+<p align="center">
+  <a href="web/public/marketing/matchroom-board.webp"><img src="web/public/marketing/matchroom-board-320.webp" alt="An active match on the wood board, with the score, dice, and turn controls visible" width="200"></a>
+  <a href="web/public/marketing/matchroom-career.webp"><img src="web/public/marketing/matchroom-career-320.webp" alt="The Career dashboard showing rating history, win-loss record, and opponents defeated" width="200"></a>
+  <a href="web/public/marketing/matchroom-training.webp"><img src="web/public/marketing/matchroom-training-320.webp" alt="An interactive opening lesson with a suggested move for a 3–1 roll" width="200"></a>
+</p>
+
+[More iOS screenshots](docs/evidence/release/README.md)
+
 ## Project status and roadmap
 
 The full release brief and current evidence are in [Requirements](REQUIREMENTS.md), [Progress](PROGRESS.md), and [Validation](VALIDATION.md).
