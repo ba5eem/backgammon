@@ -319,3 +319,45 @@ test('introduces the developer and opens both hiring links from About', async ()
     ['https://cyclebyte.dev'],
   ]);
 });
+
+test('opens the privacy, support and dataset license links from About', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  open.mockClear();
+  await act(async () => {
+    view = create(<SettingsScreen onBack={() => {}} diagnostic={diagnostic} />);
+  });
+  await tap('About and privacy');
+  await tap('Privacy Policy');
+  await tap('Matchroom Support');
+  await tap('Arkadium dataset license');
+
+  expect(open.mock.calls).toEqual([
+    [expect.stringMatching(/^https:\/\/[^/]+\/privacy$/)],
+    [expect.stringMatching(/^https:\/\/[^/]+\/support$/)],
+    ['https://creativecommons.org/licenses/by/4.0/'],
+  ]);
+});
+
+test('keeps offline privacy text available when the public policy cannot open', async () => {
+  jest.spyOn(Linking, 'openURL').mockRejectedValue(new Error('Offline'));
+  await act(async () => {
+    view = create(<SettingsScreen onBack={() => {}} diagnostic={diagnostic} />);
+  });
+  await tap('About and privacy');
+  await tap('Privacy Policy');
+
+  const content = JSON.stringify(view.toJSON());
+  expect(content).toContain('Could not open the link.');
+  expect(content).toContain('career and match records locally');
+});
+
+test('the default native Support panel exposes no Bitcoin contribution controls', async () => {
+  await act(async () => {
+    view = create(<SettingsScreen onBack={() => {}} diagnostic={diagnostic} />);
+  });
+  await tap('Support development');
+
+  const content = JSON.stringify(view.toJSON());
+  expect(content).not.toContain('Bitcoin');
+  expect(content).not.toContain('Copy Bitcoin address');
+});

@@ -15,9 +15,15 @@ export type ReleaseSupport = {
 // Keep in sync with MARKETING_VERSION and CURRENT_PROJECT_VERSION in Xcode.
 export const releaseVersion = { version: '1.0', build: '1' };
 
+const releaseSite = 'https://matchroom.cyclebyte.dev';
+export const releaseLinks = {
+  privacy: `${releaseSite}/privacy`,
+  support: `${releaseSite}/support`,
+};
+
 export const releaseSupport: ReleaseSupport = {
-  // The public destination is configured. Keep the on-device display off pending storefront review.
-  bitcoin: { enabled: false, ...bitcoinSupport },
+  // Website contributions stay separate from the initial iOS release.
+  bitcoin: { ...bitcoinSupport, enabled: false },
 };
 
 export function appStoreLink(value?: string) {

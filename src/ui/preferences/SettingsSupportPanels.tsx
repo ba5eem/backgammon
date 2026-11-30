@@ -16,6 +16,7 @@ import {
   bitcoinPayment,
   feedbackRecipient,
   mailDraft,
+  releaseLinks,
   releaseVersion,
   type ReleaseSupport,
 } from './supportConfig';
@@ -83,6 +84,8 @@ export function AboutPanel({
         has no account, ads, tracking or analytics. When you share feedback or
         export data, you choose what to share and where to send it.
       </Text>
+      {action('Privacy Policy', () => open(releaseLinks.privacy))}
+      {action('Matchroom Support', () => open(releaseLinks.support))}
       {section('Fair dice')}
       <Text style={text}>
         In automatic play, you and the computer use the same dice source.
@@ -97,12 +100,13 @@ export function AboutPanel({
         match results. Open Sage estimates checker and doubling decisions
         separately.
       </Text>
-      {section('Credits')}
+      {section('Third-party licenses and acknowledgments')}
       <Text style={text}>
         Backgammon’s portraits use original local illustrations. The app uses
         React Native and Hermes under MIT licenses. Fictional styles adapt
-        aggregate gameplay from the Arkadium Backgammon Dataset under CC BY 4.0.
-        Open Sage by Mark Higgins is distributed under MPL 2.0.
+        aggregate choices from the Arkadium Backgammon Dataset by Arkadium Inc.
+        under CC BY 4.0. The published profiles contain fitted behavior
+        parameters. Open Sage by Mark Higgins is distributed under MPL 2.0.
       </Text>
       {action('Open Sage source and notices', () =>
         open('https://pypi.org/project/bgsage/2.1.20261122/#files'),
@@ -110,8 +114,14 @@ export function AboutPanel({
       {action('Arkadium dataset and attribution', () =>
         open('https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon'),
       )}
+      {action('Arkadium dataset license', () =>
+        open('https://creativecommons.org/licenses/by/4.0/'),
+      )}
       {action('React Native license', () =>
         open('https://github.com/facebook/react-native/blob/v0.88.1/LICENSE'),
+      )}
+      {action('Hermes license', () =>
+        open('https://github.com/facebook/hermes/blob/main/LICENSE'),
       )}
       {error && (
         <Text accessibilityRole="alert" style={text}>
