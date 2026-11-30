@@ -24,7 +24,7 @@ Free to play. No ads, in-app purchases, accounts, or tracking. Your matches and 
 
 The app opens to the Matchroom dashboard. Choose any opponent in **Opponents** to start Career play. Use **Practice** to adjust a fictional opponent’s strength or try a short match. Completing a match creates its History entry and queues local decision review. Career and Practice have separate save slots.
 
-Bitcoin support ships disabled. Production changes require the developer's public receiving address, independent QR confirmation and a review of applicable storefront policies. The draft makes no assumption that optional Bitcoin support is eligible. [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+The website’s Support development page shows the developer’s verified public Bitcoin receiving address and a locally generated QR code. The same destination is configured in the native project. Its production display remains disabled pending confirmation of storefront eligibility for this exact optional tipping flow. Contributions grant no app features or advantages. [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
 
 ## Release entry
 

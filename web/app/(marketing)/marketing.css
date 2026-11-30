@@ -1099,3 +1099,38 @@
 @media (max-width: 660px) {
   .mk-tool-credits, .mk-prompt-review { grid-template-columns: 1fr; }
 }
+
+.mk-donation {
+  max-width: 920px;
+  display: grid;
+  gap: clamp(28px, 5vw, 52px);
+}
+.mk-donation h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+.mk-donation p {
+  max-width: 54ch;
+  margin-top: 12px;
+  color: var(--mk-subtext);
+  line-height: 1.55;
+}
+.mk-donation-payment {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 4vw, 36px);
+  border: 1px solid var(--mk-line);
+  padding: clamp(14px, 3vw, 30px);
+  background: #fff;
+}
+.mk-donation-payment img { width: min(100%, 208px); height: auto; }
+.mk-donation-details { min-width: 0; }
+.mk-donation-details h2 { font-size: clamp(1.3rem, 4vw, 1.65rem); }
+.mk-donation-details code {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-block: 14px 18px;
+  user-select: all;
+}
+.mk-donation-status { min-height: 1.55em; }
+@media (max-width: 590px) {
+  .mk-donation-payment { grid-template-columns: 1fr; }
+}

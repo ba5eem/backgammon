@@ -137,3 +137,23 @@ test('the opening preview moves one checker and respects reduced motion', async 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(checker).toHaveCSS('animation-name', 'none');
 });
+
+
+test('the donation page displays and copies the Bitcoin receiving address', async ({ page, browserName }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'One donation check per browser.');
+  const address = 'bc1qaaswjgntre0aersxzmcdfqnspmzhgufwa3f4aa';
+  if (browserName === 'chromium') {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  }
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Support development' }).click();
+  await expect(page).toHaveURL(/\/donate$/);
+  await expect(page.getByRole('heading', { name: 'Support development' })).toBeVisible();
+  await expect(page.getByText(address, { exact: true })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Bitcoin receiving address QR code' })).toBeVisible();
+  if (browserName === 'chromium') {
+    await page.getByRole('button', { name: 'Copy Bitcoin address' }).click();
+    await expect(page.getByRole('status')).toHaveText('Address copied.');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
+  }
+});

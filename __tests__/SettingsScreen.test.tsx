@@ -1,6 +1,13 @@
 import React from 'react';
-import { Linking, NativeModules, Settings, Share } from 'react-native';
+import {
+  Clipboard,
+  Linking,
+  NativeModules,
+  Settings,
+  Share,
+} from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import { releaseSupport } from '../src/ui/preferences/supportConfig';
 import { SettingsScreen } from '../src/ui/preferences/SettingsScreen';
 import { PreferencesProvider } from '../src/ui/preferences/PreferencesProvider';
 
@@ -268,4 +275,29 @@ test('returns from About to the previous settings scroll offset', async () => {
   await tap('About and privacy');
   await tap('Back');
   expect(settingsList().props.contentOffset).toEqual({ x: 0, y: 610 });
+});
+
+test('shows the supplied receiving address and QR when Bitcoin support is enabled', async () => {
+  const copy = jest.spyOn(Clipboard, 'setString').mockImplementation(() => {});
+  await act(async () => {
+    view = create(
+      <SettingsScreen
+        onBack={() => {}}
+        diagnostic={diagnostic}
+        releaseConfig={{
+          bitcoin: { ...releaseSupport.bitcoin, enabled: true },
+        }}
+      />,
+    );
+  });
+  await tap('Support development');
+  expect(
+    view.root.findAllByProps({
+      accessibilityLabel: 'QR code for Bitcoin receiving address',
+    }).length,
+  ).toBeGreaterThan(0);
+  await tap('Copy Bitcoin address');
+  expect(copy).toHaveBeenCalledWith(
+    'bc1qaaswjgntre0aersxzmcdfqnspmzhgufwa3f4aa',
+  );
 });

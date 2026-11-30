@@ -1,3 +1,5 @@
+import bitcoinSupport from './bitcoin-support.json';
+
 export type ReleaseSupport = {
   developer?: string;
   supportEmail?: string;
@@ -14,8 +16,8 @@ export type ReleaseSupport = {
 export const releaseVersion = { version: '1.0', build: '1' };
 
 export const releaseSupport: ReleaseSupport = {
-  // Release-only configuration. Never store credentials or fetch this flag.
-  bitcoin: { enabled: false },
+  // The public destination is configured. Keep the on-device display off pending storefront review.
+  bitcoin: { enabled: false, ...bitcoinSupport },
 };
 
 export function appStoreLink(value?: string) {

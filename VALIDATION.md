@@ -93,3 +93,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - First Steps, Developing, Club, Advanced, and Expert now correspond to humans, amphibians, insectoids, avians, and stone beings respectively. The native roster and web directory display the species. The portrait lookup uses the roster’s rated strength so Practice overrides never affect identity.
 - All 163 native tests and seven web tests passed, along with native and web type checking and lint for the touched code. Regenerated all 100 thumbnails, checked that each is distinct at 32 pixels, and reviewed them by band. Physical iPhone rendering and the updated web UI in a live browser remain unverified.
+
+## Bitcoin support destination
+
+- Verified the supplied mainnet Bech32 address checksum and independently decoded the locally generated PNG using Apple Vision. The decoded Bitcoin URI matched the supplied address exactly.
+- All 164 native tests passed, including copying the configured address when native display is enabled. The production native flag remains off pending confirmation of App Store eligibility. The website build and seven web tests passed. Headless Chrome loaded the compiled donation page from disk at desktop and phone widths and passed QR visibility, clipboard, overflow, and automated accessibility checks.
