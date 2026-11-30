@@ -157,3 +157,13 @@ test('the donation page displays and copies the Bitcoin receiving address', asyn
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
   }
 });
+
+test('the homepage introduces Baseem and offers separate links for hiring and project work', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'One developer profile check per browser.');
+  await page.goto('/');
+  await page.getByRole('link', { name: 'About the developer' }).click();
+  const about = page.getByRole('region', { name: 'About the developer' });
+  await expect(about.getByText(/open to software engineering roles/)).toBeVisible();
+  await expect(about.getByRole('link', { name: 'Connect with Baseem on LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/bmissaghi/');
+  await expect(about.getByRole('link', { name: 'Discuss a project with Cyclebyte' })).toHaveAttribute('href', 'https://cyclebyte.dev');
+});

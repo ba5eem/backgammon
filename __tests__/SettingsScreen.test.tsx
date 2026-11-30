@@ -301,3 +301,21 @@ test('shows the supplied receiving address and QR when Bitcoin support is enable
     'bc1qaaswjgntre0aersxzmcdfqnspmzhgufwa3f4aa',
   );
 });
+
+test('introduces the developer and opens both hiring links from About', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  open.mockClear();
+  await act(async () => {
+    view = create(<SettingsScreen onBack={() => {}} diagnostic={diagnostic} />);
+  });
+  await tap('About and privacy');
+  const content = JSON.stringify(view.toJSON());
+  expect(content).toContain('About the developer');
+  expect(content).toContain('open to software engineering roles');
+  await tap('Connect with Baseem on LinkedIn');
+  await tap('Discuss a project with Cyclebyte');
+  expect(open.mock.calls).toEqual([
+    ['https://www.linkedin.com/in/bmissaghi/'],
+    ['https://cyclebyte.dev'],
+  ]);
+});

@@ -2,6 +2,7 @@ import { BuildCredits } from '../../components/marketing/BuildCredits';
 import { OpeningPreview } from '../../components/marketing/OpeningPreview';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { developerProfile } from '@core/ui/preferences/developerProfile';
 import { appStoreUrl, arkadiumDatasetUrl, siteUrl } from '@/lib/site';
 import { labProfiles } from '@/lib/engine-lab-profiles';
 import { HomeLab } from '../../components/marketing/HomeLab';
@@ -193,6 +194,22 @@ export default function LandingPage() {
           </div>
           <BuildCredits />
           <TextLink href="/engineering#built-with">Read the build retrospective</TextLink>
+        </div>
+      </section>
+
+      <section className="mk-section mk-developer" id="developer" aria-labelledby="developer-title">
+        <div className="mk-wrap mk-section-head">
+          <div>
+            <h2 id="developer-title">About the developer</h2>
+          </div>
+          <div className="mk-developer-details">
+            <p>I’m {developerProfile.name}. I built Backgammon to make solo play feel more like facing different opponents, using real match data to shape how each one plays.</p>
+            <p>I’m open to software engineering roles. If you have an app or website in mind, I can help build it through Cyclebyte.</p>
+            <div className="mk-actions">
+              <a className="mk-button mk-primary" href={developerProfile.linkedin}>Connect with Baseem on LinkedIn</a>
+              <TextLink href={developerProfile.cyclebyte} inverse>Discuss a project with Cyclebyte</TextLink>
+            </div>
+          </div>
         </div>
       </section>
 

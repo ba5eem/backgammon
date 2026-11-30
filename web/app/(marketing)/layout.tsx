@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { developerProfile } from '@core/ui/preferences/developerProfile';
 import { Brand, PlayLink } from '../../components/marketing/Marketing';
 import './marketing.css';
 
@@ -42,14 +43,15 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
             ))}
             <Link prefetch={false} href="/accessibility">Accessibility</Link>
             <Link prefetch={false} href="/donate">Support development</Link>
+            <Link prefetch={false} href="/#developer">About the developer</Link>
           </nav>
         </div>
         <nav className="mk-wrap mk-social" aria-label="Find Baseem online">
           <h2>Find me online</h2>
           <ul>
             <li><a href="https://github.com/ba5eem">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/bmissaghi/">LinkedIn</a></li>
-            <li><a href="https://cyclebyte.dev">Cyclebyte</a></li>
+            <li><a href={developerProfile.linkedin}>LinkedIn</a></li>
+            <li><a href={developerProfile.cyclebyte}>Cyclebyte</a></li>
             <li><a href="https://baseem.dev">Portfolio and résumé <small>Coming soon</small></a></li>
           </ul>
         </nav>

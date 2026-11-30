@@ -9,6 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { developerProfile } from './developerProfile';
 import { usePreferences } from './PreferencesProvider';
 import {
   appStoreLink,
@@ -59,6 +60,18 @@ export function AboutPanel({
         {`Version ${releaseVersion.version} · Build ${releaseVersion.build}`}
       </Text>
       {!!config.developer && <Text style={text}>{config.developer}</Text>}
+      {section('About the developer')}
+      <Text style={text}>
+        I’m {developerProfile.name}, the developer behind Backgammon. I’m open
+        to software engineering roles. If you have a project in mind, get in
+        touch with Cyclebyte.
+      </Text>
+      {action('Connect with Baseem on LinkedIn', () =>
+        open(developerProfile.linkedin),
+      )}
+      {action('Discuss a project with Cyclebyte', () =>
+        open(developerProfile.cyclebyte),
+      )}
       {section('What’s new')}
       <Text style={text}>
         Version 1.0 brings offline Career and Practice, fictional opponents with

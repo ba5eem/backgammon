@@ -1134,3 +1134,10 @@
 @media (max-width: 590px) {
   .mk-donation-payment { grid-template-columns: 1fr; }
 }
+
+.mk-developer { background: #142238; scroll-margin-top: 20px; }
+.mk-developer .mk-section-head { align-items: start; }
+.mk-developer-details { display: grid; gap: 14px; min-width: 0; }
+.mk-developer-details p { color: var(--mk-subtext); line-height: 1.55; }
+.mk-developer-details .mk-actions { gap: 8px 16px; margin-top: 5px; }
+.mk-developer-details .mk-button { white-space: normal; }

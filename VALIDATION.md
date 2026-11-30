@@ -98,3 +98,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - Verified the supplied mainnet Bech32 address checksum and independently decoded the locally generated PNG using Apple Vision. The decoded Bitcoin URI matched the supplied address exactly.
 - All 164 native tests passed, including copying the configured address when native display is enabled. The production native flag remains off pending confirmation of App Store eligibility. The website build and seven web tests passed. Headless Chrome loaded the compiled donation page from disk at desktop and phone widths and passed QR visibility, clipboard, overflow, and automated accessibility checks.
+
+## About the developer
+
+- Settings → About and privacy introduces Baseem and opens his LinkedIn and Cyclebyte links. All 165 native tests, native type checking, and scoped lint passed.
+- The homepage developer section and footer shortcut passed browser checks at phone and desktop widths, including both link destinations and an automated accessibility scan. The web production build, lint, and seven web unit and integration tests passed.
