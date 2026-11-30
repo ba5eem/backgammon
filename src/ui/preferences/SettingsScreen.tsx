@@ -79,6 +79,7 @@ export function SettingsScreen({
   const [page, setPage] = useState<
     'settings' | 'profile' | 'career-data' | 'about' | 'support' | 'feedback'
   >('settings');
+  const settingsOffset = useRef(0);
   const [shareError, setShareError] = useState(false);
   const title = {
     settings: 'Settings',
@@ -211,7 +212,25 @@ export function SettingsScreen({
           {title}
         </Text>
       </View>
-      <ScrollView contentContainerStyle={s.content}>
+      <ScrollView
+        key={page}
+        testID={page === 'settings' ? 'settings-list' : undefined}
+        contentContainerStyle={s.content}
+        contentOffset={
+          page === 'settings' ? { x: 0, y: settingsOffset.current } : undefined
+        }
+        scrollEventThrottle={16}
+        onScroll={
+          page === 'settings'
+            ? ({ nativeEvent }) => {
+                settingsOffset.current = Math.max(
+                  0,
+                  nativeEvent.contentOffset.y,
+                );
+              }
+            : undefined
+        }
+      >
         {page === 'settings' && (
           <>
             {action('My Profile', () => setPage('profile'))}

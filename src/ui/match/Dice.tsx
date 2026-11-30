@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
-import { diceForTurn, type Roll } from '../../game/dice';
+import { diceForTurn, type Die, type Roll } from '../../game/dice';
 import { type Move } from '../../game/rules';
 import { usePreferences } from '../preferences/PreferencesProvider';
 import { type BoardPalette } from '../preferences/preferences';
@@ -19,17 +19,20 @@ const pips = {
 export function Dice({
   roll,
   steps,
+  usableDice,
   fontScale,
   animationMs,
 }: {
   roll?: Roll;
   steps: readonly Move[];
+  usableDice?: readonly Die[];
   fontScale: number;
   animationMs: number;
 }) {
   const { board: matchroom } = usePreferences();
   const styles = useMemo(() => createStyles(matchroom), [matchroom]);
   const spent = steps.map(step => step.die);
+  const remaining = usableDice && [...usableDice];
   const height = Math.max(dieSize, 22 * fontScale);
   const [reveal] = useState(() => new Animated.Value(1));
   useEffect(() => {
@@ -54,17 +57,23 @@ export function Dice({
           diceForTurn(roll).map((die, index) => {
             const consumed = spent.indexOf(die);
             if (consumed >= 0) spent.splice(consumed, 1);
+            const available = remaining?.indexOf(die);
+            const blocked = consumed < 0 && available === -1;
+            if (consumed < 0 && available !== undefined && available >= 0) {
+              remaining?.splice(available, 1);
+            }
             return (
               <View
                 key={index}
                 accessible
                 accessibilityLabel={`Die ${die}, ${
-                  consumed >= 0 ? 'used' : 'available'
+                  consumed >= 0 ? 'used' : blocked ? 'blocked' : 'available'
                 }`}
                 style={[
                   styles.die,
                   { minHeight: height },
                   consumed >= 0 && styles.spent,
+                  blocked && styles.blocked,
                 ]}
               >
                 {matchroom.wood ? (
@@ -119,5 +128,6 @@ const createStyles = (matchroom: BoardPalette) =>
       backgroundColor: '#28211C',
     },
     spent: { opacity: 0.45 },
+    blocked: { opacity: 0.28, borderStyle: 'dashed' },
     value: { color: matchroom.text, fontSize: 16, fontWeight: '700' },
   });

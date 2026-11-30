@@ -73,3 +73,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 ## Player Insights
 
 - All 157 Jest tests across 27 suites and native TypeScript passed. Targeted coverage includes mode separation, incomplete reviews, comparisons across compatible engine versions, minimum evidence for recurring patterns and measured tendencies, and the Home-to-Insights training journey. On-device layout and VoiceOver remain for hands-on review.
+
+## Physical iPhone feedback follow-up
+
+- Automated coverage exercises Settings scroll restoration, partially playable doubles and Undo, cube offer/accept/pass feedback, fixed action space, sequential AI playback, and the 50/50 roster with balance across difficulty tiers. Native type checking and scoped ESLint passed. All 161 native tests and seven web unit and integration tests passed, along with web type checking.
+- The App Store draft includes replay, decision review, Player Insights, training, customization, and local transfer. The updated native motion and dock geometry still need visual confirmation on the physical iPhone.

@@ -64,7 +64,8 @@ export function legalContinuations(state: GameState): Move[] {
 export function checkerChoices(state: MovingGame) {
   const moves: Move[] = [];
   const paths = new Map<MoveSource, Map<MoveDestination, Move[]>>();
-  for (const turn of matchingTurns(state)) {
+  const turns = matchingTurns(state);
+  for (const turn of turns) {
     const [first, ...remaining] = turn.steps.slice(state.steps.length);
     if (!first) continue;
     if (!moves.some(move => sameStep(move, first))) moves.push(first);
@@ -80,7 +81,10 @@ export function checkerChoices(state: MovingGame) {
         destinations.set(step.to, [...path]);
     }
   }
-  return { moves, paths };
+  // Maximum-move and higher-die rules give all legal turns the same set of dice.
+  const usableDice =
+    turns[0]?.steps.slice(state.steps.length).map(step => step.die) ?? [];
+  return { moves, paths, usableDice };
 }
 
 export function applyAction(state: GameState, action: GameAction): GameState {

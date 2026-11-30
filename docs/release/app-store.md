@@ -2,21 +2,23 @@
 
 ## Listing copy
 
-**Working name** Matchroom
+**Working name** Backgammon
 
 **Subtitle** Offline strategy and AI play
 
 **Description**
 
-Play standard backgammon anywhere. Challenge 100 fictional AI opponents with distinct playing tendencies, or play the original Open Sage engine. Choose a rated five-point Career match or tune an opponent’s strength in Practice.
+Play backgammon offline against 100 fictional opponents, from beginner to expert. Their playing styles come from patterns in real matches. Play a rated five-point Career match, set your own challenge in Practice, or play a friend on the same iPhone.
 
-- Challenge all 100 opponents from the start. Track your rating, first wins, rivalries and match history.
-- Play one-, three-, five-, or seven-point Practice matches with standard scoring and the doubling cube where eligible.
-- Pause and resume separate Career and Practice matches.
-- Replay recorded matches and review estimated checker and cube decisions using the bundled engine.
-- Enter offline tournaments, learn in Training or share an iPhone for local two-player play.
+- Track your rating, first wins, rivalries, tournament results, and match history.
+- Choose a one-, three-, five-, or seven-point Practice match and set your opponent’s strength. Career and Practice save separately so you can pick up where you left off.
+- Replay recorded matches roll by roll. Review checker moves and doubling decisions, compare alternatives, and see the engine’s evaluation.
+- Open Player Insights to see decision trends, recurring mistakes, strengths, and playing tendencies as your reviewed matches accumulate.
+- Practice specific positions with Training drills and get hints in Practice matches.
+- Set how quickly opponents play, choose a board theme, or turn on automatic dice rolls. You can also enter your own rolls in a Practice match.
+- See how often each die face came up in Dice Statistics. Export a local backup to move your progress to another iPhone.
 
-The game, opponent engine, career, and match analysis work offline. Opponent styles are derived from aggregate gameplay patterns.
+Free to play. No ads, in-app purchases, accounts, or tracking. Your matches and progress are stored on your device.
 
 ## App Review notes
 

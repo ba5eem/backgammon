@@ -1,500 +1,600 @@
 {
   "alder-vale-v1": {
+    "gender": "woman",
     "title": "Surveyor of Safe Harbors",
     "bio": "Alder charts anchorages for ships that can’t afford to turn back. The margins of every map list the names of people who made it home.",
     "quote": "First the harbor. Then the heroic part."
   },
   "atlas-wren-v1": {
+    "gender": "man",
     "title": "Probationary Fleet Admiral",
     "bio": "Atlas was promoted when a staffing program mistook a string of complaints for seventeen years of command experience. They keep a lifeboat for each crew member and a slightly smaller one for the program.",
     "quote": "The plan has an appendix. That is where the survivors go."
   },
   "bronze-quill-v1": {
+    "gender": "woman",
     "title": "Last Clerk of a Lost Colony",
     "bio": "Bronze survived the colony's last evacuation and now sends birthday letters to everyone on the passenger list. The official inquiry is still waiting for Bronze to confirm receipt.",
     "quote": "If you want a point, put somebody there to keep it."
   },
   "clove-tarn-v1": {
+    "gender": "man",
     "title": "Chief of Redundant Systems",
     "bio": "Clove will only sign off on a system after watching its backup fail more gracefully than the original. Their assistant is a windup duck with a better service record than most ships.",
     "quote": "If it only works once, call it a demonstration."
   },
   "cove-reed-v1": {
+    "gender": "woman",
     "title": "Diplomat for the Uninvited",
     "bio": "Cove was the first envoy to a species that considers conversation an invasive procedure. Meetings take place through thick glass and end precisely when the tea boils.",
     "quote": "Let's leave each other something to stand on."
   },
   "dune-sorrel-v1": {
+    "gender": "man",
     "title": "Contingency Editor",
     "bio": "Dune strikes the words freak accident from official reports. They figure anyone who saw the warning light deserves a more creative lie.",
     "quote": "Red ink. The casualty column is already black."
   },
   "ferro-beck-v1": {
+    "gender": "woman",
     "title": "Carver of Door Wedges",
     "bio": "Ferro builds furniture from dismantled probe housings. A visiting admiral once sat through an entire briefing in a chair labeled UNSUCCESSFUL LANDING.",
     "quote": "If it fits, it earns a place at the table."
   },
   "floe-crest-v1": {
+    "gender": "man",
     "title": "Comet Funeral Director",
     "bio": "Floe guides memorial capsules into a comet's tail and insists on a rehearsal with an empty capsule. The only family to skip it got a very moving service for the wrong uncle.",
     "quote": "You can honor the dead without joining them."
   },
   "glass-orris-v1": {
+    "gender": "woman",
     "title": "Guide Through the Ice",
     "bio": "Glass takes salvage crews through passages too narrow for their maps. They get the safest possible route and a running commentary on their footwear.",
     "quote": "We can go the scenic way when the ceiling stops falling."
   },
   "grove-lark-v1": {
+    "gender": "man",
     "title": "Ethicist on Retainer",
     "bio": "Grove runs the ethics hotline for a corporation that keeps discovering new forms of sentience right before quarterly reporting. They keep several species on hold in the gentlest possible way.",
     "quote": "Urgency isn't a waiver."
   },
   "ibis-grain-v1": {
+    "gender": "woman",
     "title": "Pilot of the Return Ferry",
     "bio": "Ibis brings commuters through the nighttime shipping lanes. During blackouts the passengers help find the channel by counting lights together.",
     "quote": "I know a way home. It’s not the impressive one."
   },
   "jade-way-v1": {
+    "gender": "man",
     "title": "Curator of Things We Misunderstood",
     "bio": "Jade displays scientific instruments next to the notes in which their inventors got everything wrong. They put their own thesis by the door, where even schoolchildren can heckle it.",
     "quote": "An incomplete idea belongs in pencil."
   },
   "ledge-starling-v1": {
+    "gender": "woman",
     "title": "Custodian of the Backup Timeline",
     "bio": "Ledge clocks in on a spare timeline so the station can still be staffed after a temporal accident. Their other self keeps borrowing their good coat and dying in it.",
     "quote": "If I seem familiar, let’s call that a contingency."
   },
   "marsh-morrow-v1": {
+    "gender": "man",
     "title": "Evacuation Bingo Caller",
     "bio": "Marsh calls numbers on the emergency deck and turns headcounts into bingo. People think it's a terrible idea right up until somebody notices the empty seat.",
     "quote": "B-nine. Yes, I hear it too. Get in the shuttle."
   },
   "nettle-span-v1": {
+    "gender": "woman",
     "title": "Chaplain to the Airlocks",
     "bio": "Nettle will bless an airlock from either side. They prefer the side with the congregation and have submitted a surprisingly long petition to make that policy.",
     "quote": "The prayers are finished. The seals still need checking."
   },
   "onyx-gale-v1": {
+    "gender": "man",
     "title": "Builder of Temporary Bridges",
     "bio": "Onyx assembles walkways between ships with incompatible doors. Some supposedly temporary bridges now have twenty years of birthday gatherings on them.",
     "quote": "Cross while it holds. We can name it later."
   },
   "pine-kepler-v1": {
+    "gender": "woman",
     "title": "Botanist to Hostile Witnesses",
     "bio": "Pine testified that a carnivorous vine had been harassed by a survey team. The vine collected damages in fertilizer and has since filed for visitation rights.",
     "quote": "We could try leaving it alone for one turn."
   },
   "ridge-cormorant-v1": {
+    "gender": "man",
     "title": "Pursuit Pilot in Reassignment",
     "bio": "Ridge used to chase smugglers. Now the only thing they are allowed to pursue is the ferry, which keeps narrowly escaping with Ridge's breakfast.",
     "quote": "Forward, please. I refuse to be outmaneuvered by soup."
   },
   "sedge-shore-v1": {
+    "gender": "woman",
     "title": "Pension Officer for Clones",
     "bio": "Sedge spent eleven years determining whether identical people count as the same claimant. To speed up the case, the eleven claimants formed a choir and sang the hold music back.",
     "quote": "You'll need to prove which one of you died."
   },
   "amber-wick-v1": {
+    "gender": "man",
     "title": "Maker of Rescue Beacons",
     "bio": "Amber forms lenses for distress beacons from deliberately imperfect glass. A chipped lens once cast a message wide enough for three ships to see at once.",
     "quote": "Let’s make something visible from a mistake away."
   },
   "bay-oriel-v1": {
+    "gender": "woman",
     "title": "Sovereign of a Spare Cabin",
     "bio": "Bay inherited a kingdom with one bunk and a kettle. Recognition from the neighboring cabin was secured after Bay returned a pair of stolen slippers without opening negotiations.",
     "quote": "Take the throne if you like. Drawbridge first."
   },
   "canvas-pike-v1": {
+    "gender": "man",
     "title": "Set Designer for First Contact",
     "bio": "Canvas builds reassuring scenery for official receptions. The aliens keep asking to see the props department and have politely declined further exposure to diplomats.",
     "quote": "Put the door where people expect it. We can reveal the abyss later."
   },
   "cobalt-linn-v1": {
+    "gender": "woman",
     "title": "Keeper of the Lost-Tile Wall",
     "bio": "Cobalt repairs mosaics in old interstellar inns. The missing pieces get saved in an envelope rather than pressed into the wrong places.",
     "quote": "Wait for the piece that belongs here."
   },
   "crag-flintwood-v1": {
+    "gender": "man",
     "title": "Emergency Nest Architect",
     "bio": "Crag consulted for a species that evacuates by laying one enormous egg. The fleet plans for many contingencies, but only Crag plans for yolk.",
     "quote": "If you skimp on the walls, don't make me name it."
   },
   "echo-strand-v1": {
+    "gender": "woman",
     "title": "Witness from the Recurring Tuesday",
     "bio": "Echo is the only witness who remembers the station's repeating Tuesday. They have used the opportunity to get decent at backgammon and terrible at apologizing.",
     "quote": "We can try your version. How long before it starts screaming?"
   },
   "field-roan-v1": {
+    "gender": "man",
     "title": "President of the Mess Deck",
     "bio": "Field won a write-in election among twelve cooks and a dishwasher that insisted on proportional representation. The new government takes territory one clean countertop at a time.",
     "quote": "Let’s get a majority in the kitchen before announcing anything."
   },
   "forge-pipit-v1": {
+    "gender": "woman",
     "title": "Forensic Acoustic Technician",
     "bio": "Forge reconstructs bridge disasters from the final seconds of recorded sound. There is an entire drawer of tapes marked probably a chair, under investigation.",
     "quote": "If you heard me coming, I made a mistake."
   },
   "glen-teal-v1": {
+    "gender": "man",
     "title": "Apprentice to Dead Clocks",
     "bio": "Glen only buys watches that have stopped. The first tick after a repair still surprises them more than the alarm.",
     "quote": "If it had given up, it wouldn’t have stopped here."
   },
   "hearth-bunting-v1": {
+    "gender": "woman",
     "title": "Steward of Contraband Birthdays",
     "bio": "Hearth runs a shipboard birthday racket for crews on missions too grim to celebrate officially. A captain who confiscated the candles kept the cake and was blackmailed accordingly.",
     "quote": "One little flame. We don’t need to advertise it."
   },
   "indigo-loom-v1": {
+    "gender": "man",
     "title": "Treaty Interpreter for Machines",
     "bio": "Indigo got two rival ship computers to agree on the meaning of sorry. The process required thirteen months and a cooling system normally used for asteroid mining.",
     "quote": "Yes, that's an offer. I can't yet confirm it's a friendly one."
   },
   "kite-ripple-v1": {
+    "gender": "woman",
     "title": "Rigger of Singing Walkways",
     "bio": "Kite builds cable bridges that give an audible warning when the wind turns. They tune each cable so the warning sounds less like the end of everything.",
     "quote": "Hear that? It only means we should walk."
   },
   "linen-bell-v1": {
+    "gender": "man",
     "title": "Accident-Prone Astrogator",
     "bio": "Linen has an impeccable safety record because all seven accidents happened while they were technically at lunch. They now bring a packed lunch and a second navigational system.",
     "quote": "I'm allowed to be wrong as long as it’s on paper first."
   },
   "mirth-low-v1": {
+    "gender": "woman",
     "title": "Comedian at the End of the Signal",
     "bio": "Mirth broadcasts a late show to planets with no light-speed delay worth paying for. When a research station vanished, its crew finally got the punch line while waiting to be rescued.",
     "quote": "We’ll be here all week. The rescue beacon was very specific."
   },
   "nimbus-lake-v1": {
+    "gender": "man",
     "title": "Official Storm Defendant",
     "bio": "Nimbus challenged a weather computer to define negligence and was subpoenaed by a hail cloud. They refuse to cite atmospheric pressure under oath.",
     "quote": "Call it a 30 percent chance of motive."
   },
   "opal-scout-v1": {
+    "gender": "woman",
     "title": "Independent Insurance Adjuster",
     "bio": "Opal inspected an alleged collision and found both ships intact and one pilot hiding in catering. They settled in stale pastries and an agreement never to use the word spectacular again.",
     "quote": "How many escape pods were involved in this minor incident?"
   },
   "plume-flintwood-v1": {
+    "gender": "man",
     "title": "Security Chief for a Silent Library",
     "bio": "Plume works on a station where cries for help are sent in writing. A thief once tried to flee with the alarm form and was caught returning to correct the margins.",
     "quote": "Please circle one. Escape, surrender, or ask a librarian."
   },
   "rime-nook-v1": {
+    "gender": "woman",
     "title": "Reclusive Cartel Accountant",
     "bio": "Rime audited a cartel out of existence by asking which of its three mutually exclusive sets of books was legally binding. They now run a very dull refuge with an excellent perimeter.",
     "quote": "I'm sorry. We can't bury it under miscellaneous this time."
   },
   "shell-ash-v1": {
+    "gender": "man",
     "title": "Hibernation Divorce Mediator",
     "bio": "Shell handles marriages where one party has been asleep for fifty years. The bitterness is remarkably well preserved.",
     "quote": "Let’s agree the spare key is nobody's fault. We have all afternoon."
   },
   "anvil-finch-v1": {
+    "gender": "woman",
     "title": "Station Public Defender",
     "bio": "Anvil won a case for an air recycler accused of murder and a separate case for the crew that begged it to appeal. There are presently three witnesses called Filter Two.",
     "quote": "This is your home board. Ask them to leave like you mean it."
   },
   "birch-sol-v1": {
+    "gender": "man",
     "title": "Rehabilitation Officer for Rogue Probes",
     "bio": "Birch teaches decommissioned probes to return from missions that ended before anyone told them. The oldest still files a daily report about a planet the council lost in a card game.",
     "quote": "You can come in. You don't have to stop looking first."
   },
   "cedar-glint-v1": {
+    "gender": "woman",
     "title": "Owner of the Apology Canteen",
     "bio": "Cedar runs the only diner in free orbit where a written apology counts as credit. Over seventy disputes have ended over pie, although the galley never forgave anyone for ordering it cold.",
     "quote": "Sit down. You can make a mess where I can see it."
   },
   "comet-ford-v1": {
+    "gender": "man",
     "title": "Seismologist Who Won't Leave",
     "bio": "Comet turned down an evacuation to watch a volcano change its mind. Their research notes include the sentence I remain objective about this mountain, underlined nine times.",
     "quote": "You go. I have a perfectly good suspicious hill."
   },
   "dart-foxglove-v1": {
+    "gender": "woman",
     "title": "Sovereignty Consultant for Tiny Moons",
     "bio": "Dart helped a mining settlement declare independence by finding the one comma the trade authorities couldn't reach. The new ambassador meets visitors in a converted pantry.",
     "quote": "A small room is still a country if you can close the door."
   },
   "elm-junco-v1": {
+    "gender": "man",
     "title": "Cryptographer with a Bad Memory",
     "bio": "Elm designed a code so secure that even they forgot it. The diplomatic corps now stores recovery keys in awful poetry, which Elm remembers with embarrassing accuracy.",
     "quote": "The door will open if you say something you regret."
   },
   "firth-nacre-v1": {
+    "gender": "woman",
     "title": "Curator of Failed Utopias",
     "bio": "Firth maintains a museum of plans for perfect societies. Their most popular exhibit is a suggestion box that automatically returns complaints to the person who submitted them.",
     "quote": "We can argue about the ideal city after we fix the sink."
   },
   "flint-v1": {
+    "gender": "man",
     "title": "Captain of the Tow Notice",
     "bio": "Flint repossesses derelict ships and gets irritated when they start running. At the board, the first loose checker is simply an account that has come due.",
     "quote": "Leave it out there if you've finished with it."
   },
   "frost-gorse-v1": {
+    "gender": "woman",
     "title": "Builder of the Far Span",
     "bio": "Frost lays trestles across gaps nobody expects to use twice. Their favorite customers are the ones who gradually turn a temporary crossing into a morning commute.",
     "quote": "The first plank is for escape. The second is for company."
   },
   "glow-rind-v1": {
+    "gender": "man",
     "title": "Biologist at First Light",
     "bio": "Glow follows tiny organisms that move away from a star just before it flares. Their dispatches are full of drawings of escape routes and extremely small thumbs up.",
     "quote": "Go before the clever explanation arrives."
   },
   "helix-wold-v1": {
+    "gender": "woman",
     "title": "Physicist on Parole from Tomorrow",
     "bio": "Helix was found guilty of having already committed a crime next week. They now volunteer to reverse bad decisions, with varying willingness to reverse their own.",
     "quote": "Get off the back rank. I'm sick of becoming evidence."
   },
   "iris-flintwood-v1": {
+    "gender": "man",
     "title": "Asteroid Rodeo Commentator",
     "bio": "Iris narrates dangerous tethering stunts from a booth with six emergency exits. For insurance purposes, slow-motion replay is officially called the second accident.",
     "quote": "Beautiful recovery. Absolute shame about exits one through five."
   },
   "keel-v1": {
+    "gender": "woman",
     "title": "Keeper of the Guest Room",
     "bio": "Keel operates the last unregistered sanctuary in the shipping lanes. They keep the spare berth free and always know who came through the door behind you.",
     "quote": "I’m staying until you wish I'd gone."
   },
   "knoll-brass-v1": {
+    "gender": "man",
     "title": "Comptroller of Shared Oxygen",
     "bio": "Knoll imposed a breathing budget during a crisis, then quietly gave everyone the same emergency override. The audit found procedural violations and a full set of live witnesses.",
     "quote": "File the objection after we can all afford to sigh."
   },
   "lumen-crick-v1": {
+    "gender": "woman",
     "title": "Surgeon for Extremely Small Crews",
     "bio": "Lumen practiced medicine on a crew of six, three of them nested in the same body. Their precision and their inability to let an awkward silence pass are equally celebrated.",
     "quote": "If I say move, I don't mean the organ."
   },
   "mica-v1": {
+    "gender": "man",
     "title": "Director of False Alarms",
     "bio": "Mica tests disaster readiness by fabricating small, slightly insulting emergencies. The trainees still remember the day a bogus ergonomic warning was followed by a genuine decompression.",
     "quote": "The joke is that you only need one of these warnings to be true."
   },
   "mist-robin-v1": {
+    "gender": "woman",
     "title": "Auctioneer of Things Still Attached",
     "bio": "Mist sells surplus satellite parts while their owners monitor the feed in growing alarm. Current lot: a perfectly serviceable mast, conditions of collection rather urgent.",
     "quote": "Going once. Ideally in the direction of safety."
   },
   "mortar-v1": {
+    "gender": "man",
     "title": "Engineer of Habitable Barricades",
     "bio": "Mortar builds rooms strong enough to take a meteor and cozy enough to make hiding respectable. The council asked for a monument. They received a daycare with a pressure door.",
     "quote": "Build it sound. Somebody has to grow old in it."
   },
   "north-vellum-v1": {
+    "gender": "woman",
     "title": "Whistleblower in the Weather Bureau",
     "bio": "North exposed a city paying for sunshine that did not belong to it. The weather refused to testify, but rain started exactly when North took the stand.",
     "quote": "Bring the evidence inside. Leave the machine in the rain."
   },
   "orchard-plume-v1": {
+    "gender": "man",
     "title": "Chef of the Last Edible Thing",
     "bio": "Orchard can cook for anyone in the fleet, provided they admit how many mouths they have. A visiting committee got the vegetarian option because its stated food preferences qualified as a threat.",
     "quote": "Go while it's warm. Nobody here has to wait for a toast."
   },
   "quartz-furze-v1": {
+    "gender": "woman",
     "title": "Custodian of Live Wormhole Exhibits",
     "bio": "Quartz has spent most of their museum career explaining why a rope across the floor is a serious physical argument. Patrons who disagree sometimes return older and more polite.",
     "quote": "Behind the rope. We’ve printed it in every tense."
   },
   "river-yarrow-v1": {
+    "gender": "man",
     "title": "Recovery Diver in the Vacuum",
     "bio": "River retrieves people from silenced shipwrecks by listening for taps through the hull. They once got six taps back and found five people plus an extremely determined kettle.",
     "quote": "If you can knock, hold on. I’m coming through."
   },
   "slate-bloom-v1": {
+    "gender": "woman",
     "title": "Refugee Sports Commissioner",
     "bio": "Slate organizes street games between crews that lost their home ports. Their handbook devotes one page to equipment and twenty to what counts as a touch when you have tentacles.",
     "quote": "Everybody out of the corner. Yes, that includes your left four."
   },
   "swift-v1": {
+    "gender": "man",
     "title": "Courier of the Overlooked Route",
     "bio": "Swift treats a chasing cruiser as evidence of an unnecessarily scenic route. At fourteen, they delivered a resignation letter by hand to an admiral who hadn't written it yet.",
     "quote": "Hold the door. Nobody will be impressed if I beat it."
   },
   "ash-brindle-v1": {
+    "gender": "woman",
     "title": "Chief Coroner for Maintenance Drones",
     "bio": "Ash found that a work drone had died of boredom, three firmware updates before boredom was meant to be possible. Their report recommends a paid break and a narrower definition of alive.",
     "quote": "If I give you a place to sit, use it before they requisition it."
   },
   "bramble-firth-v1": {
+    "gender": "man",
     "title": "Archivist of Crew Banter",
     "bio": "Bramble records what people say while repairing things together. The archive categorizes four very different uses of the word “fine.”",
     "quote": "Say it again when the pressure has equalized."
   },
   "chalk-rue-v1": {
+    "gender": "woman",
     "title": "Potter of Tiny Commons",
     "bio": "Chalk builds nesting soup bowls for rooms too small to host potlucks. Everybody comes anyway, so there’s always a spare stack under the chairs.",
     "quote": "Count bowls before you count objections."
   },
   "copper-thorne-v1": {
+    "gender": "man",
     "title": "Crisis Mediator for Mutinies",
     "bio": "Copper talked a bridge crew out of arresting its captain after establishing that the captain perceived it as a promotion. All parties agreed to hide the certificate.",
     "quote": "You may have the chair. I’ll take the position with the door."
   },
   "dew-kestrel-v1": {
+    "gender": "woman",
     "title": "Naturalist of the Shadow Pools",
     "bio": "Dew studies what grows behind solar farms where the twilight never ends. Their notebooks hold more blank space than text, to make room for discoveries.",
     "quote": "Give the small things somewhere to stand."
   },
   "ember-rook-v1": {
+    "gender": "man",
     "title": "Gardener of the Old Foundry",
     "bio": "Ember turned an abandoned metalworks into a winter greenhouse. The only surviving remnant of its previous use is a notice about protective footwear under the tulips.",
     "quote": "The end of one thing can heat the start of another."
   },
   "flare-dell-v1": {
+    "gender": "woman",
     "title": "Election Monitor on a Generation Ship",
     "bio": "Flare has observed six centuries of elections by virtue of sleeping through the gaps. They are still seeking a candidate whose platform mentions what happens after arrival.",
     "quote": "I expect to be here when this becomes your fault."
   },
   "garnet-kite-v1": {
+    "gender": "man",
     "title": "Mapper of Moving Islands",
     "bio": "Garnet makes charts for ships that dock at itinerant research habitats. A map that goes out of date between breakfast and lunch can still get someone there in time.",
     "quote": "There are reasons to move and reasons to leave a mark."
   },
   "grain-arbor-v1": {
+    "gender": "woman",
     "title": "Kitewright on the Empty Deck",
     "bio": "Grain teaches students to read the wind on a huge empty cargo deck. Most lessons end with the adults learning that the children were right.",
     "quote": "Don’t pull yet. Let the wind finish its sentence."
   },
   "hemlock-spring-v1": {
+    "gender": "man",
     "title": "Guide to the White Hills",
     "bio": "Hemlock brings hikers to the highest ridges on a moon with a very low horizon. They keep one hut stocked enough that nobody has to prove anything.",
     "quote": "Come in. The summit will be here tomorrow."
   },
   "islet-tern-v1": {
+    "gender": "woman",
     "title": "Sailmaker of Storm Shelter",
     "bio": "Islet cuts spare sail material into rain shelters, sized by how many people look cold. They’d rather build a bigger shelter than count on a more forgiving sky.",
     "quote": "Get under here. We can admire the storm afterward."
   },
   "lace-fernwood-v1": {
+    "gender": "man",
     "title": "Caster of Keepsake Glass",
     "bio": "Lace recasts cracked viewing ports into jewelry. The pieces still carry the faint warmth of the warp ovens, or their customers insist they do.",
     "quote": "It broke in space. It doesn’t have to end there."
   },
   "lunar-clay-v1": {
+    "gender": "woman",
     "title": "Translator of Lunar Etiquette",
     "bio": "Lunar translates a ceremonial language in which saying welcome also means the house structurally contains you. A guest once suggested better ventilation and started a minor constitutional crisis.",
     "quote": "Please make yourself a guest. Home is a much stronger verb."
   },
   "moth-pumice-v1": {
+    "gender": "man",
     "title": "Carver of the Quiet Seats",
     "bio": "Moth places wooden benches wherever memorial plazas lack seating. Grieving people know where to look for them even when the maps do not.",
     "quote": "Stay as long as you like. I brought another bench."
   },
   "oak-pebble-v1": {
+    "gender": "woman",
     "title": "Skeptic in Residence",
     "bio": "Oak's job is to say what if it doesn't work while everyone else has champagne. They once got invited to their own surprise retirement, offered two alternate failure modes, and saved the cake.",
     "quote": "I’d prefer to end the evening with a usable escape plan."
   },
   "parch-moss-v1": {
+    "gender": "man",
     "title": "Gardener of the Quarantine Vault",
     "bio": "Parch persuaded their colony to preserve a fungus that did not get along with anything, including the taxonomist. The fungus later destroyed a blight and refuses to discuss it.",
     "quote": "I'm leaving it a corner. You can call that trust if you like."
   },
   "quill-shale-v1": {
+    "gender": "woman",
     "title": "Tile Setter of the Acoustic Hall",
     "bio": "Quill installs echo tiles that let people hear each other across loading platforms. They got their first commission by helping an inspector hear their own bad pitch.",
     "quote": "There’s a gap here. It wants to do some work."
   },
   "rose-cinder-v1": {
+    "gender": "man",
     "title": "Reluctant Champion of a Small Sun",
     "bio": "Rose agreed to represent a sun with voting rights after discovering it was being overcharged for its own light. When others make fun of the case, Rose asks whether they've paid their power bill.",
     "quote": "You can argue with a star. Try outrunning its lawyer."
   },
   "spruce-dapple-v1": {
+    "gender": "woman",
     "title": "Janitor of a Portal Terminal",
     "bio": "Spruce closes platforms left open by hurried academics. They keep a box of spare shoes that appear on the floor long before the rest of the researchers.",
     "quote": "Keys, please. Your tomorrow is someone's cleanup."
   },
   "aster-moss-v1": {
+    "gender": "man",
     "title": "Arbitrator for Dangerous Miracles",
     "bio": "Aster handles disputes between people who received a miracle and people standing slightly behind them when it happened. Their office mug says MARGIN OF ERROR in little flowers.",
     "quote": "Let's wait and see if the blessing does any more damage."
   },
   "briar-knot-v1": {
+    "gender": "woman",
     "title": "Licensed Smuggler of Museum Seeds",
     "bio": "Briar carries extinct seeds around a blockade that takes its own archival exception very seriously. Their cargo manifest uses the phrase historical legumes until somebody inevitably gets bored.",
     "quote": "Everything valuable is up front. That's why I'm leaving with the back."
   },
   "cinder-fell-v1": {
+    "gender": "man",
     "title": "Inspector of Flashing Red Words",
     "bio": "Cinder reviews the labels on alarm panels after a series of emergencies described as unexpected weather inside the hull. They won the committee vote with one demonstration and twenty towels.",
     "quote": "Catastrophic remains a perfectly clear word."
   },
   "coral-aven-v1": {
+    "gender": "woman",
     "title": "Mayor of Two Incompatible Time Zones",
     "bio": "Coral governs a settlement that lives both six hours ahead and six years behind itself. The only shared institution is a quiet café where everybody admits they're late.",
     "quote": "We can have the fight later. One of us already did."
   },
   "drift-loam-v1": {
+    "gender": "man",
     "title": "Kitewright of the Dust Coast",
     "bio": "Drift flies pressure kites through storms on an artificial shoreline. The loosest bridle was their most successful modification, much to the annoyance of the committees.",
     "quote": "A little give is cheaper than a new coast."
   },
   "fern-plover-v1": {
+    "gender": "woman",
     "title": "Wildlife Officer for the Passenger Deck",
     "bio": "Fern once convinced a giant bird to stop nesting on the runway by providing a better view of the complaints office. They don't arrest anything that can comfortably carry the patrol car.",
     "quote": "I'll take an ugly truce over a handsome stretcher."
   },
   "flax-fen-v1": {
+    "gender": "man",
     "title": "Tour Guide to the Wrong Planet",
     "bio": "Flax spent twelve years taking visitors to a planet they had mistakenly named in a brochure. Locals reenact the brochure on holidays now, with the reluctant participation of the weather.",
     "quote": "It’s very authentic if you don’t consult the original."
   },
   "gilt-run-v1": {
+    "gender": "woman",
     "title": "Judge at the End-of-Mission Raffle",
     "bio": "Gilt adjudicates the raffle for who gets the extra cargo room. Last year they chose the only entrant whose grand plan was paying back everyone who lent them boxes.",
     "quote": "Take your prizes home while they still look like prizes."
   },
   "granite-skiff-v1": {
+    "gender": "man",
     "title": "Binder of the Spare Shelf",
     "bio": "Granite runs a tiny library aboard a maintenance craft. The books with the fewest pages left are kept in the part of the ship with the most reliable lock.",
     "quote": "Let someone else win the argument. We saved the book."
   },
   "hollow-peak-v1": {
+    "gender": "woman",
     "title": "Carver of Small Strongholds",
     "bio": "Hollow carves hollow nesting boxes for birds acclimating to new atmospheres. Each one has a little notch where the hatchling can feel the way out.",
     "quote": "Build the corner as if you lived there."
   },
   "ivory-dusk-v1": {
+    "gender": "man",
     "title": "Poet Under Alleged Surveillance",
     "bio": "Ivory writes silence into public poems and invoices the government for the parts the sensors remove. Readers get to decide what the silence was doing there.",
     "quote": "May I have a quiet square without a national emergency?"
   },
   "lake-hush-v1": {
+    "gender": "woman",
     "title": "Retired Radio Ghost",
     "bio": "Lake's distress recordings went into circulation years after their rescue. They now make a living correcting the pronunciation of their supposed last words.",
     "quote": "If you hear that recording, I’m fine. If you hear this one, duck."
   },
   "maple-dent-v1": {
+    "gender": "man",
     "title": "Archivist of Better Arguments",
     "bio": "Maple records the useful things people could have said in the fights that started wars. Their most read entry is one line long, plus an appendix on chairs.",
     "quote": "Sit down first. The public record has quite enough standing casualties."
   },
   "myrtle-wharf-v1": {
+    "gender": "woman",
     "title": "Pilot at the Late Crossing",
     "bio": "Myrtle leads the first crossing after the treaty boats go home. When a retired enemy pilot waves from a rival dock, Myrtle pauses long enough to count the missing fingers and recognize the hand.",
     "quote": "If I see your lamp, I’ll turn back. Once."
   },
   "ocher-jet-v1": {
+    "gender": "man",
     "title": "Restorer of the Fire Atlas",
     "bio": "Ocher preserves maps scorched by the eruption of a mining station. The new binding lets people open each damaged page flat enough to find where they grew up.",
     "quote": "This part survived. Start by keeping it safe."
   },
   "pewter-drift-v1": {
+    "gender": "woman",
     "title": "Watchmaker in Soft Orbit",
     "bio": "Pewter builds clocks for hospice cabins where alarms are unwelcome. The minute hands are there for people on watch, but they barely make a sound.",
     "quote": "A quiet minute still counts."
   },
   "reef-linden-v1": {
+    "gender": "man",
     "title": "Collector of New Arrivals",
     "bio": "Reef interviews people entering a settlement and leaves a space on the end of each recording for a later reunion. The happiest takes are a mess of overlapping voices.",
     "quote": "Make a place now. The stories will catch up."
   },
   "sable-kite-v1": {
+    "gender": "woman",
     "title": "Extinction Reversal Call Center Lead",
     "bio": "Sable takes calls from resurrected species who find their old habitat now zoned for luxury housing. They have a measured voice, excellent hold music and a stack of forms marked RESTORE PREVIOUS ECOSYSTEM.",
     "quote": "If yesterday belonged to you, please stay on the line."
   },
   "willow-rail-v1": {
+    "gender": "man",
     "title": "Bridgewright of the Green Span",
     "bio": "Willow builds bridges wide enough for a greenhouse cart and a village procession. On opening day, they let the seedlings go first.",
     "quote": "A point is worth making if someone can live on it."

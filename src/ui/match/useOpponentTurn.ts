@@ -1,5 +1,4 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { Animated, Easing } from 'react-native';
 import { type Roll } from '../../game/dice';
 import {
   applyMatch,
@@ -107,40 +106,30 @@ export function useOpponentTurn(
               });
               return Promise.resolve(true);
             }
-            const progress = new Animated.Value(0);
-            const timing = Animated.timing(progress, {
-              toValue: 1,
-              duration,
-              easing: Easing.inOut(Easing.cubic),
-              useNativeDriver: true,
-            });
-            setPlayback({
-              source: current,
-              board: frame.board,
-              steps: [...shown],
-              flight: { ...frame, progress },
-            });
             return new Promise<boolean>(resolve => {
-              // Mount the overlay before starting the native transform.
-              const request = requestAnimationFrame(() => {
-                cancelMotion = () => timing.stop();
-                timing.start(({ finished: animated }) => {
-                  cancelMotion = undefined;
-                  if (animated && !cancelled) {
-                    shown.push(frame.step);
-                    setPlayback({
-                      source: current,
-                      board: frame.next,
-                      steps: [...shown],
-                    });
-                  }
-                  resolve(animated && !cancelled);
-                });
+              cancelMotion = () => resolve(false);
+              setPlayback({
+                source: current,
+                board: frame.board,
+                steps: [...shown],
+                flight: {
+                  ...frame,
+                  duration,
+                  complete(animated) {
+                    if (cancelled) return;
+                    cancelMotion = undefined;
+                    if (animated) {
+                      shown.push(frame.step);
+                      setPlayback({
+                        source: current,
+                        board: frame.next,
+                        steps: [...shown],
+                      });
+                    }
+                    resolve(animated);
+                  },
+                },
               });
-              cancelMotion = () => {
-                cancelAnimationFrame(request);
-                resolve(false);
-              };
             });
           },
           pause(duration) {

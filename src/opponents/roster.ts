@@ -2,8 +2,13 @@ import fitted from './roster-data.json';
 import personalities from './personality-data.json';
 import { type StyleWeights } from './policy';
 
-type FictionalProfile = { title: string; bio: string; quote: string };
-const profiles: Record<string, FictionalProfile> = personalities;
+type FictionalProfile = {
+  title: string;
+  bio: string;
+  quote: string;
+  gender: 'woman' | 'man';
+};
+const profiles = personalities as Record<string, FictionalProfile>;
 
 export type RosterOpponent = {
   id: string;

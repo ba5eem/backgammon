@@ -31,7 +31,8 @@ test('gives each calibrated opponent a distinct portrait without consuming gamep
 
 test('pins portrait identity by ID and covers the Open Sage fallback', () => {
   // Appearance tuple positions are a versioned format. Reordering the roster
-  // or updating opponent ratings must never alter them.
+  // or updating opponent ratings must never alter them. The rendered art
+  // includes the intentionally updated balanced roster.
   const ids = ['open-sage', ...roster.map(opponent => opponent.id)].sort();
   const pinned = JSON.stringify(
     ids.map(id => [id, portraitIdentity(id), portraitFor(id)]),
@@ -40,7 +41,7 @@ test('pins portrait identity by ID and covers the Open Sage fallback', () => {
   for (const character of pinned) {
     checksum = (checksum * 31 + character.charCodeAt(0)) % 2147483647;
   }
-  expect(checksum).toBe(1248684924);
+  expect(checksum).toBe(474003955);
   expect(portraitFor(undefined)).toEqual(portraitFor('open-sage'));
   expect(portraitFor('retired-profile')).toEqual(portraitFor('open-sage'));
 });
@@ -62,4 +63,22 @@ test('renders the same decorative avatar geometry at roster and profile sizes', 
   expect(style().width).toBe(88);
   expect(avatar().props.children).toHaveLength(count);
   await act(async () => view.unmount());
+});
+
+test('represents 50 women and 50 men across the fictional roster', () => {
+  expect(
+    roster.filter(opponent => opponent.profile.gender === 'woman'),
+  ).toHaveLength(50);
+  expect(
+    roster.filter(opponent => opponent.profile.gender === 'man'),
+  ).toHaveLength(50);
+  for (const tier of new Set(roster.map(opponent => opponent.tier))) {
+    const inTier = roster.filter(opponent => opponent.tier === tier);
+    expect(
+      Math.abs(
+        inTier.filter(opponent => opponent.profile.gender === 'woman').length -
+          inTier.filter(opponent => opponent.profile.gender === 'man').length,
+      ),
+    ).toBeLessThanOrEqual(1);
+  }
 });

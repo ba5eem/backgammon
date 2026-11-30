@@ -26,6 +26,12 @@ export function useActiveMatch(storage: ActiveMatchStorage) {
   const { preferences } = usePreferences();
   const { diceSound, checkerSound, completionSound, haptics } = preferences;
   const [match, setMatch] = useState<MatchState | null>();
+  const [doubleReply, setDoubleReply] = useState<{
+    matchId: string;
+    gameNumber: number;
+    turn: number;
+    side: 'player' | 'opponent';
+  }>();
   const latest = useRef(match);
   const [loadingAttempt, setLoadingAttempt] = useState(0);
   const [problem, setProblem] = useState<'read' | 'invalid' | 'write'>();
@@ -113,6 +119,14 @@ export function useActiveMatch(storage: ActiveMatchStorage) {
           }
         }
       }
+      if (context.action?.type === 'take') {
+        setDoubleReply({
+          matchId: next.id,
+          gameNumber: next.gameNumber,
+          turn: next.game.turn,
+          side: context.action.side,
+        });
+      }
       nextWrite.current = null;
       latest.current = next;
       setMatch(next);
@@ -170,5 +184,5 @@ export function useActiveMatch(storage: ActiveMatchStorage) {
     }
   }
 
-  return { match, saving, problem, commit, retry };
+  return { match, saving, problem, commit, retry, doubleReply };
 }

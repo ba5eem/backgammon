@@ -500,7 +500,7 @@ test('reserves the dice and action space as a double rolls over to the player', 
     const dice = slot('turn-dice-slot');
     const actions = slot('turn-action-slot');
     expect(dice).toMatchObject({ width: 150 });
-    expect(actions.minHeight).toBeGreaterThanOrEqual(46);
+    expect(actions.height).toBeGreaterThanOrEqual(46);
     expect(
       view.root.findAll(
         node =>
@@ -509,7 +509,10 @@ test('reserves the dice and action space as a double rolls over to the player', 
       ),
     ).toHaveLength(4);
     expect(view.root.findAllByProps({ testID: 'roll' })).toHaveLength(0);
-    await act(() => jest.runAllTimersAsync());
+    // Each pass lets React mount an overlay before its native animation starts.
+    for (let frame = 0; frame < 6; frame += 1) {
+      await act(() => jest.runAllTimersAsync());
+    }
     expect(button('roll').accessibilityLabel).toBe('Roll dice');
     expect(slot('turn-dice-slot')).toEqual(dice);
     expect(slot('turn-action-slot')).toEqual(actions);
@@ -608,9 +611,16 @@ test('labels a double as an offer and raises the cube only when accepted', async
       />,
     );
   });
+  const actionSlot = () =>
+    StyleSheet.flatten(
+      view.root.findAllByProps({ testID: 'turn-action-slot' })[0].props.style,
+    );
+  const initialSlot = actionSlot();
   expect(button('double').accessibilityLabel).toBe('Offer double');
   expect(button('double').accessibilityHint).toContain('from 1 to 2');
   await act(async () => button('double').onPress());
+  expect(JSON.stringify(view.toJSON())).toContain('Double offered');
+  expect(actionSlot()).toEqual(initialSlot);
   expect(
     view.root.findAllByProps({ testID: 'cube-status' })[0].props.children,
   ).toBe('Cube 1 · Centered');
@@ -618,6 +628,10 @@ test('labels a double as an offer and raises the cube only when accepted', async
   expect(
     view.root.findAllByProps({ testID: 'cube-status' })[0].props.children,
   ).toBe('Cube 2 · Second player’s');
+  expect(JSON.stringify(view.toJSON())).toContain(
+    'Second player accepted the double',
+  );
+  expect(actionSlot()).toEqual(initialSlot);
 });
 
 test('shows and plays a legal four-die route on the selected checker in one tap', async () => {
@@ -718,7 +732,7 @@ test('can change a named opponent’s pace in Match options and restore Settings
     await act(async () => button('roll').onPress());
     await act(() => jest.advanceTimersByTimeAsync(1600));
     expect(
-      animation.mock.calls.some(([, config]) => (config.duration ?? 0) > 850),
+      animation.mock.calls.some(([, config]) => (config.duration ?? 0) >= 1100),
     ).toBe(true);
     await act(async () => options().props.onPress());
     await choose('AI pace');
@@ -729,4 +743,81 @@ test('can change a named opponent’s pace in Match options and restore Settings
     animation.mockRestore();
     jest.useRealTimers();
   }
+});
+
+test('marks dice beyond the legal number of moves as blocked and keeps used dice distinct', async () => {
+  const initial = createMatch('two-moves', 1);
+  const points = Array<number>(24).fill(0);
+  points[0] = 2;
+  points[23] = -15;
+  const board = {
+    points,
+    bar: { player: 0, opponent: 0 },
+    off: { player: 13, opponent: 0 },
+  };
+  await act(async () => {
+    view = create(
+      <MatchScreen
+        storage={fixtureStorage({
+          ...initial,
+          game: { phase: 'roll', board, side: 'player', turn: 1 },
+        })}
+        roll={() => [1, 1]}
+      />,
+    );
+  });
+  const labels = () =>
+    view.root
+      .findAll(
+        node =>
+          typeof node.type === 'string' &&
+          /^Die 1, /.test(node.props.accessibilityLabel ?? ''),
+      )
+      .map(node => node.props.accessibilityLabel);
+  await act(async () => button('roll').onPress());
+  expect(labels()).toEqual([
+    'Die 1, available',
+    'Die 1, available',
+    'Die 1, blocked',
+    'Die 1, blocked',
+  ]);
+  await act(async () => button('point-1').onPress());
+  await act(async () => button('off-player').onPress());
+  expect(labels()).toEqual([
+    'Die 1, used',
+    'Die 1, available',
+    'Die 1, blocked',
+    'Die 1, blocked',
+  ]);
+  await act(async () => button('undo').onPress());
+  expect(labels()).toEqual([
+    'Die 1, available',
+    'Die 1, available',
+    'Die 1, blocked',
+    'Die 1, blocked',
+  ]);
+});
+
+test('shows the declining player and the points awarded when an offer is passed', async () => {
+  const match = createMatch('double-passed', 5);
+  const storage = fixtureStorage({
+    ...match,
+    game: { phase: 'roll', board: match.game.board, side: 'player', turn: 1 },
+  });
+  await act(async () => {
+    view = create(
+      <MatchScreen
+        storage={storage}
+        localNames={{ player: 'Lea', opponent: 'Ari' }}
+      />,
+    );
+  });
+  await act(async () => button('double').onPress());
+  await act(async () => button('drop').onPress());
+  expect(JSON.stringify(view.toJSON())).toContain(
+    'Ari declined the double. 1 point awarded.',
+  );
+  expect(await storage.load()).toMatchObject({
+    score: { player: 1, opponent: 0 },
+  });
 });

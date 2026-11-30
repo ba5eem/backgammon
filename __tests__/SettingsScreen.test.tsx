@@ -253,3 +253,19 @@ test('customizes the local profile and keeps the selected picture after reopenin
     Settings.set({ [key]: null });
   }
 });
+
+test('returns from About to the previous settings scroll offset', async () => {
+  await act(async () => {
+    view = create(<SettingsScreen onBack={() => {}} diagnostic={diagnostic} />);
+  });
+  const settingsList = () =>
+    view.root.findAllByProps({ testID: 'settings-list' })[0];
+  await act(async () =>
+    settingsList().props.onScroll({
+      nativeEvent: { contentOffset: { y: 610 } },
+    }),
+  );
+  await tap('About and privacy');
+  await tap('Back');
+  expect(settingsList().props.contentOffset).toEqual({ x: 0, y: 610 });
+});

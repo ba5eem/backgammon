@@ -62,7 +62,7 @@ const instantMotion = { moveMs: 0, gapMs: 0 };
 const finishMotion = { moveMs: 180, gapMs: 55 };
 const staticMotion = { moveMs: 0, gapMs: 380, leadMs: 720, holdMs: 420 };
 const motionSpeeds = {
-  slow: { moveMs: 1000, gapMs: 350, leadMs: 900, holdMs: 500 },
+  slow: { moveMs: 1350, gapMs: 420, leadMs: 980, holdMs: 550 },
   fast: { moveMs: 510, gapMs: 200, leadMs: 580, holdMs: 330 },
   instant: instantMotion,
 };
@@ -110,7 +110,10 @@ function Button({
         (pressed || disabled) && styles.dimmed,
       ]}
     >
-      <Text style={[styles.buttonText, secondary && styles.secondaryText]}>
+      <Text
+        numberOfLines={2}
+        style={[styles.buttonText, secondary && styles.secondaryText]}
+      >
         {title}
       </Text>
     </Pressable>
@@ -154,7 +157,8 @@ export function MatchScreen({
   rotateLocal?: boolean;
   practice?: boolean;
 }) {
-  const { match, saving, problem, commit, retry } = useActiveMatch(storage);
+  const { match, saving, problem, commit, retry, doubleReply } =
+    useActiveMatch(storage);
   const { app, board: boardPalette, scheme, preferences } = usePreferences();
   const palette = useMemo(
     () => ({
@@ -494,17 +498,24 @@ export function MatchScreen({
     detail = `${resultName(result.reason)} · ${result.points} ${
       result.points === 1 ? 'point' : 'points'
     }`;
+    if (result.reason === 'drop') {
+      const responder = result.winner === 'player' ? opponentName : playerName;
+      detail = `${responder} declined the double. ${result.points} ${
+        result.points === 1 ? 'point' : 'points'
+      } awarded.`;
+    }
   } else if (match && offerBy) {
+    const canAnswer = offerBy === 'opponent' || Boolean(localNames);
+    const offerer = offerBy === 'player' ? playerName : opponentName;
     status =
-      offerBy === 'opponent' || localNames
+      offerBy === 'opponent'
         ? `Take the ${match.cube.value * 2} cube?`
-        : `${opponentName} is considering your double`;
-    detail =
-      offerBy === 'opponent' || localNames
-        ? `Passing gives ${offerBy === 'player' ? playerName : opponentName} ${
-            match.cube.value
-          } ${match.cube.value === 1 ? 'point' : 'points'}.`
-        : '';
+        : 'Double offered';
+    detail = canAnswer
+      ? `Play for ${match.cube.value * 2} or give ${offerer} ${
+          match.cube.value
+        } ${match.cube.value === 1 ? 'point' : 'points'}.`
+      : `Waiting for ${opponentName} to take or pass.`;
   } else if (game?.phase === 'roll' || game?.phase === 'move') {
     if (game.side === 'opponent' && !localNames) {
       status = `${opponentName}’s turn`;
@@ -538,6 +549,25 @@ export function MatchScreen({
             : ''
         }.`;
       }
+    }
+  }
+
+  if (
+    doubleReply &&
+    match?.id === doubleReply.matchId &&
+    match.gameNumber === doubleReply.gameNumber &&
+    game?.turn === doubleReply.turn &&
+    !offerBy &&
+    !result
+  ) {
+    status = 'Double accepted';
+    if (game.phase === 'roll') {
+      const responder =
+        doubleReply.side === 'opponent' ? opponentName : playerName;
+      detail =
+        responder === 'You'
+          ? `You accepted the double to ${match.cube.value}.`
+          : `${responder} accepted the double to ${match.cube.value}.`;
     }
   }
 
@@ -789,11 +819,12 @@ export function MatchScreen({
       <View style={inlineDice ? styles.inlineTurnHeader : styles.turnHeader}>
         <Text
           accessibilityRole="header"
+          numberOfLines={2}
           style={[
             styles.turnText,
             styles.turnStatus,
             inlineDice && styles.inlineTurnStatus,
-            { minHeight: 48 * fontScale },
+            { height: 48 * fontScale },
           ]}
         >
           {status}
@@ -801,6 +832,7 @@ export function MatchScreen({
         <Dice
           roll={game.phase === 'move' ? game.dice : undefined}
           steps={playback?.steps ?? (game.phase === 'move' ? game.steps : [])}
+          usableDice={choices?.usableDice}
           fontScale={fontScale}
           animationMs={
             reducedMotion !== false ||
@@ -814,15 +846,12 @@ export function MatchScreen({
         />
       </View>
       <Text
-        style={[
-          styles.detail,
-          styles.turnDetail,
-          { minHeight: 36 * fontScale },
-        ]}
+        numberOfLines={2}
+        style={[styles.detail, styles.turnDetail, { height: 36 * fontScale }]}
       >
         {hint?.match === match ? hint?.text : detail}
       </Text>
-      <Text style={styles.meta} testID="cube-status">
+      <Text numberOfLines={1} style={styles.meta} testID="cube-status">
         {match.target === 1
           ? 'Cube off'
           : match.crawford === 'active'
@@ -837,7 +866,9 @@ export function MatchScreen({
       </Text>
       <View
         testID="turn-action-slot"
-        style={{ minHeight: Math.max(46, 20 + 20 * fontScale) }}
+        style={{
+          height: Math.max(46, 22 + (fontScale > 1.2 ? 40 : 20) * fontScale),
+        }}
       >
         {playerCanRoll && (
           <View style={styles.buttons}>

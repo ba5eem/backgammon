@@ -1,3 +1,4 @@
+import personalities from '../../opponents/personality-data.json';
 import identitiesV1 from './portrait-identities-v1.json';
 
 type ColourPair = readonly [string, string];
@@ -60,6 +61,9 @@ const faces = [
   { width: 50, height: 47, radius: 16 },
 ];
 
+const profiles: Readonly<Record<string, { gender: string }>> = personalities;
+const womenHaircuts = [10, 7, 2, 11, 4, 12, 6, 13, 10, 9];
+
 const identities: Readonly<Record<string, readonly number[]>> = identitiesV1;
 
 export function portraitIdentity(id?: string): readonly number[] {
@@ -88,8 +92,23 @@ export type Portrait = {
 };
 
 export function portraitFor(id?: string): Portrait {
-  const [backdrop, complexion, face, cut, dye, frames, beard, outfit, mood] =
-    portraitIdentity(id);
+  const [
+    backdrop,
+    complexion,
+    face,
+    originalCut,
+    dye,
+    frames,
+    facialHair,
+    outfit,
+    mood,
+  ] = portraitIdentity(id);
+  const woman =
+    id &&
+    Object.prototype.hasOwnProperty.call(profiles, id) &&
+    profiles[id].gender === 'woman';
+  const cut = woman ? womenHaircuts[originalCut] : originalCut;
+  const beard = woman ? 0 : facialHair;
   const [background, accent] = backgrounds[backdrop];
   const [skin, shade] = complexions[complexion];
   const [jacket, shirt] = clothing[outfit];
@@ -139,11 +158,22 @@ export function portraitFor(id?: string): Portrait {
   if (cut === 2 || cut === 7) {
     layer(x - 6, 14, width + 12, cut === 2 ? 62 : 67, hair, 23);
   }
+  if (cut === 10) layer(x - 6, 13, width + 12, 56, hair, 16);
+  if (cut === 11) layer(x + 5, 7, width - 10, 24, hair, 13);
+  if (cut === 12) {
+    layer(42, 4, 17, 20, hair, 8, 12);
+    layer(x - 1, 13, width + 2, 33, hair, 17);
+  }
+  if (cut === 13) layer(right - 7, 29, 12, 49, hair, 6, -14);
   if (cut === 6) layer(40, 6, 24, 21, hair, 10, 14);
   if (cut === 9) layer(right - 6, 26, 16, 54, hair, 8, -15);
   layer(x - 4, 40, 13, 19, shade, 6, -12);
   layer(right - 9, 40, 13, 19, shade, 6, 12);
   layer(x, 19, width, height, skin, radius);
+  if (woman && outfit % 3 === 0) {
+    layer(x - 2, 54, 4, 5, '#E4C596', 2);
+    layer(right - 2, 54, 4, 5, '#E4C596', 2);
+  }
   if (beard === 2) {
     layer(x + 1, 52, width - 2, height - 30, hair, radius);
     layer(x + 5, 47, width - 10, 17, skin, 7);
@@ -245,6 +275,25 @@ export function portraitFor(id?: string): Portrait {
     case 9:
       layer(x - 1, 12, width + 1, 23, hair, 13, -12);
       layer(right - 22, 19, 24, 14, hair, 7, 28);
+      break;
+    case 10:
+      layer(x - 3, 12, width + 6, 20, hair, 15);
+      layer(x - 4, 20, 12, 38, hair, 6, 6);
+      layer(right - 8, 20, 12, 38, hair, 6, -6);
+      break;
+    case 11:
+      layer(x, 16, width, 20, hair, 12, -6);
+      layer(x + 3, 19, 25, 14, hair, 7, -15);
+      break;
+    case 12:
+      layer(x - 1, 13, width + 2, 15, hair, 10);
+      layer(x, 20, 12, 17, hair, 6, 14);
+      layer(right - 12, 20, 12, 17, hair, 6, -14);
+      break;
+    case 13:
+      layer(x - 2, 12, width + 4, 22, hair, 11);
+      layer(right - 12, 20, 14, 23, hair, 7, -12);
+      layer(right + 1, 56, 7, 3, '#C5AA7D', 2, -14);
       break;
   }
 

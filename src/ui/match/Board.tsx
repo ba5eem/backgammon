@@ -1,6 +1,7 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
+  Easing,
   Pressable,
   StyleSheet,
   Text,
@@ -26,7 +27,89 @@ import {
 } from './boardLayout';
 import { type MoveFrame } from './opponentMotion';
 
-export type CheckerFlight = MoveFrame & { progress: Animated.Value };
+export type CheckerFlight = MoveFrame & {
+  duration: number;
+  complete: (finished: boolean) => void;
+};
+
+function MovingChecker({
+  flight,
+  from,
+  to,
+  size,
+  style,
+}: {
+  flight: CheckerFlight;
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+  size: number;
+  style: ReturnType<typeof createStyles>['flight'];
+}) {
+  const [progress] = useState(() => new Animated.Value(0));
+  useLayoutEffect(() => {
+    const animation = Animated.timing(progress, {
+      toValue: 1,
+      duration: flight.duration,
+      easing: Easing.inOut(Easing.quad),
+      useNativeDriver: true,
+    });
+    // The mounted overlay owns its animation, so the native node is attached
+    // before playback starts and stays attached until the landing.
+    const frame = requestAnimationFrame(() => {
+      animation.start(({ finished }) => flight.complete(finished));
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      animation.stop();
+    };
+  }, [flight, progress]);
+
+  const translate = useMemo(
+    () => ({
+      translateX: progress.interpolate({
+        inputRange: [0, 1],
+        outputRange: [from.x - size / 2, to.x - size / 2],
+      }),
+      translateY: progress.interpolate({
+        inputRange: [0, 0.2, 0.8, 1],
+        outputRange: [
+          from.y - size / 2,
+          from.y * 0.8 + to.y * 0.2 - size * 0.76,
+          from.y * 0.2 + to.y * 0.8 - size * 0.76,
+          to.y - size / 2,
+        ],
+      }),
+      scale: progress.interpolate({
+        inputRange: [0, 0.2, 0.8, 1],
+        outputRange: [1, 1.1, 1.1, 1],
+      }),
+    }),
+    [from.x, from.y, progress, size, to.x, to.y],
+  );
+
+  return (
+    <Animated.View
+      testID="ai-checker-flight"
+      pointerEvents="none"
+      accessibilityElementsHidden
+      style={[
+        style,
+        {
+          width: size,
+          height: size,
+          borderRadius: size / 2,
+          transform: [
+            { translateX: translate.translateX },
+            { translateY: translate.translateY },
+            { scale: translate.scale },
+          ],
+        },
+      ]}
+    >
+      <CheckerStack count={1} side="opponent" size={size} />
+    </Animated.View>
+  );
+}
 
 function center(
   metrics: BoardMetrics,
@@ -440,35 +523,14 @@ export function Board({
         {renderOff('player')}
       </View>
       {flight && from && to && (
-        <Animated.View
-          testID="ai-checker-flight"
-          pointerEvents="none"
-          accessibilityElementsHidden
-          style={[
-            styles.flight,
-            {
-              width: stackSize,
-              height: stackSize,
-              borderRadius: stackSize / 2,
-              transform: [
-                {
-                  translateX: flight.progress.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [from.x - stackSize / 2, to.x - stackSize / 2],
-                  }),
-                },
-                {
-                  translateY: flight.progress.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [from.y - stackSize / 2, to.y - stackSize / 2],
-                  }),
-                },
-              ],
-            },
-          ]}
-        >
-          <CheckerStack count={1} side="opponent" size={stackSize} />
-        </Animated.View>
+        <MovingChecker
+          key={flight.index}
+          flight={flight}
+          from={from}
+          to={to}
+          size={stackSize}
+          style={styles.flight}
+        />
       )}
     </View>
   );
@@ -521,8 +583,11 @@ const createStyles = (matchroom: BoardPalette) =>
       position: 'absolute',
       left: 0,
       top: 0,
-      borderColor: matchroom.accent,
-      borderWidth: 1,
+      zIndex: 2,
+      shadowColor: matchroom.accent,
+      shadowOffset: { width: 0, height: 2 },
+      shadowRadius: 5,
+      shadowOpacity: 0.9,
     },
     point: { alignItems: 'center', gap: 4 },
     top: { paddingTop: 6 },
