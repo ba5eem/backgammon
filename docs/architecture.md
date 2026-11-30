@@ -27,3 +27,11 @@ Use one board coordinate system throughout the game. At the engine boundary, tra
 - **Settings and appearance.** System, light and dark appearance are independent of seven board palettes. UserDefaults stores preferences, local tournament state and pass-and-play data on the device. Haptics and audio are opt-in. Career Circuit and Analysis Studio remain possible future interface styles.
 
 Use targeted Jest fixtures before implementing each behavior. Review the [approved functionality record](approved-functionality.md) before changing shared code and obtain approval for conflicts. Keep physical Release builds and manual iPhone checks with the user. Preserve the current signing, CocoaPods, and native engine setup. Record each increment's verified behavior, known issues, and next checkpoint in its plan.
+
+## Opponent policy provenance
+
+The shared iPhone and browser roster adapts human checker-play decisions from **Arkadium Backgammon Dataset: Human Gameplay with Board Screenshots** by **Arkadium Inc.** (Hugging Face, 2026). The offline research tools start with the logs-only archive, replay complete matches under the game rules, score the legal checker endpoints with Open Sage, and fit five regularized checker-play policies from aggregate choices. The 95 additional policies blend these five fitted weight vectors. Matchroom uses its own fictional identities and artwork. [Original dataset and citation](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+At runtime, `src/opponents/roster.ts` reads the fitted checker weights and joint equity coefficient from `src/opponents/roster-data.json`. Names, traits, scouting copy and artwork are shipped as roster metadata. Raw logs, source player IDs, screenshots and row-level fitting inputs stay outside the runtime. The separately sourced Open Sage models score legal boards and cube decisions locally on iPhone and in the browser worker. Matchroom is independent of Arkadium Inc.
+
+[Replay and fitting evidence](evidence/phase-3.md) · [Roster calibration](evidence/phase-5.md) · [Third-party notices and license evidence](release/third-party-notices.md)

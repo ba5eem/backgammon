@@ -46,4 +46,4 @@ python -m unittest discover -s tools/calibration
 npm test -- --runInBand __tests__/roster.test.ts
 ```
 
-The full report includes per-preset statistics and measured scouting feature lifts. Physical Release performance, accessibility, install size, final archive access terms, and the user's offline iPhone review remain release checks.
+The full report includes per-preset statistics and measured scouting feature lifts. The current public access gate and its historical limits are documented in the [release licensing evidence](../release/third-party-notices.md). Physical Release performance, accessibility, install size, and the user's offline iPhone review remain release checks.

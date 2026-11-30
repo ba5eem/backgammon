@@ -2,7 +2,7 @@
 
 ## Archive audit
 
-The publisher describes the Arkadium logs as human gameplay and marks the dataset CC BY 4.0. The logs-only archive supplied by the user has SHA-256 `99e2237d4e8afce519d07c57a6c3a7cd087a756be54a3812ed3970c94e49cd41`. The separate gated account terms require login to inspect and remain unchecked for release. [Arkadium dataset card](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+The publisher describes the Arkadium logs as human gameplay and marks the dataset CC BY 4.0. The logs-only archive supplied for the original audit has SHA-256 `99e2237d4e8afce519d07c57a6c3a7cd087a756be54a3812ed3970c94e49cd41`. Public release evidence shows an automatic Hugging Face account-information gate. Historical prompts shown to the downloading account remain unverified. [Arkadium dataset card](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Release licensing evidence](../release/third-party-notices.md)
 
 | Audit item | Result |
 | --- | ---: |

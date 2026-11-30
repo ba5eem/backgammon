@@ -61,9 +61,13 @@ scripts/test_sage_macos.sh
 
 The macOS smoke script also needs CMake and Apple Command Line Tools. If CMake is outside PATH, set CMAKE to its executable path. The script compiles the pinned mobile engine and exercises the app's actual native wrapper with the same synthetic positions as the benchmark. The host test and iOS device run are distinct checks.
 
-## Open Sage notices
+## Dataset and engine credits
+
+Matchroom adapts aggregate checker-play patterns from **Arkadium Backgammon Dataset: Human Gameplay with Board Screenshots** by **Arkadium Inc.**, published on Hugging Face in 2026. We replayed and validated the logs, fitted five aggregate checker-play policies, and blended them to add 95 fictional opponents. The roster ships fitted weights and fictional identities. The source logs, player identifiers, and dataset screenshots stay outside the app and website. Matchroom is independent of Arkadium Inc. [Original dataset and citation](https://huggingface.co/datasets/ArkadiumInc/ArkadiumBackgammon) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Open Sage by Mark Higgins is used under the Mozilla Public License 2.0. The exact corresponding upstream source, model weights, and bearoff data are available in the [Open Sage 2.1.20261122 source distribution](https://pypi.org/project/bgsage/2.1.20261122/#files). The preparation script bundles the license with the model assets.
+
+[Third-party acknowledgments and provenance](docs/release/third-party-notices.md)
 
 ## Website and browser game
 
