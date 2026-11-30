@@ -64,14 +64,14 @@ export function AboutPanel({
       {section('About the developer')}
       <Text style={text}>
         I’m {developerProfile.name}, the developer behind Backgammon. I’m open
-        to software engineering roles. If you have a project in mind, get in
-        touch with Cyclebyte.
+        to software engineering roles. If you have a project in mind, reach out
+        on LinkedIn to discuss it with Cyclebyte.
       </Text>
       {action('Connect with Baseem on LinkedIn', () =>
         open(developerProfile.linkedin),
       )}
-      {action('Discuss a project with Cyclebyte', () =>
-        open(developerProfile.cyclebyte),
+      {action('See how Cyclebyte built Matchroom', () =>
+        open(releaseLinks.engineering),
       )}
       {section('What’s new')}
       <Text style={text}>

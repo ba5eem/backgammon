@@ -17,6 +17,7 @@ export const releaseVersion = { version: '1.0', build: '1' };
 
 const releaseSite = 'https://matchroom.cyclebyte.dev';
 export const releaseLinks = {
+  engineering: `${releaseSite}/engineering`,
   privacy: `${releaseSite}/privacy`,
   support: `${releaseSite}/support`,
 };

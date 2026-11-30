@@ -313,10 +313,10 @@ test('introduces the developer and opens both hiring links from About', async ()
   expect(content).toContain('About the developer');
   expect(content).toContain('open to software engineering roles');
   await tap('Connect with Baseem on LinkedIn');
-  await tap('Discuss a project with Cyclebyte');
+  await tap('See how Cyclebyte built Matchroom');
   expect(open.mock.calls).toEqual([
     ['https://www.linkedin.com/in/bmissaghi/'],
-    ['https://cyclebyte.dev'],
+    ['https://matchroom.cyclebyte.dev/engineering'],
   ]);
 });
 
@@ -332,8 +332,8 @@ test('opens the privacy, support and dataset license links from About', async ()
   await tap('Arkadium dataset license');
 
   expect(open.mock.calls).toEqual([
-    [expect.stringMatching(/^https:\/\/[^/]+\/privacy$/)],
-    [expect.stringMatching(/^https:\/\/[^/]+\/support$/)],
+    ['https://matchroom.cyclebyte.dev/privacy'],
+    ['https://matchroom.cyclebyte.dev/support'],
     ['https://creativecommons.org/licenses/by/4.0/'],
   ]);
 });
