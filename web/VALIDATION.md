@@ -128,3 +128,5 @@ The existing November 28 device Release bundle from Xcode was 35,658,984 bytes u
 ### Azure Static Web Apps export
 
 Validated the existing standalone build and the new static export locally. The Azure package checked every offline asset and emitted the hosting rewrites, security headers, and engine MIME types. A temporary loopback static host using the generated rules passed Chromium checks for direct routes, an opponent challenge, service-worker installation, and resuming a saved match with an actual AI move offline. The seven web tests and ESLint passed. Parsed the GitHub Actions file and verified the upload inputs against `web/out`. A GitHub runner and public Azure deployment remain to be verified using the owner's repository and Azure resource.
+
+The first GitHub Actions run passed its build and failed during Azure configuration validation. Azure treated the slash and no-slash versions of each route as duplicates. The export now emits a single rule per route, and the workflow uses only inputs supported by the action revision GitHub ran. A fresh export, normalized-route uniqueness check, lint, and all seven web tests passed locally.

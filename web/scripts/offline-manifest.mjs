@@ -33,10 +33,8 @@ if (azure) {
     .filter(file => file.endsWith('.html') && file !== 'index.html' && file !== '404.html' && !file.startsWith('_'));
   const routes = [
     ...refreshable.map(route => ({ route, headers: revalidationHeaders })),
-    ...pages.flatMap(file => {
-      const route = '/' + file.slice(0, -5);
-      return [route, route + '/'].map(path => ({ route: path, rewrite: '/' + file }));
-    }),
+    // Azure treats paths with and without a trailing slash as the same route.
+    ...pages.map(file => ({ route: '/' + file.slice(0, -5), rewrite: '/' + file })),
   ];
   await writeFile(join(output, 'staticwebapp.config.json'), JSON.stringify({
     routes,
