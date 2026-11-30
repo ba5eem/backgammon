@@ -10,6 +10,7 @@ type Entry = {
   rating: number;
   tier: number;
   strength: number;
+  species?: string;
   description: string;
   title: string;
   bio: string;
@@ -31,7 +32,7 @@ export function OpponentDirectory({
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const matches = entries.filter(entry => {
     if (tier !== undefined && entry.tier !== tier) return false;
-    const searchable = `${entry.name} ${entry.description} ${entry.title} ${
+    const searchable = `${entry.name} ${entry.description} ${entry.title} ${entry.species ?? ''} ${
       tiers[entry.tier]
     }`.toLowerCase();
     return terms.every(term => searchable.includes(term));
@@ -93,6 +94,7 @@ export function OpponentDirectory({
             </div>
             <div className="mk-directory-rating">
               <span>{tiers[entry.tier]}</span>
+              {entry.species && <span>{entry.species}</span>}
               <span>{entry.rating} rating</span>
               <span>{Math.round(entry.strength * 100)}% strength</span>
             </div>

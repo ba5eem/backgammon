@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { siteUrl } from '@/lib/site';
 import { roster } from '@core/opponents/roster';
-import { strengthBands } from '@core/opponents/strengthBands';
+import { strengthBand, strengthBands } from '@core/opponents/strengthBands';
 import { OpponentDirectory } from '../../../components/marketing/OpponentDirectory';
 import { Tag } from '../../../components/marketing/Marketing';
 
@@ -22,6 +22,7 @@ export default function OpponentsPage() {
       rating,
       tier: strengthBands.findIndex(band => band.strength === strength),
       strength,
+      species: strengthBand(strength)?.speciesLabel,
       description,
       title: profile.title,
       bio: profile.bio,
@@ -41,8 +42,8 @@ export default function OpponentsPage() {
             </h1>
           </div>
           <p>
-            Explore {entries.length} fictional opponents, from First Steps to Expert.
-            Find a familiar style or try a completely different one.
+            Start with humans and meet amphibians, insectoids, avians, and stone beings
+            as you explore the five difficulty bands.
           </p>
         </div>
       </section>

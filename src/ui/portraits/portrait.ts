@@ -1,3 +1,5 @@
+import { getRosterOpponent } from '../../opponents/roster';
+import { strengthBand } from '../../opponents/strengthBands';
 import personalities from '../../opponents/personality-data.json';
 import { creatureDesign, renderCreature } from './creaturePortrait';
 import identitiesV1 from './portrait-identities-v1.json';
@@ -92,9 +94,17 @@ export type Portrait = {
   shapes: readonly PortraitShape[];
 };
 
+export function opponentSpecies(id?: string) {
+  const opponent = getRosterOpponent(id);
+  return opponent && strengthBand(opponent.strength)?.species;
+}
+
 export function portraitFor(id?: string): Portrait {
+  const species = opponentSpecies(id);
   const creature = creatureDesign(id);
-  if (creature) return renderCreature(creature, portraitIdentity(id));
+  if (species && species !== 'human' && creature) {
+    return renderCreature(creature, portraitIdentity(id), species);
+  }
 
   const [
     backdrop,

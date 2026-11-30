@@ -1,3 +1,4 @@
+import type { OpponentSpecies } from '../../opponents/strengthBands';
 import designs from './creature-designs.json';
 import type { Portrait, PortraitShape } from './portrait';
 
@@ -61,7 +62,19 @@ const palettes = [
   ['#492D32', '#AD7054', '#E5B06C', '#FAE6B4'],
   ['#241C3B', '#575AB0', '#9D9CEA', '#F1B483'],
   ['#432B47', '#97566D', '#DA879B', '#F9CCAD'],
+  ['#292B2C', '#65665B', '#AAA896', '#E4DAC0'],
+  ['#29252A', '#685A5B', '#A18983', '#EFCB91'],
+  ['#252D32', '#505A5E', '#8B9DA0', '#CBE1D7'],
 ] as const;
+
+type CreatureSpecies = Exclude<OpponentSpecies, 'human'>;
+
+const speciesPalettes: Record<CreatureSpecies, readonly number[]> = {
+  amphibian: [0, 3, 5, 6],
+  insectoid: [2, 6, 7, 9],
+  avian: [1, 3, 8, 9],
+  stone: [4, 10, 11, 12],
+};
 
 const proportions: Record<
   Head,
@@ -82,9 +95,11 @@ const proportions: Record<
 export function renderCreature(
   [head, crest, gaze, jaw]: Design,
   identity: readonly number[],
+  species: CreatureSpecies,
 ): Portrait {
+  const family = speciesPalettes[species];
   const [background, shade, skin, glow] =
-    palettes[(identity[0] + identity[4] * 3) % palettes.length];
+    palettes[family[(identity[0] + identity[4] * 3) % family.length]];
   const ink = '#121A23';
   const shapes: PortraitShape[] = [];
   function add(
@@ -148,6 +163,27 @@ export function renderCreature(
       break;
     case 'revenant':
       add(35, 69, 30, 34, shade, 15, -20);
+      break;
+  }
+
+  switch (species) {
+    case 'amphibian':
+      add(12, 42, 28, 35, skin, 14, -32);
+      add(60, 42, 28, 35, skin, 14, 32);
+      break;
+    case 'insectoid':
+      add(29, 13, 4, 29, skin, 2, -24);
+      add(67, 13, 4, 29, skin, 2, 24);
+      dot(22, 8, 9, glow);
+      dot(69, 8, 9, glow);
+      break;
+    case 'avian':
+      add(21, 37, 23, 42, shade, 8, -28);
+      add(55, 37, 23, 42, shade, 8, 28);
+      break;
+    case 'stone':
+      add(17, 48, 23, 26, shade, 4, 19);
+      add(59, 49, 23, 26, shade, 4, -14);
       break;
   }
 
@@ -281,6 +317,28 @@ export function renderCreature(
       break;
   }
 
+  if (species === 'stone') {
+    for (const shape of shapes.slice(creatureStart)) {
+      shape.radius = Math.min(shape.radius ?? 0, 5);
+    }
+  }
+
+  // Keep a recognizable family trait even when the crest and eyes differ.
+  if (species === 'amphibian') {
+    for (const y of [55, 61, 67]) {
+      add(20, y, 11, 2.5, shade, 1.25, 21);
+      add(69, y, 11, 2.5, shade, 1.25, -21);
+    }
+  } else if (species === 'insectoid') {
+    add(47, 28, 6, 24, glow, 3);
+    add(26, 47, 16, 14, shade, 7, -22);
+    add(58, 47, 16, 14, shade, 7, 22);
+  } else if (species === 'stone') {
+    add(32, 31, 34, 19, shade, 3, -12);
+    add(28, 62, 16, 11, shade, 2, 14);
+    add(57, 63, 18, 12, shade, 2, -10);
+  }
+
   switch (gaze) {
     case 'split':
       add(30, 42, 16, 11, ink, 5, -17);
@@ -335,42 +393,47 @@ export function renderCreature(
       break;
   }
 
-  switch (jaw) {
-    case 'beak':
-      add(41, 57, 20, 16, shade, 5, 28);
-      add(40, 56, 19, 11, glow, 5, -18);
-      break;
-    case 'tendrils':
-      add(33, 58, 34, 12, shade, 6);
-      for (const x of [32, 42, 52, 62]) add(x, 62, 8, 20, glow, 4, x - 47);
-      break;
-    case 'fangs':
-      add(34, 59, 32, 13, ink, 5);
-      add(38, 58, 5, 10, glow, 2, -12);
-      add(57, 58, 5, 10, glow, 2, 12);
-      break;
-    case 'respirator':
-      add(33, 57, 34, 18, ink, 8);
-      for (const x of [40, 47, 54]) add(x, 61, 4, 10, shade, 2);
-      break;
-    case 'pincers':
-      add(30, 56, 13, 19, shade, 5, -30);
-      add(57, 56, 13, 19, shade, 5, 30);
-      add(42, 61, 16, 7, ink, 3);
-      break;
-    case 'lantern':
-      dot(41, 58, 18, shade);
-      dot(45, 62, 10, glow);
-      break;
-    case 'hush':
-      add(38, 62, 24, 5, ink, 2, -10);
-      break;
-    case 'proboscis':
-      add(45, 55, 11, 24, shade, 5, -11);
-      add(48, 72, 16, 9, shade, 4, -20);
-      dot(45, 56, 10, glow);
-      break;
-  }
+  if (species === 'avian') {
+    const length = 15 + ((identity[6] + identity[8]) % 7);
+    add(43, 56, length, 16, shade, 5, 27);
+    add(41, 55, length, 10, '#F1BE77', 5, -14);
+  } else
+    switch (jaw) {
+      case 'beak':
+        add(41, 57, 20, 16, shade, 5, 28);
+        add(40, 56, 19, 11, glow, 5, -18);
+        break;
+      case 'tendrils':
+        add(33, 58, 34, 12, shade, 6);
+        for (const x of [32, 42, 52, 62]) add(x, 62, 8, 20, glow, 4, x - 47);
+        break;
+      case 'fangs':
+        add(34, 59, 32, 13, ink, 5);
+        add(38, 58, 5, 10, glow, 2, -12);
+        add(57, 58, 5, 10, glow, 2, 12);
+        break;
+      case 'respirator':
+        add(33, 57, 34, 18, ink, 8);
+        for (const x of [40, 47, 54]) add(x, 61, 4, 10, shade, 2);
+        break;
+      case 'pincers':
+        add(30, 56, 13, 19, shade, 5, -30);
+        add(57, 56, 13, 19, shade, 5, 30);
+        add(42, 61, 16, 7, ink, 3);
+        break;
+      case 'lantern':
+        dot(41, 58, 18, shade);
+        dot(45, 62, 10, glow);
+        break;
+      case 'hush':
+        add(38, 62, 24, 5, ink, 2, -10);
+        break;
+      case 'proboscis':
+        add(45, 55, 11, 24, shade, 5, -11);
+        add(48, 72, 16, 9, shade, 4, -20);
+        dot(45, 56, 10, glow);
+        break;
+    }
   const [scaleX, scaleY, offsetX, offsetY, tilt] = proportions[head];
   const radians = (tilt * Math.PI) / 180;
   const cosine = Math.cos(radians);

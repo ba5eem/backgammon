@@ -88,3 +88,8 @@ Record commands, environment, result and relevant artifacts here before marking 
 
 - All 100 roster profiles now have original creature illustrations with distinct head and crest combinations. Tested that the drawings have unique geometry without color, checked distinct rendered thumbnails at 32 pixels, and visually inspected a contact sheet of the full roster.
 - All 162 native tests and seven web tests passed, along with both type checks and scoped lint. Regenerated all directory thumbnails from the same art used on iPhone. Physical iPhone rendering remains unverified.
+
+## Species by opponent difficulty
+
+- First Steps, Developing, Club, Advanced, and Expert now correspond to humans, amphibians, insectoids, avians, and stone beings respectively. The native roster and web directory display the species. The portrait lookup uses the roster’s rated strength so Practice overrides never affect identity.
+- All 163 native tests and seven web tests passed, along with native and web type checking and lint for the touched code. Regenerated all 100 thumbnails, checked that each is distinct at 32 pixels, and reviewed them by band. Physical iPhone rendering and the updated web UI in a live browser remain unverified.

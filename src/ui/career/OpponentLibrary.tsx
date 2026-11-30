@@ -97,6 +97,7 @@ export function OpponentLibrary({
           (filters.result === 2 && record && !record.wins) ||
           (filters.result === 3 && record && record.wins > 0)) &&
         `${item.name} ${item.profile.title} ${item.personality} ${item.description}`
+          .concat(' ', strengthBand(item.strength)?.speciesLabel ?? '')
           .toLowerCase()
           .includes(query)
       );
@@ -261,9 +262,9 @@ export function OpponentLibrary({
       }
       renderItem={({ item }) => {
         const opponent = item ?? undefined;
+        const band = item && strengthBand(item.strength);
         const preset = item
-          ? strengthBand(item.strength)?.name ??
-            `${Math.round(item.strength * 100)}%`
+          ? band?.name ?? `${Math.round(item.strength * 100)}%`
           : 'Original engine';
         const name = item?.name ?? 'Open Sage';
         const record = item && series.get(item.id);
@@ -274,8 +275,10 @@ export function OpponentLibrary({
             testID={`opponent-${opponent?.id ?? 'open-sage'}`}
             accessibilityRole="button"
             accessibilityLabel={`${name}, ${preset}${
-              won ? ', career win recorded' : ''
-            }${favorite ? ', favorite' : ''}`}
+              band ? `, ${band.speciesLabel}` : ''
+            }${won ? ', career win recorded' : ''}${
+              favorite ? ', favorite' : ''
+            }`}
             onPress={() => onSelect(opponent)}
             style={({ pressed }) => [s.libraryRow, pressed && s.pressed]}
           >
@@ -288,6 +291,7 @@ export function OpponentLibrary({
             </View>
             <View style={s.rowTrailing}>
               <Text style={ui.tag}>{preset}</Text>
+              {band && <Text style={ui.tag}>{band.speciesLabel}</Text>}
               {(record || !item) && (
                 <Text style={[ui.tag, won && ui.accent]}>
                   {won ? 'Beaten' : record ? 'Played' : 'Practice'}
@@ -465,7 +469,8 @@ export function OpponentSetup({
               “{opponent.profile.quote}”
             </Text>
             <Text style={ui.tag}>
-              {strengthBand(opponent.strength)?.name} · Tier rating{' '}
+              {strengthBand(opponent.strength)?.name} ·{' '}
+              {strengthBand(opponent.strength)?.speciesLabel} · Tier rating{' '}
               {opponent.rating}
             </Text>
             {onToggleFavorite && (
